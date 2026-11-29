@@ -15,6 +15,22 @@ import { cn } from "@/lib/utils";
 export function HomeHero({ tagline, title, subtitle }: { tagline: string; title: string; subtitle: string }) {
   const ref = useRef<HTMLElement>(null);
   const [playing, setPlaying] = useState(true);
+  const [slide, setSlide] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  // Alternance automatique toutes les 7 secondes (désactivée si l'utilisateur réduit les animations)
+  useEffect(() => {
+    if (!playing || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setSlide((v) => (v + 1) % 2), 7000);
+    return () => clearInterval(t);
+  }, [playing]);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (slide === 1 && playing) v.play().catch(() => {});
+    else v.pause();
+  }, [slide, playing]);
 
   useEffect(() => {
     const el = ref.current;
@@ -29,14 +45,31 @@ export function HomeHero({ tagline, title, subtitle }: { tagline: string; title:
 
   return (
     <section ref={ref} className={cn("hero relative isolate flex min-h-[100svh] items-end overflow-hidden bg-night text-white", playing && "is-playing")} aria-labelledby="hero-title">
-      <Image
-        src="/images/klyroia-hero.webp"
-        alt="Scotty Kif, fondateur et PDG de KlyroIA, présentant une solution d'intelligence artificielle à une équipe"
-        fill
-        priority
-        sizes="100vw"
-        className="hero-photo -z-20 object-cover object-[70%_center] sm:object-[62%_center]"
-      />
+      {/* Diaporama plein écran : photo du fondateur et visage IA animé, en alternance */}
+      <div className={cn("hero-slide absolute inset-0 -z-20", slide === 0 && "is-active")} aria-hidden={slide !== 0}>
+        <Image
+          src="/images/klyroia-hero.webp"
+          alt="Scotty Kif, fondateur et PDG de KlyroIA, présentant une solution d'intelligence artificielle à une équipe"
+          fill
+          priority
+          sizes="100vw"
+          className="hero-photo object-cover object-[70%_center] sm:object-[62%_center]"
+        />
+      </div>
+      <div className={cn("hero-slide absolute inset-0 -z-20 bg-black", slide === 1 && "is-active")} aria-hidden={slide !== 1}>
+        <video
+          ref={videoRef}
+          className="hero-video absolute inset-y-0 right-0 h-full w-full object-cover lg:w-[62%]"
+          src="/videos/visage-ia.mp4"
+          poster="/images/visage-ia-poster.jpg"
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label="Visage numérique formé de particules lumineuses, symbole de l'intelligence artificielle"
+        />
+        <div className="absolute inset-y-0 left-[38%] hidden w-[20%] bg-gradient-to-r from-black to-transparent lg:block" aria-hidden />
+      </div>
       {/* Voiles de lisibilité */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/75 to-night/35 lg:bg-gradient-to-r lg:from-night/95 lg:via-night/60 lg:to-transparent" aria-hidden />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-night to-transparent" aria-hidden />
@@ -44,15 +77,8 @@ export function HomeHero({ tagline, title, subtitle }: { tagline: string; title:
 
       <div className="container-x relative pt-36 pb-24 sm:pb-28 lg:pt-40 lg:pb-32">
         <div className="max-w-3xl">
-          <p className="hero-anim inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white uppercase backdrop-blur-md" style={{ ["--d" as string]: "150ms" }}>
-            <Sparkles className="h-3.5 w-3.5 text-sky-400" aria-hidden /> Intelligence artificielle · Automatisation · Innovation
-          </p>
-
-          <h1 id="hero-title" className="mt-6 font-display text-white">
-            <span className="hero-anim block text-base font-semibold text-sky-400 sm:text-lg" style={{ ["--d" as string]: "250ms" }}>
-              KlyroIA — Agents IA et automatisation pour les entreprises
-            </span>
-            <span className="mt-3 block text-[2.75rem] leading-[1.02] font-extrabold tracking-tight sm:text-7xl lg:text-[5.4rem]">
+          <h1 id="hero-title" className="font-display text-white">
+            <span className="block text-[2.75rem] leading-[1.02] font-extrabold tracking-tight sm:text-7xl lg:text-[5.4rem]">
               {words.map((w, i) => (
                 <span key={i}>
                   <span className="hero-word-mask">
@@ -90,6 +116,19 @@ export function HomeHero({ tagline, title, subtitle }: { tagline: string; title:
             Basée à Kinshasa, au service des entreprises en Afrique et à l&apos;international
           </p>
         </div>
+      </div>
+
+      <div className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 translate-y-[-2.75rem] gap-2 sm:flex" role="group" aria-label="Choisir l'image d'accueil">
+        {[0, 1].map((i) => (
+          <button
+            key={i}
+            type="button"
+            onClick={() => setSlide(i)}
+            aria-label={i === 0 ? "Afficher la photo" : "Afficher l'animation IA"}
+            aria-pressed={slide === i}
+            className={cn("h-1.5 rounded-full transition-all duration-500", slide === i ? "w-10 bg-white" : "w-5 bg-white/40 hover:bg-white/70")}
+          />
+        ))}
       </div>
 
       <a href="#apres-hero" className="hero-anim absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs text-white/60 hover:text-white sm:flex" style={{ ["--d" as string]: "1800ms" }}>

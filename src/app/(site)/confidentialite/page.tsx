@@ -31,6 +31,13 @@ export default async function PrivacyPage() {
             Ces informations sont utilisées exclusivement pour répondre à votre demande et assurer le suivi de notre échange. Elles ne sont ni vendues ni
             cédées à des tiers. Elles sont transmises par e-mail à l&apos;équipe KlyroIA et conservées dans notre espace d&apos;administration sécurisé.
           </p>
+          <h2>Assistant IA</h2>
+          <p>
+            L&apos;assistant disponible en bas à droite du site répond automatiquement à vos questions sur KlyroIA. Les messages que vous lui écrivez
+            sont transmis au fournisseur du modèle d&apos;intelligence artificielle (Anthropic) uniquement pour générer la réponse ; ils ne sont pas
+            enregistrés dans notre base de données. La conversation est conservée dans votre navigateur pendant votre visite. N&apos;y indiquez pas
+            d&apos;informations sensibles.
+          </p>
           <h2>Cookies</h2>
           <p>
             Lors de votre première visite, nous vous demandons votre accord avant tout dépôt de cookie non indispensable. Vous pouvez tout accepter,

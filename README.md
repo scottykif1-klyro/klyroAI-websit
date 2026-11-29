@@ -43,13 +43,21 @@ npm run dev                 # http://localhost:3000  — administration : /admin
 | `DATABASE_URL` | oui | Connexion PostgreSQL (`postgres://user:pass@host:5432/db`). Ajoutez `?sslmode=require` si votre hébergeur l'exige. |
 | `NEXT_PUBLIC_SITE_URL` | oui | `https://www.klyroia.com` (URL canoniques, sitemap, Open Graph). |
 | `AUTH_SECRET` | oui | Secret de signature des sessions, 32 caractères minimum (`openssl rand -base64 48`). |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` | au 1er lancement | Compte administrateur créé par `npm run db:seed` (mot de passe ≥ 12 caractères). |
+| `ADMIN_PASSWORD` | au 1er déploiement | Mot de passe (≥ 12 caractères) du compte administrateur **support@klyroia.com**, créé automatiquement s'il n'existe aucun compte. |
+| `ADMIN_EMAIL`, `ADMIN_NAME` | non | Par défaut : `support@klyroia.com` et `Scotty Kif`. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD` | recommandé | Serveur d'envoi des e-mails. Sans SMTP, les demandes sont enregistrées en base mais pas transmises par e-mail (un avertissement s'affiche dans l'admin). |
-| `MAIL_FROM` | recommandé | Expéditeur, ex. `KlyroIA <no-reply@klyroia.com>` (domaine autorisé chez le fournisseur SMTP, SPF/DKIM configurés). |
+| `MAIL_FROM` | non | Expéditeur. Par défaut : la boîte `SMTP_USER` (obligatoire chez Hostinger). |
+
+**Messagerie Hostinger** : `SMTP_HOST=smtp.hostinger.com`, `SMTP_PORT=465`, `SMTP_SECURE=true`, `SMTP_USER=support@klyroia.com`, `SMTP_PASSWORD=` mot de passe de la boîte (hPanel → E-mails).
 | `CONTACT_TO` | non | Destinataire des demandes (défaut : `support@klyroia.com`). |
+| `ANTHROPIC_API_KEY` | oui (assistant IA) | Clé API Anthropic pour l'assistant du site (modèle `claude-opus-5-5`, secours automatique activé). Sans clé, l'assistant affiche un message renvoyant vers WhatsApp. |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` / `NEXT_PUBLIC_BING_SITE_VERIFICATION` | non | Codes de vérification Google Search Console / Bing Webmaster Tools. |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | non | Google Analytics 4 (`G-…`), chargé **uniquement** si le visiteur accepte la mesure d'audience. |
 | `NEXT_PUBLIC_META_PIXEL_ID` | non | Pixel Meta, chargé **uniquement** si le visiteur accepte les cookies marketing. |
+
+## Assistant IA
+
+Bouton en bas à droite de chaque page : il répond uniquement aux questions sur KlyroIA à partir des contenus officiels (services, secteurs, coordonnées, FAQ — lus en base et mis en cache), et propose à chaque réponse de poursuivre avec un conseiller sur WhatsApp. Route serveur : `src/app/api/agent/route.ts` (streaming, limite de 30 messages par visiteur et par 10 minutes). Consignes : `src/lib/agent/knowledge.ts`.
 
 ## Cookies
 
@@ -62,7 +70,7 @@ npm run dev                 # http://localhost:3000  — administration : /admin
 1. Créer une base PostgreSQL (Neon, Supabase, Railway, etc.) et récupérer son URL.
 2. Importer le dépôt GitHub dans Vercel (framework détecté : Next.js).
 3. Renseigner les variables d'environnement ci-dessus dans Vercel (Production).
-4. Depuis un poste ayant accès à la base : `DATABASE_URL=... ADMIN_EMAIL=... ADMIN_PASSWORD=... npm run db:setup`.
+4. Rien à lancer à la main : `npm run build` applique automatiquement les migrations, ajoute les contenus officiels (sans écraser vos modifications) et crée le compte administrateur `support@klyroia.com` lors du premier déploiement.
 5. Déployer, puis dans Vercel → *Domains* : ajouter `www.klyroia.com` et `klyroia.com` (redirection vers `www`). Chez le registraire DNS : enregistrement `CNAME www → cname.vercel-dns.com` et `A @ → 76.76.21.21` (valeurs affichées par Vercel).
 6. Se connecter sur `https://www.klyroia.com/admin`, changer le mot de passe initial (« Mon compte »).
 

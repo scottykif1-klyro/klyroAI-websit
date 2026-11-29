@@ -6,6 +6,8 @@ import { Icon } from "@/components/ui/icon";
 import { CtaBand } from "@/components/cta-band";
 import { getServices } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
+import Image from "next/image";
+import { serviceVisual } from "@/content/visuals";
 
 export const metadata: Metadata = pageMetadata({
   title: "Nos services — Agents IA, automatisation, développement et conseil",
@@ -58,7 +60,18 @@ export default async function ServicesPage() {
                 Voir le détail du service <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
-            <div className="card p-7 sm:p-8" data-reveal style={{ ["--reveal-delay" as string]: "100ms" }}>
+            <div className="space-y-5" data-reveal style={{ ["--reveal-delay" as string]: "100ms" }}>
+              {serviceVisual(s) && (
+                <figure className="group relative aspect-[16/10] overflow-hidden rounded-3xl bg-night">
+                  <Image src={serviceVisual(s)!.src} alt={serviceVisual(s)!.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/20 to-transparent" aria-hidden />
+                  <figcaption className="absolute inset-x-0 bottom-0 p-5 text-white">
+                    <p className="font-display text-xl font-bold">{s.title}</p>
+                    <p className="mt-1 text-sm text-white/75">{serviceVisual(s)!.caption}</p>
+                  </figcaption>
+                </figure>
+              )}
+            <div className="card p-7 sm:p-8">
               <h3 className="text-sm font-semibold tracking-wide text-ink uppercase">Nos prestations</h3>
               <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
                 {s.offerings.map((o) => (
@@ -77,6 +90,7 @@ export default async function ServicesPage() {
                   </ul>
                 </div>
               )}
+            </div>
             </div>
           </section>
         ))}

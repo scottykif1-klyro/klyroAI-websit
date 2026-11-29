@@ -20,7 +20,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 export async function sendContactNotification(req: ContactRequest) {
   if (!isMailConfigured()) throw new Error("SMTP non configuré (SMTP_HOST manquant).");
   const to = process.env.CONTACT_TO || "support@klyroia.com";
-  const from = process.env.MAIL_FROM || "KlyroIA <no-reply@klyroia.com>";
+  const from = process.env.MAIL_FROM || `KlyroIA <${process.env.SMTP_USER || "support@klyroia.com"}>`;
   const rows: [string, string][] = [
     ["Nom", req.name],
     ["E-mail", req.email],

@@ -8,7 +8,9 @@ export function pageMetadata({
   path,
   image,
   type = "website",
+  absoluteTitle = false,
 }: {
+  absoluteTitle?: boolean;
   title: string;
   description: string;
   path: string;
@@ -17,7 +19,7 @@ export function pageMetadata({
 }): Metadata {
   const url = absoluteUrl(path);
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: url, languages: { "fr-CD": url, "x-default": url } },
     openGraph: {
@@ -45,12 +47,12 @@ export function organizationJsonLd(s: Record<string, string> = DEFAULT_SETTINGS)
     description:
       "Entreprise technologique spécialisée en intelligence artificielle, agents IA, automatisation des entreprises et développement de solutions numériques.",
     foundingDate: "2026-01-13",
-    founder: { "@type": "Person", name: s["company.founder"] },
+    founder: { "@type": "Person", name: s["company.founder"], jobTitle: s["company.founderTitle"], image: absoluteUrl("/images/scotty-kif-portrait.webp") },
     email: s["company.email"],
     telephone: s["company.phone"].replace(/\s/g, ""),
     address: { "@type": "PostalAddress", addressLocality: "Kinshasa", addressCountry: "CD" },
     areaServed: ["CD", "Africa", "Worldwide"],
-    sameAs: [s["social.linkedin"], s["social.facebook"]].filter(Boolean),
+    sameAs: [s["social.linkedin"], s["social.facebook"], s["social.whatsappChannel"]].filter(Boolean),
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
@@ -111,7 +113,7 @@ export function professionalServiceJsonLd(s: Record<string, string> = DEFAULT_SE
       { "@type": "Country", name: "République démocratique du Congo" },
       { "@type": "Continent", name: "Afrique" },
     ],
-    founder: { "@type": "Person", name: s["company.founder"], jobTitle: "Fondateur et PDG" },
+    founder: { "@type": "Person", name: s["company.founder"], jobTitle: s["company.founderTitle"] },
     parentOrganization: { "@id": `${SITE_URL}/#organization` },
     knowsAbout: [
       "Intelligence artificielle",
@@ -125,5 +127,20 @@ export function professionalServiceJsonLd(s: Record<string, string> = DEFAULT_SE
       "Transformation numérique",
     ],
     sameAs: [s["social.linkedin"], s["social.facebook"]].filter(Boolean),
+  };
+}
+
+export function founderJsonLd(s: Record<string, string> = DEFAULT_SETTINGS) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${SITE_URL}/a-propos#fondateur`,
+    name: s["company.founder"],
+    jobTitle: s["company.founderTitle"],
+    description: s["about.founderBio"],
+    image: absoluteUrl("/images/scotty-kif-portrait.webp"),
+    worksFor: { "@id": `${SITE_URL}/#organization` },
+    sameAs: [s["social.whatsappChannelFounder"]].filter(Boolean),
+    address: { "@type": "PostalAddress", addressLocality: "Kinshasa", addressCountry: "CD" },
   };
 }

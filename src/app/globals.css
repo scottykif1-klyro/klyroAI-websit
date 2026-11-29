@@ -88,6 +88,7 @@
   }
   body {
     @apply bg-white font-sans text-ink antialiased;
+    overflow-x: clip;
     font-feature-settings: "cv11", "ss01";
     text-rendering: optimizeLegibility;
   }
@@ -259,3 +260,60 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* Écosystème : flux lumineux et noyau pulsant */
+@keyframes eco-flow { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
+@keyframes eco-pulse {
+  0%, 100% { box-shadow: 0 0 60px 6px rgb(47 99 255 / 0.45); }
+  50% { box-shadow: 0 0 110px 18px rgb(61 184 248 / 0.6); }
+}
+.eco-flow { stroke-dasharray: 40 220; animation: eco-flow 2.6s linear infinite; }
+.eco-core { animation: eco-pulse 3.2s ease-in-out infinite; }
+
+/* Vitrines : apparition échelonnée des éléments de maquette */
+@keyframes float-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes typing { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-3px); opacity: 1; } }
+@keyframes wf-flow { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
+@keyframes bar-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes grow-bar { from { width: 0; } to { width: 72%; } }
+
+.js .showcase .float-in { opacity: 0; }
+.js .showcase.is-visible .float-in { animation: float-in 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) var(--fd, 0ms) both; }
+.bar-rise { transform-origin: bottom; }
+.js .showcase .bar-rise { transform: scaleY(0); }
+.js .showcase.is-visible .bar-rise { animation: bar-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--fd, 0ms) both; }
+.grow-bar { width: 72%; }
+.js .showcase.is-visible .grow-bar { animation: grow-bar 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both; }
+.typing-dot { animation: typing 1.2s ease-in-out infinite; }
+.wf-flow { stroke-dasharray: 26 174; animation: wf-flow 2s linear infinite; }
+
+/* Carrousel des secteurs */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Réponses de l'assistant IA */
+.agent-md > * + * { margin-top: 0.6em; }
+.agent-md ul { list-style: disc; padding-left: 1.2em; }
+.agent-md ol { list-style: decimal; padding-left: 1.2em; }
+.agent-md li + li { margin-top: 0.25em; }
+.agent-md a { color: var(--color-brand-600); text-decoration: underline; text-underline-offset: 3px; word-break: break-word; }
+.agent-md strong { font-weight: 600; }
+.agent-md h2, .agent-md h3, .agent-md h4 { font-size: 1em; font-weight: 700; margin-top: 0.8em; }
+
+/* Diaporama de l'accueil */
+.hero-slide { opacity: 0; transition: opacity 1.4s ease-in-out; }
+.hero-slide.is-active { opacity: 1; }
+.hero-slide:not(.is-active) .hero-photo { animation: none !important; }
+
+/* Fil défilant des logos */
+@keyframes logo-scroll { to { transform: translateX(-50%); } }
+.logo-track { animation: logo-scroll linear infinite; }
+.brand-logo:hover { color: var(--brand); }
+@media (prefers-reduced-motion: reduce) { .logo-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } }
+
+/* Vidéo de l'accueil : léger mouvement sans dépasser du cadre */
+@keyframes video-drift { from { transform: scale(1.06); } to { transform: scale(1); } }
+.hero-slide.is-active .hero-video { animation: video-drift 7s ease-out both; transform-origin: center; }

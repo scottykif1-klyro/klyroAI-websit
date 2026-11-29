@@ -66,6 +66,12 @@ export default async function ContactPage({ searchParams }: Props) {
               <a href={settings["social.facebook"]} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-line p-3.5 font-medium transition hover:border-brand-300 hover:bg-surface">
                 <FacebookIcon className="h-5 w-5 text-[#1877F2]" /> Facebook
               </a>
+              <a href={settings["social.whatsappChannel"]} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-line p-3.5 font-medium transition hover:border-brand-300 hover:bg-surface">
+                <WhatsAppIcon className="h-5 w-5 text-[#25D366]" /> Chaîne WhatsApp KlyroIA
+              </a>
+              <a href={settings["social.whatsappChannelFounder"]} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-line p-3.5 font-medium transition hover:border-brand-300 hover:bg-surface">
+                <WhatsAppIcon className="h-5 w-5 text-[#25D366]" /> Chaîne WhatsApp du fondateur
+              </a>
             </div>
           </div>
         </aside>
