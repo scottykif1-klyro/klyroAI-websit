@@ -1,11 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { Icon } from "@/components/ui/icon";
 
-type Sector = { slug: string; name: string; icon: string; summary: string; useCases: string[] };
+type Sector = { slug: string; name: string; icon: string; imageUrl: string; summary: string; useCases: string[] };
 
 const GRADIENTS = [
   "from-[#0c1433] via-[#18339b] to-[#2f63ff]",
@@ -37,10 +38,19 @@ export function SectorsCarousel({ sectors }: { sectors: Sector[] }) {
           <li key={s.slug} className="w-[85%] shrink-0 snap-start sm:w-[340px]">
             <Link
               href={`/secteurs#${s.slug}`}
-              className={`group relative flex h-[420px] flex-col overflow-hidden rounded-3xl bg-gradient-to-br p-7 text-white shadow-lift transition duration-500 hover:-translate-y-1.5 ${GRADIENTS[i % GRADIENTS.length]}`}
+              className={`group relative flex h-[440px] flex-col overflow-hidden rounded-3xl bg-gradient-to-br p-7 text-white shadow-lift transition duration-500 hover:-translate-y-1.5 ${GRADIENTS[i % GRADIENTS.length]}`}
             >
-              <div className="bg-grid-night absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden />
-              <Icon name={s.icon} className="absolute -right-6 -bottom-6 h-48 w-48 text-white/[0.07] transition duration-700 group-hover:scale-110 group-hover:rotate-6" />
+              {s.imageUrl ? (
+                <>
+                  <Image src={s.imageUrl} alt={s.name} fill sizes="340px" className="object-cover transition duration-700 group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-night via-night/75 to-night/10" aria-hidden />
+                </>
+              ) : (
+                <>
+                  <div className="bg-grid-night absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden />
+                  <Icon name={s.icon} className="absolute -right-6 -bottom-6 h-48 w-48 text-white/[0.07] transition duration-700 group-hover:scale-110 group-hover:rotate-6" />
+                </>
+              )}
               <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 backdrop-blur ring-1 ring-white/20">
                 <Icon name={s.icon} className="h-7 w-7" />
               </span>

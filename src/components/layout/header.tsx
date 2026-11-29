@@ -44,7 +44,7 @@ export function Header({ services }: { services: NavService[] }) {
   }, [open]);
 
   // Sur l'accueil, l'en-tête est transparent (texte blanc) au-dessus de la photo plein écran.
-  const overHero = pathname === "/" && !scrolled && !open;
+  const overHero = (pathname === "/" || /^\/services\/[^/]+$/.test(pathname)) && !scrolled && !open;
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const openMega = () => {

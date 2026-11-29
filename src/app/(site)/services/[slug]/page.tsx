@@ -9,6 +9,8 @@ import { CtaBand } from "@/components/cta-band";
 import { getService, getServices } from "@/lib/queries";
 import { JsonLd, pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
+import Image from "next/image";
+import { serviceVisual } from "@/content/visuals";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,6 +25,7 @@ export default async function ServicePage({ params }: Props) {
   const [service, all] = await Promise.all([getService(slug), getServices()]);
   if (!service) notFound();
   const others = all.filter((s) => s.slug !== slug).slice(0, 3);
+  const visual = serviceVisual(service);
 
   return (
     <>
@@ -42,22 +45,26 @@ export default async function ServicePage({ params }: Props) {
           },
         }}
       />
-      <section className="relative overflow-hidden border-b border-line bg-surface">
-        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" aria-hidden />
-        <div className="container-x relative pt-32 pb-16 sm:pt-36">
-          <Breadcrumbs items={[{ name: "Services", path: "/services" }, { name: service.title, path: `/services/${service.slug}` }]} />
+      <section className="relative isolate flex min-h-[78svh] items-end overflow-hidden bg-night text-white">
+        {visual && <Image src={visual.src} alt={visual.alt} fill priority sizes="100vw" className="-z-20 object-cover" />}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/70 to-night/30" aria-hidden />
+        <div className="container-x relative w-full pt-32 pb-14 sm:pt-36">
+          <div className="[&_a]:text-white/70 [&_a:hover]:text-white [&_nav]:text-white/70 [&_span[aria-current]]:text-white">
+            <Breadcrumbs items={[{ name: "Services", path: "/services" }, { name: service.title, path: `/services/${service.slug}` }]} />
+          </div>
           <div className="mt-10 max-w-3xl" data-reveal>
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500 text-white shadow-glow">
               <Icon name={service.icon} className="h-7 w-7" />
             </span>
-            <h1 className="mt-6 text-4xl leading-tight font-extrabold sm:text-5xl">{service.title}</h1>
-            <p className="mt-5 text-xl leading-relaxed text-muted">{service.summary}</p>
+            <h1 className="mt-6 text-4xl leading-tight font-extrabold text-white sm:text-6xl">{service.title}</h1>
+            <p className="mt-5 text-xl leading-relaxed text-white/80">{service.summary}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <LinkButton href={`/contact?service=${encodeURIComponent(service.title)}`} size="lg">
                 Demander un accompagnement <ArrowRight className="h-4 w-4" aria-hidden />
               </LinkButton>
-              <LinkButton href="/services" variant="secondary" size="lg">Tous nos services</LinkButton>
+              <LinkButton href="/services" variant="outline-night" size="lg">Tous nos services</LinkButton>
             </div>
+            {visual && <p className="mt-8 max-w-xl border-l-2 border-sky-400 pl-4 text-sm text-white/65">{visual.caption}</p>}
           </div>
         </div>
       </section>

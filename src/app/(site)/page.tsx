@@ -12,15 +12,18 @@ import { ScrollText } from "@/components/home/scroll-text";
 import { Ecosystem } from "@/components/home/ecosystem";
 import { AgentShowcaseVisual, PlatformShowcaseVisual, Showcase, WorkflowShowcaseVisual } from "@/components/home/showcase";
 import { SectorsCarousel } from "@/components/home/sectors-carousel";
-import { ExpertiseMarquee, HomeHero } from "@/components/home/hero";
+import { HomeHero } from "@/components/home/hero";
+import { LogoMarquee } from "@/components/home/logo-marquee";
 import { Faq, HOME_FAQ } from "@/components/home/faq";
 import Image from "next/image";
 import { getSettings } from "@/lib/settings";
 import { getPosts, getProducts, getProjects, getSectors, getServices } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
+import { MISSION_VISUALS, serviceVisual } from "@/content/visuals";
 
 export const metadata: Metadata = pageMetadata({
-  title: "KlyroIA — Intelligence artificielle, agents IA et automatisation pour les entreprises",
+  title: "KlyroIA | Agents IA et automatisation pour entreprises à Kinshasa",
+  absoluteTitle: true,
   description:
     "Agents IA, automatisation intelligente et solutions numériques : KlyroIA, entreprise technologique basée à Kinshasa, transforme les entreprises grâce à l'intelligence artificielle.",
   path: "/",
@@ -53,7 +56,7 @@ export default async function HomePage() {
   return (
     <>
       <HomeHero tagline={settings["company.tagline"]} title={settings["home.heroTitle"]} subtitle={settings["home.heroSubtitle"]} />
-      <ExpertiseMarquee />
+      <LogoMarquee />
 
       {/* ───────────── MANIFESTE (mots illuminés au défilement) ───────────── */}
       <section className="container-x py-24 lg:py-36" aria-labelledby="manifeste">
@@ -76,6 +79,26 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ───────────── MISSION · VISION · OBJECTIF ───────────── */}
+      <section className="container-x pb-24 lg:pb-32" aria-labelledby="mvo-titre">
+        <h2 id="mvo-titre" className="sr-only">Mission, vision et objectif de KlyroIA</h2>
+        <div className="grid gap-5 lg:grid-cols-3">
+          {MISSION_VISUALS.map((m, i) => (
+            <figure key={m.key} className="group relative flex min-h-[460px] flex-col justify-end overflow-hidden rounded-3xl bg-night text-white" data-reveal style={{ ["--reveal-delay" as string]: `${i * 110}ms` }}>
+              <Image src={m.visual.src} alt={m.visual.alt} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover transition duration-[1.2s] group-hover:scale-105" />
+              <div className="absolute inset-0 bg-gradient-to-t from-night via-night/70 to-transparent" aria-hidden />
+              <div className="relative p-7">
+                <span className="eyebrow-night">{m.title}</span>
+                <p className="mt-4 text-lg leading-relaxed font-medium text-white">
+                  {m.key === "mission" ? settings["about.mission"] : m.key === "vision" ? settings["about.vision"] : settings["about.objective"]}
+                </p>
+                <figcaption className="mt-4 border-t border-white/15 pt-3 text-sm text-white/60">{m.visual.caption}</figcaption>
+              </div>
+            </figure>
+          ))}
         </div>
       </section>
 
@@ -158,20 +181,29 @@ export default async function HomePage() {
               <Link
                 key={s.slug}
                 href={`/services/${s.slug}`}
-                className={`group relative flex min-h-[230px] flex-col overflow-hidden rounded-3xl border border-line-night bg-gradient-to-b from-night-2 to-night p-7 transition duration-500 hover:-translate-y-1 hover:border-brand-400/60 ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}
+                className={`group relative flex flex-col overflow-hidden rounded-3xl border border-line-night bg-night p-7 transition duration-500 hover:-translate-y-1 hover:border-brand-400/60 ${i < 2 ? "min-h-[380px] lg:col-span-3" : "min-h-[340px] lg:col-span-2"}`}
                 data-reveal
                 style={{ ["--reveal-delay" as string]: `${(i % 3) * 90}ms` }}
               >
-                <div className="absolute -top-24 -right-24 h-56 w-56 rounded-full bg-brand-500/25 opacity-0 blur-3xl transition duration-500 group-hover:opacity-100" aria-hidden />
-                <div className="flex items-start justify-between">
+                {serviceVisual(s) && (
+                  <Image
+                    src={serviceVisual(s)!.src}
+                    alt={serviceVisual(s)!.alt}
+                    fill
+                    sizes="(min-width:1024px) 50vw, 100vw"
+                    className="object-cover opacity-70 transition duration-700 group-hover:scale-105 group-hover:opacity-90"
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-night via-night/80 to-night/20" aria-hidden />
+                <div className="relative flex items-start justify-between">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-deep text-white shadow-glow transition duration-500 group-hover:scale-110 group-hover:rotate-[-6deg]">
                     <Icon name={s.icon} className="h-6 w-6" />
                   </span>
                   <span className="font-display text-sm font-bold text-white/25">{String(i + 1).padStart(2, "0")}</span>
                 </div>
-                <h3 className={`mt-6 font-bold text-white ${i < 2 ? "text-2xl" : "text-xl"}`}>{s.title}</h3>
-                <p className="mt-2 flex-1 leading-relaxed text-white/60">{s.summary}</p>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-sky-400">
+                <h3 className={`relative mt-auto pt-16 font-bold text-white ${i < 2 ? "text-2xl sm:text-3xl" : "text-xl"}`}>{s.title}</h3>
+                <p className="relative mt-2 leading-relaxed text-white/75">{s.summary}</p>
+                <span className="relative mt-5 inline-flex items-center gap-2 text-sm font-semibold text-sky-400">
                   En savoir plus
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 transition group-hover:translate-x-1 group-hover:bg-brand-500 group-hover:text-white">
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden />
@@ -235,12 +267,12 @@ export default async function HomePage() {
         <div className="container-x">
           <SectionHeading
             align="left"
-            eyebrow="Secteurs d'activité"
-            title="Des solutions pensées pour la réalité de chaque secteur"
-            intro="Quelques exemples d'usages de l'intelligence artificielle que nous pouvons concevoir pour votre domaine."
+            eyebrow="Ce que nous automatisons"
+            title="Hôtels, restaurants, églises, cliniques, entreprises : tout peut gagner du temps"
+            intro="Quelques exemples d'usages de l'intelligence artificielle et de l'automatisation que nous pouvons concevoir pour votre organisation."
           />
           <div className="mt-6">
-            <SectorsCarousel sectors={sectors.map(({ slug, name, icon, summary, useCases }) => ({ slug, name, icon, summary, useCases }))} />
+            <SectorsCarousel sectors={sectors.map(({ slug, name, icon, imageUrl, summary, useCases }) => ({ slug, name, icon, imageUrl, summary, useCases }))} />
           </div>
         </div>
       </section>
@@ -312,15 +344,16 @@ export default async function HomePage() {
           <div className="relative" data-reveal style={{ ["--reveal-delay" as string]: "120ms" }}>
             <div className="group relative aspect-[4/5] overflow-hidden rounded-3xl shadow-lift sm:aspect-[5/5] lg:aspect-[4/5]">
               <Image
-                src={settings["about.founderPhoto"] || "/images/scotty-kif.webp"}
+                src={settings["about.founderPhoto"] || "/images/scotty-kif-portrait.webp"}
                 alt={`${settings["company.founder"]}, fondateur et PDG de KlyroIA`}
                 fill
                 sizes="(min-width:1024px) 40vw, 100vw"
                 className="object-cover object-top transition duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/90 to-transparent p-6 pt-24 sm:pb-14">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/95 via-night/70 to-transparent p-6 pt-24 sm:pb-14">
                 <p className="font-display text-xl font-bold text-white">{settings["company.founder"]}</p>
-                <p className="text-sm text-white/75">Fondateur et PDG de KlyroIA</p>
+                <p className="text-sm font-medium text-sky-400">Fondateur et PDG de KlyroIA</p>
+                <p className="mt-1 text-sm text-white/75">{settings["company.founderTitle"]}</p>
               </div>
             </div>
             <dl className="absolute -bottom-6 -left-4 hidden gap-3 sm:flex">

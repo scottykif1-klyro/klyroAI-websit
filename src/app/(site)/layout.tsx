@@ -2,8 +2,8 @@ export const dynamic = "force-dynamic";
 
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
-import { getSettings, whatsappLink } from "@/lib/settings";
+import { AiAgent } from "@/components/agent/ai-agent";
+import { getSettings } from "@/lib/settings";
 import { getServices } from "@/lib/queries";
 import { JsonLd, organizationJsonLd, professionalServiceJsonLd, websiteJsonLd } from "@/lib/seo";
 import { cookies } from "next/headers";
@@ -23,7 +23,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Footer settings={settings} services={nav} />
       <CookieConsent initial={consent} />
       <ConsentScripts initial={consent} />
-      <WhatsAppFloat href={whatsappLink(settings, "Bonjour KlyroIA, je souhaite échanger sur un projet.")} />
+      <AiAgent whatsappNumber={(settings["company.whatsapp"] || "").replace(/\D/g, "")} />
     </>
   );
 }

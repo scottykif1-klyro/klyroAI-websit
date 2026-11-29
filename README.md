@@ -50,9 +50,14 @@ npm run dev                 # http://localhost:3000  — administration : /admin
 
 **Messagerie Hostinger** : `SMTP_HOST=smtp.hostinger.com`, `SMTP_PORT=465`, `SMTP_SECURE=true`, `SMTP_USER=support@klyroia.com`, `SMTP_PASSWORD=` mot de passe de la boîte (hPanel → E-mails).
 | `CONTACT_TO` | non | Destinataire des demandes (défaut : `support@klyroia.com`). |
+| `ANTHROPIC_API_KEY` | oui (assistant IA) | Clé API Anthropic pour l'assistant du site (modèle `claude-opus-5-5`, secours automatique activé). Sans clé, l'assistant affiche un message renvoyant vers WhatsApp. |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` / `NEXT_PUBLIC_BING_SITE_VERIFICATION` | non | Codes de vérification Google Search Console / Bing Webmaster Tools. |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | non | Google Analytics 4 (`G-…`), chargé **uniquement** si le visiteur accepte la mesure d'audience. |
 | `NEXT_PUBLIC_META_PIXEL_ID` | non | Pixel Meta, chargé **uniquement** si le visiteur accepte les cookies marketing. |
+
+## Assistant IA
+
+Bouton en bas à droite de chaque page : il répond uniquement aux questions sur KlyroIA à partir des contenus officiels (services, secteurs, coordonnées, FAQ — lus en base et mis en cache), et propose à chaque réponse de poursuivre avec un conseiller sur WhatsApp. Route serveur : `src/app/api/agent/route.ts` (streaming, limite de 30 messages par visiteur et par 10 minutes). Consignes : `src/lib/agent/knowledge.ts`.
 
 ## Cookies
 

@@ -15,6 +15,9 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   "company.founder": "Scotty Kif",
   "social.facebook": "https://www.facebook.com/share/1FY9uUqwF2/?mibextid=wwXIfr",
   "social.linkedin": "https://www.linkedin.com/company/klyroia/",
+  "social.whatsappChannel": "https://whatsapp.com/channel/0029VbCDRlT9cDDS6Bbzd42L",
+  "social.whatsappChannelFounder": "https://whatsapp.com/channel/0029Vb8oFWwGufIoNC6u6p16",
+  "company.founderTitle": "Ingénieur IA, entrepreneur, coach, formateur et créateur de solutions digitales",
 
   "home.heroTitle": "Nous transformons les entreprises grâce à l'intelligence artificielle.",
   "home.heroSubtitle":
@@ -31,11 +34,13 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
     "Accompagner les entreprises, les entrepreneurs, les institutions et les organisations dans leur transformation numérique grâce à des technologies intelligentes, des systèmes automatisés et des solutions logicielles innovantes.",
   "about.vision":
     "Devenir une référence de l'intelligence artificielle appliquée aux entreprises, depuis Kinshasa vers l'Afrique et l'international, en rendant les technologies intelligentes accessibles, utiles et mesurables pour chaque organisation.",
+  "about.objective":
+    "Faire de l'intelligence artificielle un levier concret de croissance pour chaque organisation que nous accompagnons, en livrant des solutions utiles, fiables et réellement adoptées par les équipes.",
   "about.approach":
     "Chaque projet commence par la compréhension de vos opérations. Nous identifions les tâches à forte valeur d'automatisation, concevons une solution adaptée, la développons avec rigueur, puis l'intégrons à vos outils existants et accompagnons vos équipes dans son adoption.",
-  "about.founderPhoto": "/images/scotty-kif.webp",
+  "about.founderPhoto": "/images/scotty-kif-portrait.webp",
   "about.founderBio":
-    "Scotty Kif est le fondateur et président-directeur général de KlyroIA. Il a créé l'entreprise en janvier 2026 avec la conviction que l'intelligence artificielle peut devenir un levier de performance concret pour les entreprises et les organisations, en République démocratique du Congo comme à l'international. Il pilote la vision, la stratégie et le développement de KlyroIA.",
+    "Scotty Kif est le fondateur et président-directeur général de KlyroIA. Ingénieur IA, entrepreneur, coach, formateur et créateur de solutions digitales, il a créé l'entreprise en janvier 2026 avec la conviction que l'intelligence artificielle peut devenir un levier de performance concret pour les entreprises et les organisations, en République démocratique du Congo comme à l'international. Il pilote la vision, la stratégie et le développement de KlyroIA, et accompagne lui-même dirigeants et équipes dans l'adoption de l'IA.",
 };
 
 export const SETTINGS_GROUPS: { title: string; description: string; keys: { key: string; label: string; multiline?: boolean }[] }[] = [
@@ -53,6 +58,9 @@ export const SETTINGS_GROUPS: { title: string; description: string; keys: { key:
       { key: "company.founder", label: "Fondateur et PDG" },
       { key: "social.facebook", label: "Lien Facebook" },
       { key: "social.linkedin", label: "Lien LinkedIn" },
+      { key: "social.whatsappChannel", label: "Chaîne WhatsApp KlyroIA" },
+      { key: "social.whatsappChannelFounder", label: "Chaîne WhatsApp du fondateur" },
+      { key: "company.founderTitle", label: "Titre du fondateur" },
     ],
   },
   {
@@ -73,6 +81,7 @@ export const SETTINGS_GROUPS: { title: string; description: string; keys: { key:
       { key: "about.identity", label: "Notre identité", multiline: true },
       { key: "about.mission", label: "Notre mission", multiline: true },
       { key: "about.vision", label: "Notre vision", multiline: true },
+      { key: "about.objective", label: "Notre objectif", multiline: true },
       { key: "about.approach", label: "Notre approche", multiline: true },
       { key: "about.founderBio", label: "Présentation du fondateur", multiline: true },
       { key: "about.founderPhoto", label: "Photo du fondateur (adresse /images/… ou /media/… copiée depuis la Médiathèque)" },
@@ -441,6 +450,39 @@ export const DEFAULT_SECTORS: SectorSeed[] = [
       "Landing page et tunnel d'acquisition automatisé",
       "Prototype de plateforme SaaS ou d'application web",
       "Agent commercial qui répond aux prospects en continu",
+    ],
+  },
+  {
+    slug: "eglises",
+    name: "Églises et organisations religieuses",
+    icon: "landmark",
+    summary: "Mieux communiquer avec les fidèles et simplifier l'organisation de la vie de la communauté.",
+    useCases: [
+      "Annonces et rappels d'événements diffusés automatiquement sur WhatsApp",
+      "Gestion des membres, des groupes et des inscriptions",
+      "Assistant qui répond aux questions pratiques (horaires, lieux, activités)",
+    ],
+  },
+  {
+    slug: "commerces-boutiques",
+    name: "Commerces et boutiques",
+    icon: "cart",
+    summary: "Vendre plus facilement et suivre ses stocks et ses clients sans effort.",
+    useCases: [
+      "Catalogue et prise de commande sur WhatsApp",
+      "Boutique en ligne connectée aux paiements",
+      "Relances et promotions envoyées aux bons clients",
+    ],
+  },
+  {
+    slug: "salles-de-sport",
+    name: "Salles de sport",
+    icon: "users",
+    summary: "Fidéliser les membres et automatiser les inscriptions et les rappels.",
+    useCases: [
+      "Inscriptions et réservations de séances en ligne",
+      "Rappels d'abonnement et de paiement automatiques",
+      "Agent IA qui renseigne sur les formules et les horaires",
     ],
   },
   {
