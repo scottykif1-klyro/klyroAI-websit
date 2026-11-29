@@ -33,7 +33,7 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
     "Devenir une référence de l'intelligence artificielle appliquée aux entreprises, depuis Kinshasa vers l'Afrique et l'international, en rendant les technologies intelligentes accessibles, utiles et mesurables pour chaque organisation.",
   "about.approach":
     "Chaque projet commence par la compréhension de vos opérations. Nous identifions les tâches à forte valeur d'automatisation, concevons une solution adaptée, la développons avec rigueur, puis l'intégrons à vos outils existants et accompagnons vos équipes dans son adoption.",
-  "about.founderPhoto": "",
+  "about.founderPhoto": "/images/scotty-kif.webp",
   "about.founderBio":
     "Scotty Kif est le fondateur et président-directeur général de KlyroIA. Il a créé l'entreprise en janvier 2026 avec la conviction que l'intelligence artificielle peut devenir un levier de performance concret pour les entreprises et les organisations, en République démocratique du Congo comme à l'international. Il pilote la vision, la stratégie et le développement de KlyroIA.",
 };
@@ -75,7 +75,7 @@ export const SETTINGS_GROUPS: { title: string; description: string; keys: { key:
       { key: "about.vision", label: "Notre vision", multiline: true },
       { key: "about.approach", label: "Notre approche", multiline: true },
       { key: "about.founderBio", label: "Présentation du fondateur", multiline: true },
-      { key: "about.founderPhoto", label: "Photo du fondateur (adresse /media/… copiée depuis la Médiathèque, optionnel)" },
+      { key: "about.founderPhoto", label: "Photo du fondateur (adresse /images/… ou /media/… copiée depuis la Médiathèque)" },
     ],
   },
 ];

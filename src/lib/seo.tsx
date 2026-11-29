@@ -77,3 +77,53 @@ export function JsonLd({ data }: { data: unknown }) {
     />
   );
 }
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    url: SITE_URL,
+    name: "KlyroIA",
+    alternateName: ["Klyro IA", "KlyroIA RDC"],
+    description: "Intelligence artificielle, agents IA, automatisation et solutions numériques pour les entreprises.",
+    inLanguage: "fr",
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+}
+
+export function professionalServiceJsonLd(s: Record<string, string> = DEFAULT_SETTINGS) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${SITE_URL}/#business`,
+    name: "KlyroIA",
+    url: SITE_URL,
+    image: absoluteUrl("/images/klyroia-hero.webp"),
+    logo: absoluteUrl("/brand/klyroia-mark.png"),
+    slogan: s["company.tagline"],
+    description:
+      "Agence et entreprise technologique en intelligence artificielle à Kinshasa : agents IA WhatsApp, automatisation des entreprises, création de sites web, développement logiciel, formation IA et conseil en transformation numérique.",
+    email: s["company.email"],
+    telephone: s["company.phone"].replace(/\s/g, ""),
+    address: { "@type": "PostalAddress", addressLocality: "Kinshasa", addressRegion: "Kinshasa", addressCountry: "CD" },
+    areaServed: [
+      { "@type": "Country", name: "République démocratique du Congo" },
+      { "@type": "Continent", name: "Afrique" },
+    ],
+    founder: { "@type": "Person", name: s["company.founder"], jobTitle: "Fondateur et PDG" },
+    parentOrganization: { "@id": `${SITE_URL}/#organization` },
+    knowsAbout: [
+      "Intelligence artificielle",
+      "Agents IA",
+      "Chatbots WhatsApp",
+      "Automatisation des processus",
+      "Développement web",
+      "Plateformes SaaS",
+      "CRM",
+      "Marketing digital",
+      "Transformation numérique",
+    ],
+    sameAs: [s["social.linkedin"], s["social.facebook"]].filter(Boolean),
+  };
+}

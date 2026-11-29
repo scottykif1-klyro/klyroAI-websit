@@ -47,6 +47,13 @@ npm run dev                 # http://localhost:3000  — administration : /admin
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD` | recommandé | Serveur d'envoi des e-mails. Sans SMTP, les demandes sont enregistrées en base mais pas transmises par e-mail (un avertissement s'affiche dans l'admin). |
 | `MAIL_FROM` | recommandé | Expéditeur, ex. `KlyroIA <no-reply@klyroia.com>` (domaine autorisé chez le fournisseur SMTP, SPF/DKIM configurés). |
 | `CONTACT_TO` | non | Destinataire des demandes (défaut : `support@klyroia.com`). |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` / `NEXT_PUBLIC_BING_SITE_VERIFICATION` | non | Codes de vérification Google Search Console / Bing Webmaster Tools. |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | non | Google Analytics 4 (`G-…`), chargé **uniquement** si le visiteur accepte la mesure d'audience. |
+| `NEXT_PUBLIC_META_PIXEL_ID` | non | Pixel Meta, chargé **uniquement** si le visiteur accepte les cookies marketing. |
+
+## Cookies
+
+À la première visite, une fenêtre demande le consentement avant l'accès au site : **Tout accepter**, **Tout refuser** ou **Personnaliser** (nécessaires / mesure d'audience / marketing). Le choix est conservé 6 mois dans le cookie `klyroia_consent` et modifiable via « Gérer les cookies » en pied de page. Aucun outil tiers n'est chargé sans accord.
 
 ## Déploiement sur www.klyroia.com
 
@@ -84,6 +91,10 @@ Utilisez un gestionnaire de processus (pm2, systemd) et un proxy inverse qui tra
 
 Toutes les chaînes de navigation sont centralisées (`src/lib/site.ts`) et les métadonnées déclarent déjà `fr-CD` / `x-default`.
 Pour ajouter l'anglais : introduire un segment `src/app/(site)/[locale]/`, des dictionnaires `fr`/`en`, des colonnes de traduction (ou tables `*_translations`) et des `alternates.languages` par page.
+
+## Photos
+
+`public/images/` (accueil plein écran, portrait du fondateur, image de partage) est généré depuis `scripts/assets/klyroia-hero-source.png` par `node scripts/build-photos.mjs`.
 
 ## Logo
 

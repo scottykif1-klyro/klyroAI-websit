@@ -43,6 +43,9 @@ export function Header({ services }: { services: NavService[] }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // Sur l'accueil, l'en-tête est transparent (texte blanc) au-dessus de la photo plein écran.
+  const overHero = pathname === "/" && !scrolled && !open;
+
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const openMega = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -57,14 +60,14 @@ export function Header({ services }: { services: NavService[] }) {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled || open ? "border-b border-line/80 bg-white/85 shadow-[0_1px_0_rgb(10_18_48/0.02)] backdrop-blur-xl" : "bg-transparent",
+        overHero ? "bg-gradient-to-b from-night/60 to-transparent" : scrolled || open ? "border-b border-line/80 bg-white/85 shadow-[0_1px_0_rgb(10_18_48/0.02)] backdrop-blur-xl" : "bg-transparent",
       )}
     >
       <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow">
         Aller au contenu
       </a>
       <div className="container-x flex h-[4.5rem] items-center justify-between gap-6">
-        <Logo priority />
+        <Logo priority variant={overHero ? "light" : "dark"} />
 
         <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((link) =>
@@ -77,7 +80,7 @@ export function Header({ services }: { services: NavService[] }) {
                   onClick={() => setMegaOpen((v) => !v)}
                   className={cn(
                     "inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[15px] font-medium transition hover:text-brand-600",
-                    isActive(link.href) ? "text-brand-600" : "text-ink-soft",
+                    overHero ? "text-white/90 hover:text-white" : isActive(link.href) ? "text-brand-600" : "text-ink-soft",
                   )}
                 >
                   {link.label}
@@ -121,7 +124,7 @@ export function Header({ services }: { services: NavService[] }) {
                 href={link.href}
                 className={cn(
                   "rounded-full px-3.5 py-2 text-[15px] font-medium transition hover:text-brand-600",
-                  isActive(link.href) ? "text-brand-600" : "text-ink-soft",
+                  overHero ? "text-white/90 hover:text-white" : isActive(link.href) ? "text-brand-600" : "text-ink-soft",
                 )}
                 aria-current={isActive(link.href) ? "page" : undefined}
               >
@@ -140,7 +143,10 @@ export function Header({ services }: { services: NavService[] }) {
           </span>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-ink lg:hidden"
+            className={cn(
+              "inline-flex h-11 w-11 items-center justify-center rounded-full border lg:hidden",
+              overHero ? "border-white/25 bg-white/10 text-white backdrop-blur-md" : "border-line bg-white text-ink",
+            )}
             aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={open}
             aria-controls="menu-mobile"

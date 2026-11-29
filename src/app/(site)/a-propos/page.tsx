@@ -103,7 +103,7 @@ export default async function AboutPage() {
         <div className="grid items-center gap-12 overflow-hidden rounded-3xl bg-night p-8 sm:p-12 lg:grid-cols-[320px_1fr] lg:gap-16 lg:p-16" data-reveal>
           <div className="relative mx-auto flex aspect-square w-full max-w-[280px] items-center justify-center rounded-3xl bg-gradient-to-br from-night-3 to-night-2 ring-1 ring-line-night">
             {s["about.founderPhoto"] ? (
-              <Image src={s["about.founderPhoto"]} alt={`Portrait de ${s["company.founder"]}`} fill className="rounded-3xl object-cover" sizes="280px" />
+              <Image src={s["about.founderPhoto"]} alt={`Portrait de ${s["company.founder"]}`} fill className="rounded-3xl object-cover object-top" sizes="280px" />
             ) : (
               <>
                 <div className="bg-grid-night absolute inset-0 rounded-3xl" aria-hidden />

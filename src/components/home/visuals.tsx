@@ -2,7 +2,7 @@
  * Illustrations d'interface originales (HTML/CSS) — représentations génériques
  * des solutions KlyroIA. Elles n'affichent aucune donnée réelle ni statistique.
  */
-import { Bot, Check, CalendarCheck, Database, Mail, MessageSquare, Sparkles, UserCheck, Zap } from "lucide-react";
+import { Bot, Check, CalendarCheck, Database, MessageSquare, Sparkles, UserCheck, Zap } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 
@@ -141,19 +141,6 @@ export function DashboardMockup({ className }: { className?: string }) {
             ))}
           </div>
         </div>
-      </div>
-    </div>
-  );
-}
-
-export function HeroVisual() {
-  return (
-    <div className="relative mx-auto w-full max-w-[540px]">
-      <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-sky-400/20 via-brand-500/15 to-indigo-deep/20 blur-2xl" aria-hidden />
-      <ChatMockup className="relative w-[88%] sm:w-[78%]" />
-      <WorkflowMockup className="relative mt-[-3.5rem] ml-auto w-[86%] animate-float sm:mt-[-6rem] sm:w-[70%]" />
-      <div className="absolute top-8 -right-2 hidden items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-xs font-semibold shadow-card sm:flex">
-        <Mail className="h-4 w-4 text-brand-500" aria-hidden /> Relance automatique envoyée
       </div>
     </div>
   );

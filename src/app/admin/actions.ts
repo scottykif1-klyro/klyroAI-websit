@@ -197,7 +197,7 @@ export async function saveSettings(_prev: FormState, formData: FormData): Promis
     if (r.key.startsWith("social.") && r.value && !/^https:\/\//.test(r.value)) return { error: `Lien invalide pour ${r.key} (https:// requis).` };
     if (r.key === "company.email" && r.value && !z.string().email().safeParse(r.value).success) return { error: "Adresse e-mail invalide." };
     if (r.key === "company.whatsapp") r.value = r.value.replace(/\D/g, "");
-    if (r.key === "about.founderPhoto" && r.value && !/^(\/media\/|https:\/\/)/.test(r.value)) return { error: "Photo du fondateur : adresse /media/… ou https://… attendue." };
+    if (r.key === "about.founderPhoto" && r.value && !/^(\/media\/|\/images\/|https:\/\/)/.test(r.value)) return { error: "Photo du fondateur : adresse /media/…, /images/… ou https://… attendue." };
   }
   for (const r of rows) {
     await db.insert(schema.settings).values(r).onConflictDoUpdate({ target: schema.settings.key, set: { value: r.value } });

@@ -33,9 +33,16 @@ export default async function PrivacyPage() {
           </p>
           <h2>Cookies</h2>
           <p>
-            Le site public n&apos;utilise pas de cookies publicitaires ni de traceurs tiers. Un cookie technique est utilisé uniquement pour la connexion des
-            membres de l&apos;équipe à l&apos;espace d&apos;administration.
+            Lors de votre première visite, nous vous demandons votre accord avant tout dépôt de cookie non indispensable. Vous pouvez tout accepter,
+            tout refuser ou personnaliser vos choix par catégorie. Votre choix est conservé six mois, puis vous est de nouveau demandé. Vous pouvez le
+            modifier à tout moment grâce au lien « Gérer les cookies » en bas de chaque page.
           </p>
+          <ul>
+            <li><strong>Cookies strictement nécessaires</strong> (toujours actifs) : mémorisation de votre choix de cookies et cookie de session sécurisé de l&apos;espace d&apos;administration, réservé à l&apos;équipe KlyroIA.</li>
+            <li><strong>Mesure d&apos;audience</strong> (avec votre accord) : statistiques de fréquentation, par exemple via Google Analytics, pour améliorer le site.</li>
+            <li><strong>Marketing et réseaux sociaux</strong> (avec votre accord) : mesure de l&apos;efficacité de nos campagnes, par exemple via le pixel Meta (Facebook et Instagram).</li>
+          </ul>
+          <p>Si vous refusez, aucun outil de mesure d&apos;audience ni de marketing n&apos;est chargé, et vous accédez au site normalement.</p>
           <h2>Vos droits</h2>
           <p>
             Vous pouvez demander à consulter, corriger ou supprimer les informations vous concernant en écrivant à{" "}

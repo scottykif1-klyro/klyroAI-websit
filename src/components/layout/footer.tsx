@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { FacebookIcon, LinkedInIcon, WhatsAppIcon } from "@/components/ui/icon";
+import { CookieSettingsButton } from "@/components/consent/cookie-consent";
 import { telLink, whatsappLink, type SiteSettings } from "@/lib/settings";
 
 export function Footer({ settings, services }: { settings: SiteSettings; services: { slug: string; title: string }[] }) {
@@ -91,8 +92,9 @@ export function Footer({ settings, services }: { settings: SiteSettings; service
       <div className="relative border-t border-line-night">
         <div className="container-x flex flex-col gap-3 py-6 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} KlyroIA. Tous droits réservés.</p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/confidentialite" className="hover:text-white">Confidentialité</Link>
+            <CookieSettingsButton className="hover:text-white" />
             <Link href="/contact" className="hover:text-white">Nous contacter</Link>
           </div>
         </div>

@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  ArrowRight, BrainCircuit, CalendarDays, Check, Cog, Compass, Hammer, Handshake, Lightbulb, MapPin, Rocket, Search, Sparkles, User, Users,
+  ArrowRight, BrainCircuit, CalendarDays, Check, Cog, Compass, Hammer, Handshake, Lightbulb, MapPin, Rocket, Search, Sparkles, Users,
 } from "lucide-react";
 import { LinkButton } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { SectionHeading } from "@/components/ui/section";
 import { ServiceCard, ProductCard, ProjectCard, PostCard } from "@/components/cards";
 import { CtaBand } from "@/components/cta-band";
-import { ChatMockup, DashboardMockup, HeroVisual, WorkflowMockup } from "@/components/home/visuals";
+import { ChatMockup, DashboardMockup, WorkflowMockup } from "@/components/home/visuals";
+import { ExpertiseMarquee, HomeHero } from "@/components/home/hero";
+import { Faq, HOME_FAQ } from "@/components/home/faq";
+import Image from "next/image";
 import { getSettings } from "@/lib/settings";
 import { getPosts, getProducts, getProjects, getSectors, getServices } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
@@ -19,19 +22,6 @@ export const metadata: Metadata = pageMetadata({
     "Agents IA, automatisation intelligente et solutions numériques : KlyroIA, entreprise technologique basée à Kinshasa, transforme les entreprises grâce à l'intelligence artificielle.",
   path: "/",
 });
-
-function highlight(title: string) {
-  const key = "intelligence artificielle";
-  const idx = title.toLowerCase().indexOf(key);
-  if (idx === -1) return title;
-  return (
-    <>
-      {title.slice(0, idx)}
-      <span className="text-gradient">{title.slice(idx, idx + key.length)}</span>
-      {title.slice(idx + key.length)}
-    </>
-  );
-}
 
 const pillars = [
   { icon: BrainCircuit, title: "Intelligence artificielle", text: "Des agents et assistants capables de comprendre, de répondre et d'agir pour vos clients comme pour vos équipes." },
@@ -66,42 +56,8 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* ───────────── HERO ───────────── */}
-      <section className="relative overflow-hidden">
-        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_80%_60%_at_50%_0%,black,transparent)]" aria-hidden />
-        <div className="absolute -top-48 -right-40 h-[34rem] w-[34rem] rounded-full bg-brand-200/50 blur-3xl" aria-hidden />
-        <div className="absolute top-40 -left-40 h-80 w-80 rounded-full bg-sky-400/15 blur-3xl" aria-hidden />
-        <div className="container-x relative grid items-center gap-14 pt-32 pb-20 sm:pt-40 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pt-44 lg:pb-28">
-          <div>
-            <p className="eyebrow">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden /> Intelligence artificielle · Automatisation · Innovation
-            </p>
-            <h1
-              className="mt-6 text-[2.4rem] leading-[1.07] font-extrabold sm:text-[3.4rem] xl:text-[3.75rem]"
-            >
-              {highlight(settings["home.heroTitle"])}
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-              {settings["home.heroSubtitle"]}
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row" data-reveal style={{ ["--reveal-delay" as string]: "240ms" }}>
-              <LinkButton href="/solutions" size="lg">
-                Découvrir nos solutions <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden />
-              </LinkButton>
-              <LinkButton href="/contact" variant="secondary" size="lg">
-                Parlons de votre projet
-              </LinkButton>
-            </div>
-            <p className="mt-8 flex items-center gap-2 text-sm text-muted" data-reveal style={{ ["--reveal-delay" as string]: "320ms" }}>
-              <MapPin className="h-4 w-4 text-brand-500" aria-hidden />
-              Basée à Kinshasa, au service des entreprises en Afrique et à l&apos;international
-            </p>
-          </div>
-          <div data-reveal style={{ ["--reveal-delay" as string]: "200ms" }}>
-            <HeroVisual />
-          </div>
-        </div>
-      </section>
+      <HomeHero tagline={settings["company.tagline"]} title={settings["home.heroTitle"]} subtitle={settings["home.heroSubtitle"]} />
+      <ExpertiseMarquee />
 
       {/* ───────────── PILIERS ───────────── */}
       <section className="border-y border-line bg-surface" aria-labelledby="piliers">
@@ -365,20 +321,35 @@ export default async function HomePage() {
               Découvrir KlyroIA <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden />
             </LinkButton>
           </div>
-          <dl className="grid gap-4 sm:grid-cols-2" data-reveal style={{ ["--reveal-delay" as string]: "120ms" }}>
-            {[
-              { icon: CalendarDays, k: "Fondée le", v: settings["company.founded"] },
-              { icon: MapPin, k: "Siège", v: settings["company.address"] },
-              { icon: User, k: "Fondateur et PDG", v: settings["company.founder"] },
-              { icon: Sparkles, k: "Signature", v: settings["company.tagline"] },
-            ].map((f) => (
-              <div key={f.k} className="card p-6">
-                <f.icon className="h-5 w-5 text-brand-500" aria-hidden />
-                <dt className="mt-4 text-sm text-muted">{f.k}</dt>
-                <dd className="mt-1 font-display text-lg font-bold text-ink">{f.v}</dd>
+          <div className="relative" data-reveal style={{ ["--reveal-delay" as string]: "120ms" }}>
+            <div className="group relative aspect-[4/5] overflow-hidden rounded-3xl shadow-lift sm:aspect-[5/5] lg:aspect-[4/5]">
+              <Image
+                src={settings["about.founderPhoto"] || "/images/scotty-kif.webp"}
+                alt={`${settings["company.founder"]}, fondateur et PDG de KlyroIA`}
+                fill
+                sizes="(min-width:1024px) 40vw, 100vw"
+                className="object-cover object-top transition duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/90 to-transparent p-6 pt-24 sm:pb-14">
+                <p className="font-display text-xl font-bold text-white">{settings["company.founder"]}</p>
+                <p className="text-sm text-white/75">Fondateur et PDG de KlyroIA</p>
               </div>
-            ))}
-          </dl>
+            </div>
+            <dl className="absolute -bottom-6 -left-4 hidden gap-3 sm:flex">
+              {[
+                { icon: CalendarDays, k: "Fondée le", v: settings["company.founded"] },
+                { icon: MapPin, k: "Siège", v: "Kinshasa, RDC" },
+              ].map((f) => (
+                <div key={f.k} className="card flex items-center gap-3 px-4 py-3">
+                  <f.icon className="h-5 w-5 text-brand-500" aria-hidden />
+                  <div>
+                    <dt className="text-xs text-muted">{f.k}</dt>
+                    <dd className="font-display text-sm font-bold text-ink">{f.v}</dd>
+                  </div>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </section>
 
@@ -398,6 +369,8 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      <Faq items={HOME_FAQ} />
 
       <CtaBand />
     </>
