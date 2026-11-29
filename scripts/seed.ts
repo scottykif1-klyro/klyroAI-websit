@@ -36,8 +36,10 @@ async function main() {
 
   const existing = await db.select({ id: schema.users.id }).from(schema.users).limit(1);
   if (existing.length === 0) {
-    const { ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_NAME } = process.env;
-    if (ADMIN_EMAIL && ADMIN_PASSWORD && ADMIN_PASSWORD.length >= 12) {
+    // Compte administrateur officiel : adresse de la société.
+    const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "support@klyroia.com";
+    const { ADMIN_PASSWORD, ADMIN_NAME } = process.env;
+    if (ADMIN_PASSWORD && ADMIN_PASSWORD.length >= 12) {
       await db.insert(schema.users).values({
         email: ADMIN_EMAIL.toLowerCase(),
         name: ADMIN_NAME || "Administrateur",
@@ -46,7 +48,7 @@ async function main() {
       });
       console.log(`✓ Compte administrateur créé : ${ADMIN_EMAIL}`);
     } else {
-      console.warn("! Aucun administrateur créé : définissez ADMIN_EMAIL et ADMIN_PASSWORD (12 caractères min.).");
+      console.warn("! Aucun administrateur créé : définissez ADMIN_PASSWORD (12 caractères min.).");
     }
   }
 
