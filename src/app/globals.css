@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   KlyroIA — système visuel
+   Couleurs dérivées du logo officiel : dégradé bleu ciel → bleu électrique,
+   texte bleu nuit. Fond blanc dominant, sections teintées, bandes sombres.
+   ========================================================================== */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Couleur principale : Klyro Blue */
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dce7ff;
+  --color-brand-200: #bcd0ff;
+  --color-brand-300: #8eb0ff;
+  --color-brand-400: #5a86ff;
+  --color-brand-500: #2f63ff;
+  --color-brand-600: #1f4feb;
+  --color-brand-700: #183cc4;
+  --color-brand-800: #18339b;
+  --color-brand-900: #172e78;
+
+  /* Couleur secondaire : bleu ciel du symbole */
+  --color-sky-400: #3db8f8;
+  --color-sky-500: #19a7f5;
+  --color-sky-600: #0b8bd6;
+
+  /* Accent : indigo profond du symbole */
+  --color-indigo-deep: #1238e0;
+
+  /* Textes : bleu nuit du logotype */
+  --color-ink: #0a1230;
+  --color-ink-soft: #2a3352;
+  --color-muted: #5b6684;
+  --color-subtle: #8a93ad;
+
+  /* Arrière-plans */
+  --color-surface: #f6f8fc;
+  --color-surface-2: #eef2fa;
+  --color-night: #060b1f;
+  --color-night-2: #0c1433;
+  --color-night-3: #141e45;
+
+  /* Bordures */
+  --color-line: #e4e9f2;
+  --color-line-strong: #cfd7e6;
+  --color-line-night: #1f2a55;
+
+  /* États */
+  --color-success: #12b76a;
+  --color-warning: #f79009;
+  --color-danger: #e5484d;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+
+  --shadow-card: 0 1px 2px rgb(10 18 48 / 0.04), 0 8px 24px -12px rgb(10 18 48 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(10 18 48 / 0.04), 0 24px 48px -20px rgb(31 79 235 / 0.28);
+  --shadow-glow: 0 10px 30px -10px rgb(47 99 255 / 0.55);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@keyframes dash {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes type-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { @apply bg-brand-500 text-white; }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-xs font-semibold tracking-wide text-brand-700 uppercase;
+  }
+  .eyebrow-night {
+    @apply inline-flex items-center gap-2 rounded-full border border-line-night bg-night-2 px-3 py-1 text-xs font-semibold tracking-wide text-sky-400 uppercase;
+  }
+  .text-gradient {
+    background: linear-gradient(100deg, var(--color-sky-500) 0%, var(--color-brand-500) 45%, var(--color-indigo-deep) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(10 18 48 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(10 18 48 / 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .bg-grid-night {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-card;
+  }
+  .card-hover {
+    @apply transition duration-300 ease-out hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift;
+  }
+
+  /* Contenu éditorial (articles, réalisations) */
+  .prose-klyro {
+    @apply text-[1.0625rem] leading-relaxed text-ink-soft;
+  }
+  .prose-klyro > * + * { @apply mt-5; }
+  .prose-klyro h2 { @apply mt-12 text-2xl font-bold sm:text-3xl; }
+  .prose-klyro h3 { @apply mt-9 text-xl font-bold; }
+  .prose-klyro h4 { @apply mt-7 text-lg font-semibold; }
+  .prose-klyro a { @apply font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 hover:decoration-brand-500; }
+  .prose-klyro strong { @apply font-semibold text-ink; }
+  .prose-klyro ul { @apply list-disc space-y-2 pl-6 marker:text-brand-500; }
+  .prose-klyro ol { @apply list-decimal space-y-2 pl-6 marker:text-brand-500; }
+  .prose-klyro blockquote { @apply border-l-4 border-brand-500 bg-brand-50 py-3 pr-4 pl-5 text-ink italic; }
+  .prose-klyro code { @apply rounded bg-surface-2 px-1.5 py-0.5 text-[0.9em] text-ink; }
+  .prose-klyro pre { @apply overflow-x-auto rounded-xl bg-night p-5 text-sm text-white; }
+  .prose-klyro pre code { @apply bg-transparent p-0 text-white; }
+
+  /* Formulaires */
+  .field-label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .field {
+    @apply block w-full rounded-xl border border-line-strong bg-white px-4 py-3 text-[15px] text-ink placeholder:text-subtle transition outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger/10;
+  }
+}
+
+/* Révélation au défilement (activée par JS ; contenu visible sans JS) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   Accueil plein écran animé
+   ========================================================================== */
+@keyframes kenburns {
+  from { transform: scale(1.16) translate3d(1.5%, 1%, 0); }
+  to { transform: scale(1.03) translate3d(0, 0, 0); }
+}
+@keyframes hero-up {
+  from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes word-up {
+  from { transform: translateY(105%) rotate(4deg); }
+  to { transform: none; }
+}
+@keyframes sweep {
+  0% { transform: translateX(-60%) skewX(-18deg); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateX(160%) skewX(-18deg); opacity: 0; }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes gradient-pan {
+  to { background-position: 200% center; }
+}
+
+.hero-photo { transform: scale(1.03); will-change: transform; }
+.hero.is-playing .hero-photo { animation: kenburns 9s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+.hero-anim { opacity: 0; }
+.hero.is-playing .hero-anim { animation: hero-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
+
+.hero-word-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.hero-word { display: inline-block; transform: translateY(105%); }
+.hero.is-playing .hero-word { animation: word-up 0.85s cubic-bezier(0.2, 0.75, 0.15, 1) var(--d, 0ms) both; }
+
+.text-gradient-hero {
+  background: linear-gradient(100deg, #7cd3ff 0%, #3db8f8 25%, #5a86ff 55%, #7cd3ff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 6s linear infinite;
+}
+.hero.is-playing .text-gradient-hero {
+  animation: word-up 0.85s cubic-bezier(0.2, 0.75, 0.15, 1) var(--d, 0ms) both, gradient-pan 6s linear infinite;
+}
+
+.hero-sweep::before {
+  content: "";
+  position: absolute;
+  inset: -10% auto -10% 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgb(61 184 248 / 0.18), transparent);
+}
+.hero.is-playing .hero-sweep::before { animation: sweep 3.2s ease-out 0.6s both; }
+.hero:not(.is-playing) .hero-sweep::before { opacity: 0; }
+
+.marquee { animation: marquee 40s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim, .hero-word { opacity: 1 !important; transform: none !important; }
+  .marquee { animation: none; }
+}
+
+/* Fenêtre de consentement aux cookies */
+@keyframes consent-in {
+  from { transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

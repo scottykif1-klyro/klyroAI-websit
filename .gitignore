@@ -141,3 +141,14 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Next.js / project
+.next/
+out/
+node_modules/
+.env
+.env.local
+.env*.local
+next-env.d.ts
+*.tsbuildinfo
+!.env.example
