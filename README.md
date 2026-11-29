@@ -46,7 +46,9 @@ npm run dev                 # http://localhost:3000  — administration : /admin
 | `ADMIN_PASSWORD` | au 1er déploiement | Mot de passe (≥ 12 caractères) du compte administrateur **support@klyroia.com**, créé automatiquement s'il n'existe aucun compte. |
 | `ADMIN_EMAIL`, `ADMIN_NAME` | non | Par défaut : `support@klyroia.com` et `Scotty Kif`. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD` | recommandé | Serveur d'envoi des e-mails. Sans SMTP, les demandes sont enregistrées en base mais pas transmises par e-mail (un avertissement s'affiche dans l'admin). |
-| `MAIL_FROM` | recommandé | Expéditeur, ex. `KlyroIA <no-reply@klyroia.com>` (domaine autorisé chez le fournisseur SMTP, SPF/DKIM configurés). |
+| `MAIL_FROM` | non | Expéditeur. Par défaut : la boîte `SMTP_USER` (obligatoire chez Hostinger). |
+
+**Messagerie Hostinger** : `SMTP_HOST=smtp.hostinger.com`, `SMTP_PORT=465`, `SMTP_SECURE=true`, `SMTP_USER=support@klyroia.com`, `SMTP_PASSWORD=` mot de passe de la boîte (hPanel → E-mails).
 | `CONTACT_TO` | non | Destinataire des demandes (défaut : `support@klyroia.com`). |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` / `NEXT_PUBLIC_BING_SITE_VERIFICATION` | non | Codes de vérification Google Search Console / Bing Webmaster Tools. |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | non | Google Analytics 4 (`G-…`), chargé **uniquement** si le visiteur accepte la mesure d'audience. |
