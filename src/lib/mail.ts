@@ -63,3 +63,13 @@ export async function sendContactNotification(req: ContactRequest) {
     console.warn("[mail] accusé de réception non envoyé", err);
   }
 }
+
+/** Envoi générique (notifications de l'équipe). */
+export async function sendTeamEmail(to: string[], subject: string, text: string, html: string) {
+  if (!isMailConfigured()) throw new Error("SMTP non configuré (SMTP_HOST manquant).");
+  if (!to.length) return;
+  const from = process.env.MAIL_FROM || `KlyroIA <${process.env.SMTP_USER || "support@klyroia.com"}>`;
+  await transport().sendMail({ from, to: to.join(", "), subject, text, html });
+}
+
+export { esc as escapeHtml };

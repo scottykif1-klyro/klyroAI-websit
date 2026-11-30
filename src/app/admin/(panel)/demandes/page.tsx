@@ -1,3 +1,4 @@
+import { requirePermission } from "@/lib/auth";
 import Link from "next/link";
 import { desc, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
@@ -8,6 +9,7 @@ export const metadata = { title: "Demandes de contact" };
 const FILTERS = ["", "NEW", "IN_PROGRESS", "DONE", "ARCHIVED"] as const;
 
 export default async function RequestsPage({ searchParams }: { searchParams: Promise<{ statut?: string; supprime?: string }> }) {
+  await requirePermission("requests.view");
   const { statut, supprime } = await searchParams;
   const filter = FILTERS.find((f) => f && f === statut);
   const rows = await db

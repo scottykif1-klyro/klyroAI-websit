@@ -38,6 +38,15 @@ export default async function PrivacyPage() {
             enregistrés dans notre base de données. La conversation est conservée dans votre navigateur pendant votre visite. N&apos;y indiquez pas
             d&apos;informations sensibles.
           </p>
+          <h2>Service client WhatsApp</h2>
+          <p>
+            Lorsque vous écrivez à KlyroIA sur WhatsApp, un agent d&apos;intelligence artificielle peut vous répondre, sous la supervision de notre
+            équipe, qui peut reprendre la conversation à tout moment ou à votre demande. Votre numéro, votre nom de profil WhatsApp, vos messages et
+            les informations utiles à votre projet sont enregistrés dans notre espace d&apos;administration sécurisé, accessible uniquement aux membres
+            habilités de l&apos;équipe, afin d&apos;assurer le suivi de votre demande. Les messages sont transmis via la plateforme officielle WhatsApp
+            Business de Meta et, pour générer les réponses automatiques, au fournisseur du modèle d&apos;intelligence artificielle (Anthropic). Vous
+            pouvez demander à tout moment à parler à un conseiller humain ou la suppression de vos données.
+          </p>
           <h2>Cookies</h2>
           <p>
             Lors de votre première visite, nous vous demandons votre accord avant tout dépôt de cookie non indispensable. Vous pouvez tout accepter,

@@ -25,7 +25,8 @@ Site public en français + espace d'administration sécurisé connecté à une b
 ## Rôles de l'administration
 
 - **Administrateur** : tout, y compris paramètres publics, utilisateurs et suppression des demandes.
-- **Éditeur** : contenus (services, solutions, réalisations, blog, secteurs), médiathèque, consultation et suivi des demandes.
+- **Superviseur** (anciennement Éditeur) : contenus, médiathèque, demandes, conversations WhatsApp, supervision de l'IA, CRM et base de connaissances.
+- **Conseiller** : conversations WhatsApp, réponses aux clients, CRM, consultation de la base de connaissances et des demandes.
 
 ## Installation locale
 
@@ -58,6 +59,10 @@ npm run dev                 # http://localhost:3000  — administration : /admin
 ## Assistant IA
 
 Bouton en bas à droite de chaque page : il répond uniquement aux questions sur KlyroIA à partir des contenus officiels (services, secteurs, coordonnées, FAQ — lus en base et mis en cache), et propose à chaque réponse de poursuivre avec un conseiller sur WhatsApp. Route serveur : `src/app/api/agent/route.ts` (streaming, limite de 30 messages par visiteur et par 10 minutes). Consignes : `src/lib/agent/knowledge.ts`.
+
+## Agent IA WhatsApp
+
+Service client sur le numéro WhatsApp Business officiel (WhatsApp Cloud API de Meta + Claude) : réponses automatiques, qualification des prospects (CRM), transfert vers l'équipe, tableau de bord temps réel (`/admin/conversations`, `/admin/crm`, `/admin/supervision`, `/admin/connaissances`, `/admin/configuration`). Guide complet de mise en service : [`WHATSAPP-AGENT.md`](./WHATSAPP-AGENT.md).
 
 ## Cookies
 

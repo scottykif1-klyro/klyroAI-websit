@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import { db } from "@/db";
+import { getConfig, isWhatsAppConfigured } from "@/lib/config";
 
 export const dynamic = "force-dynamic";
 
@@ -17,10 +18,15 @@ export async function GET() {
     aiAssistant: Boolean(process.env.ANTHROPIC_API_KEY),
     email: Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASSWORD),
     region: process.env.VERCEL_REGION ?? null,
+    whatsapp: false,
+    whatsappAgentAi: false,
   };
   try {
     await db.execute(sql`select 1`);
     checks.database = true;
+    const c = await getConfig();
+    checks.whatsapp = isWhatsAppConfigured(c);
+    checks.whatsappAgentAi = Boolean(c["anthropic.apiKey"]);
   } catch (err) {
     console.error("[health] base de données injoignable", err instanceof Error ? err.message : err);
   }

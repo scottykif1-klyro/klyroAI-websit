@@ -1,3 +1,4 @@
+import { requirePermission } from "@/lib/auth";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { desc, eq } from "drizzle-orm";
@@ -18,6 +19,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function EntityEdit({ params }: Props) {
+  await requirePermission("content.manage");
   const { entity: key, id } = await params;
   const entity = getEntity(key);
   if (!entity) notFound();

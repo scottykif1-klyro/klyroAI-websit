@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { db, schema } from "@/db";
+import { can, type Permission } from "./permissions";
 import { SESSION_COOKIE, SESSION_TTL_SECONDS, signSession, verifySession, type SessionPayload } from "./session";
 
 export async function createSession(user: SessionPayload) {
@@ -35,5 +36,12 @@ export async function requireUser(role?: "ADMIN") {
   const user = await getCurrentUser();
   if (!user) redirect("/admin/login");
   if (role === "ADMIN" && user.role !== "ADMIN") redirect("/admin?erreur=permission");
+  return user;
+}
+
+/** Exige une permission précise (voir `permissions.ts`), sinon renvoie vers le tableau de bord. */
+export async function requirePermission(permission: Permission) {
+  const user = await requireUser();
+  if (!can(user, permission)) redirect("/admin?erreur=permission");
   return user;
 }

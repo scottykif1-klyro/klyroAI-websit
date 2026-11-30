@@ -30,7 +30,7 @@ export function Notice({ children, tone = "success" }: { children: ReactNode; to
   );
 }
 
-export function Badge({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "brand" | "success" | "warning" | "muted" }) {
+export function Badge({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "brand" | "success" | "warning" | "muted" | "danger" }) {
   return (
     <span
       className={cn(
@@ -40,6 +40,7 @@ export function Badge({ children, tone = "neutral" }: { children: ReactNode; ton
         tone === "success" && "bg-success/10 text-success",
         tone === "warning" && "bg-warning/10 text-[#b54708]",
         tone === "muted" && "bg-surface-2 text-subtle",
+        tone === "danger" && "bg-danger/10 text-danger",
       )}
     >
       {children}

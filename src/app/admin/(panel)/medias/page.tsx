@@ -1,3 +1,4 @@
+import { requirePermission } from "@/lib/auth";
 import { desc } from "drizzle-orm";
 import { Trash2 } from "lucide-react";
 import { db, schema } from "@/db";
@@ -10,6 +11,7 @@ import { ConfirmButton } from "@/components/admin/confirm-button";
 export const metadata = { title: "Médiathèque" };
 
 export default async function MediaPage() {
+  await requirePermission("content.manage");
   const items = await db
     .select({ id: schema.media.id, filename: schema.media.filename, size: schema.media.size, createdAt: schema.media.createdAt })
     .from(schema.media)

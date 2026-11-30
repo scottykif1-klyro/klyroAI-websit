@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db, schema } from "@/db";
-import { createSession, destroySession, requireUser } from "@/lib/auth";
+import { createSession, destroySession, requirePermission, requireUser } from "@/lib/auth";
 import { getEntity, type Field } from "@/lib/admin/entities";
 import { ICON_NAMES } from "@/components/ui/icon";
 import { SETTINGS_GROUPS } from "@/content/defaults";
@@ -88,7 +88,7 @@ function parseField(field: Field, raw: FormDataEntryValue | null): { value?: unk
 }
 
 export async function saveEntity(entityKey: string, id: string | null, _prev: FormState, formData: FormData): Promise<FormState> {
-  await requireUser();
+  await requirePermission("content.manage");
   const entity = getEntity(entityKey);
   if (!entity) return { error: "Type de contenu inconnu." };
 
@@ -131,7 +131,7 @@ export async function saveEntity(entityKey: string, id: string | null, _prev: Fo
 }
 
 export async function deleteEntity(entityKey: string, id: string) {
-  await requireUser();
+  await requirePermission("content.manage");
   const entity = getEntity(entityKey);
   if (!entity) return;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -142,7 +142,7 @@ export async function deleteEntity(entityKey: string, id: string) {
 }
 
 export async function togglePublished(entityKey: string, id: string, published: boolean) {
-  await requireUser();
+  await requirePermission("content.manage");
   const entity = getEntity(entityKey);
   if (!entity) return;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -161,7 +161,7 @@ export async function togglePublished(entityKey: string, id: string, published: 
 const statusSchema = z.enum(["NEW", "IN_PROGRESS", "DONE", "ARCHIVED"]);
 
 export async function updateRequest(id: string, formData: FormData) {
-  await requireUser();
+  await requirePermission("requests.view");
   const status = statusSchema.safeParse(formData.get("status"));
   const notes = String(formData.get("notes") ?? "").slice(0, 5000);
   await db
@@ -173,7 +173,7 @@ export async function updateRequest(id: string, formData: FormData) {
 }
 
 export async function markRequestRead(id: string) {
-  await requireUser();
+  await requirePermission("requests.view");
   await db
     .update(schema.contactRequests)
     .set({ status: "IN_PROGRESS" })
@@ -216,7 +216,7 @@ export async function createUser(_prev: FormState, formData: FormData): Promise<
     .object({
       name: z.string().trim().min(2, "Nom requis.").max(100),
       email: z.string().trim().toLowerCase().email("E-mail invalide."),
-      role: z.enum(["ADMIN", "EDITOR"]),
+      role: z.enum(["ADMIN", "EDITOR", "AGENT"]),
       password: passwordSchema,
     })
     .safeParse(Object.fromEntries(formData));
@@ -235,7 +235,7 @@ export async function createUser(_prev: FormState, formData: FormData): Promise<
 
 export async function updateUser(id: string, formData: FormData) {
   const me = await requireUser("ADMIN");
-  const role = z.enum(["ADMIN", "EDITOR"]).safeParse(formData.get("role"));
+  const role = z.enum(["ADMIN", "EDITOR", "AGENT"]).safeParse(formData.get("role"));
   const active = formData.get("active") === "on";
   if (id === me.id && (!active || (role.success && role.data !== "ADMIN"))) {
     redirect("/admin/utilisateurs?erreur=soi-meme");
@@ -283,7 +283,7 @@ function sniffMime(buf: Buffer) {
 }
 
 export async function uploadMedia(_prev: FormState, formData: FormData): Promise<FormState> {
-  await requireUser();
+  await requirePermission("content.manage");
   const files = formData.getAll("files").filter((f): f is File => f instanceof File && f.size > 0);
   if (!files.length) return { error: "Sélectionnez au moins une image." };
   const total = files.reduce((n, f) => n + f.size, 0);
@@ -300,7 +300,7 @@ export async function uploadMedia(_prev: FormState, formData: FormData): Promise
 }
 
 export async function deleteMedia(id: string) {
-  await requireUser();
+  await requirePermission("content.manage");
   await db.delete(schema.media).where(eq(schema.media.id, id));
   revalidatePath("/admin/medias");
 }

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { ArrowLeft, Mail, Phone, Trash2 } from "lucide-react";
 import { db, schema } from "@/db";
-import { requireUser } from "@/lib/auth";
+import { requirePermission } from "@/lib/auth";
 import { deleteRequest, markRequestRead, updateRequest } from "@/app/admin/actions";
 import { AdminHeader, Badge, Notice, STATUS_LABELS } from "@/components/admin/ui";
 import { WhatsAppIcon } from "@/components/ui/icon";
@@ -14,7 +14,7 @@ import { formatDateTime } from "@/lib/utils";
 export const metadata = { title: "Demande de contact" };
 
 export default async function RequestPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ ok?: string }> }) {
-  const user = await requireUser();
+  const user = await requirePermission("requests.view");
   const { id } = await params;
   const { ok } = await searchParams;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
