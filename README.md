@@ -57,7 +57,7 @@ npm run dev                 # http://localhost:3000  — administration : /admin
 
 ## Assistant IA
 
-Bouton en bas à droite de chaque page : il répond uniquement aux questions sur KlyroIA à partir des contenus officiels (services, secteurs, coordonnées, FAQ — lus en base et mis en cache), et propose à chaque réponse de poursuivre avec un conseiller sur WhatsApp. Route serveur : `src/app/api/agent/route.ts` (streaming, limite de 30 messages par visiteur et par 10 minutes). Consignes : `src/lib/agent/knowledge.ts`.
+Bouton en bas à droite de chaque page : il répond uniquement aux questions sur KlyroIA à partir des contenus officiels (services, secteurs, coordonnées, FAQ — lus en base et mis en cache), et propose à chaque réponse de poursuivre avec un conseiller sur WhatsApp. Route serveur : `src/app/api/agent/route.ts` (modèle `claude-haiku-5-5`, streaming, limite de 30 messages par visiteur et par 10 minutes). Consignes et base de connaissances : `src/lib/agent/knowledge.ts`. Chaque appel est journalisé (modèle confirmé par Anthropic, jetons, durée, type d'erreur — jamais le contenu des messages ni l'adresse IP) dans la table `agent_logs` et dans les journaux Vercel (`[agent]`). Page d'administration **Assistant IA** : consommation, coût estimé, erreurs (dont « solde de crédits insuffisant ») et bouton de test réel de la connexion.
 
 ## Cookies
 

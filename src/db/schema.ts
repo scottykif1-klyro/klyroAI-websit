@@ -168,6 +168,32 @@ export const media = pgTable("media", {
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
+/**
+ * Journal de l'assistant IA : une ligne par appel à l'API Anthropic.
+ * Aucune donnée personnelle : ni contenu des messages, ni adresse IP.
+ */
+export const agentLogs = pgTable(
+  "agent_logs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    source: text("source").notNull().default("site"), // site | test-admin
+    status: text("status").notNull(), // ok | refusal | error | aborted
+    model: text("model").notNull().default(""), // modèle confirmé par la réponse d'Anthropic
+    requestId: text("request_id").notNull().default(""),
+    inputTokens: integer("input_tokens").notNull().default(0),
+    outputTokens: integer("output_tokens").notNull().default(0),
+    cacheReadTokens: integer("cache_read_tokens").notNull().default(0),
+    cacheWriteTokens: integer("cache_write_tokens").notNull().default(0),
+    durationMs: integer("duration_ms").notNull().default(0),
+    stopReason: text("stop_reason").notNull().default(""),
+    errorType: text("error_type").notNull().default(""),
+    errorStatus: integer("error_status"),
+    turns: integer("turns").notNull().default(0), // nombre de messages dans la conversation
+  },
+  (t) => [index("agent_logs_created_idx").on(t.createdAt)],
+);
+
 export type User = typeof users.$inferSelect;
 export type Service = typeof services.$inferSelect;
 export type Product = typeof products.$inferSelect;
