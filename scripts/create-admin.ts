@@ -11,7 +11,7 @@ async function main() {
   if (!email || !password || password.length < 12) {
     throw new Error("Usage : npm run admin:create -- <email> <mot-de-passe (12 caractères min.)> [nom]");
   }
-  const client = postgres(process.env.DATABASE_URL!, { max: 1 });
+  const client = postgres((process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL)!, { max: 1 });
   const db = drizzle(client, { schema });
   const passwordHash = await bcrypt.hash(password, 12);
   await db

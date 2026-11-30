@@ -271,7 +271,7 @@ export async function changeOwnPassword(_prev: FormState, formData: FormData): P
 /* ───────────────────────── Médiathèque ───────────────────────── */
 
 const ALLOWED_MIME = ["image/png", "image/jpeg", "image/webp", "image/gif", "image/avif"];
-const MAX_BYTES = 4 * 1024 * 1024;
+const MAX_BYTES = 4 * 1024 * 1024; // par envoi (limite des fonctions Vercel : 4,5 Mo par requête)
 
 function sniffMime(buf: Buffer) {
   if (buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "image/png";
@@ -286,6 +286,8 @@ export async function uploadMedia(_prev: FormState, formData: FormData): Promise
   await requireUser();
   const files = formData.getAll("files").filter((f): f is File => f instanceof File && f.size > 0);
   if (!files.length) return { error: "Sélectionnez au moins une image." };
+  const total = files.reduce((n, f) => n + f.size, 0);
+  if (total > MAX_BYTES) return { error: "Les images dépassent 4 Mo au total. Envoyez-les en plusieurs fois ou réduisez leur taille." };
   for (const file of files.slice(0, 10)) {
     if (file.size > MAX_BYTES) return { error: `${file.name} dépasse 4 Mo.` };
     const buf = Buffer.from(await file.arrayBuffer());

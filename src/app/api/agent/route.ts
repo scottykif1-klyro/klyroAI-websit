@@ -6,6 +6,7 @@ import { getClientInfo } from "@/lib/request";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const MODEL = "claude-opus-5-5";
 

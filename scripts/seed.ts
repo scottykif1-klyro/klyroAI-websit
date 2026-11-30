@@ -11,7 +11,7 @@ import * as schema from "../src/db/schema";
 import { DEFAULT_POSTS, DEFAULT_SECTORS, DEFAULT_SERVICES, DEFAULT_SETTINGS } from "../src/content/defaults";
 
 async function main() {
-  const client = postgres(process.env.DATABASE_URL!, { max: 1 });
+  const client = postgres((process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL)!, { max: 1 });
   const db = drizzle(client, { schema });
 
   await db
