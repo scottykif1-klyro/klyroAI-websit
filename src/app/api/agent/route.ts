@@ -8,7 +8,9 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-const MODEL = "claude-opus-5-5";
+// Claude Haiku 5.5 : modèle rapide et économique pour la conversation.
+// Pas de paramètre `fallbacks` : il n'est pas pris en charge par ce modèle.
+const MODEL = "claude-haiku-5-5";
 
 const bodySchema = z.object({
   messages: z
@@ -56,12 +58,10 @@ export async function POST(req: Request) {
     async start(controller) {
       let sent = false;
       try {
-        const s = client.beta.messages.stream(
+        const s = client.messages.stream(
           {
             model: MODEL,
-            max_tokens: 2000,
-            betas: ["server-side-fallback-2026-07-01"],
-            fallbacks: "default",
+            max_tokens: 2000, // inclut l'éventuelle réflexion du modèle
             output_config: { effort: "low" },
             system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
             messages: history,
@@ -75,8 +75,10 @@ export async function POST(req: Request) {
           }
         }
         const final = await s.finalMessage();
-        if (final.stop_reason === "refusal" && !sent) {
-          controller.enqueue(encoder.encode("Je ne peux pas répondre à cette demande. Je reste à votre disposition pour toute question sur KlyroIA et ses services."));
+        if (final.stop_reason === "refusal") {
+          // Haiku 5.5 n'a pas de modèle de secours : le refus est traité ici.
+          const notice = "Je ne peux pas répondre à cette demande. Je reste à votre disposition pour toute question sur KlyroIA et ses services.";
+          controller.enqueue(encoder.encode(sent ? `\n\n${notice}` : notice));
         }
       } catch (err) {
         if (err instanceof Anthropic.APIUserAbortError) {

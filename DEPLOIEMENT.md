@@ -9,7 +9,7 @@
 | Base de données | PostgreSQL Neon via `postgres` (postgres.js) + Drizzle ORM | Adresse « pooled » + `prepare: false` (compatible PgBouncer) |
 | Authentification admin | Comptes en base, bcrypt, JWT signé (`jose`) en cookie `httpOnly` | `AUTH_SECRET` obligatoire |
 | E-mails | Nodemailer → SMTP Hostinger (port 465) | Délais d'attente courts (10–15 s) |
-| Assistant IA | `@anthropic-ai/sdk`, modèle `claude-opus-5-5`, secours automatique | Route en streaming, `maxDuration = 60` |
+| Assistant IA | `@anthropic-ai/sdk`, modèle `claude-haiku-5-5` | Route en streaming, `maxDuration = 60` |
 | Images téléversées | Stockées en base, servies par `/media/[id]` | 4 Mo max par envoi (limite Vercel : 4,5 Mo par requête) |
 | Région | `fra1` (Francfort) dans `vercel.json` | Même région que la base Neon : latence minimale |
 
