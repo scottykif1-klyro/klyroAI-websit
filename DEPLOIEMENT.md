@@ -51,7 +51,7 @@ Cochez au minimum l'environnement **Production** pour chaque variable.
 2. Renseigner les variables (§ 2), puis **Deploy**.
 3. Vérifier `https://<projet>.vercel.app/api/health` : il doit renvoyer `"ok": true`, avec `database`, `authSecret`, `aiAssistant` et `email` à `true`. Aucune valeur secrète n'est affichée.
 4. Se connecter à `/admin` avec `support@klyroia.com` et `ADMIN_PASSWORD`, puis changer le mot de passe (« Mon compte »).
-5. Tester : un message depuis `/contact` (arrivée dans support@klyroia.com), une question à l'assistant IA.
+5. Tester : un message depuis `/contact` (arrivée dans support@klyroia.com), puis `/admin` → **Assistant IA** → **Lancer le test** (requête réelle : le modèle confirmé par Anthropic doit être `claude-haiku-5-5`), puis une question à l'assistant sur le site.
 
 ## 5. Domaine www.klyroia.com (DNS chez Hostinger)
 

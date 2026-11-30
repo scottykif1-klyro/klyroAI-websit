@@ -1,5 +1,5 @@
 import "server-only";
-import { getSectors, getServices } from "@/lib/queries";
+import { getProducts, getProjects, getSectors, getServices } from "@/lib/queries";
 import { getSettings, whatsappLink } from "@/lib/settings";
 import { HOME_FAQ } from "@/components/home/faq-data";
 import { SITE_URL } from "@/lib/site";
@@ -14,7 +14,7 @@ const TTL = 5 * 60 * 1000;
  */
 export async function buildSystemPrompt() {
   if (cached && Date.now() - cached.at < TTL) return cached.prompt;
-  const [s, services, sectors] = await Promise.all([getSettings(), getServices(), getSectors()]);
+  const [s, services, sectors, products, projects] = await Promise.all([getSettings(), getServices(), getSectors(), getProducts(), getProjects()]);
   const wa = whatsappLink(s);
 
   const servicesText = services
@@ -24,6 +24,14 @@ export async function buildSystemPrompt() {
     )
     .join("\n\n");
   const sectorsText = sectors.map((se) => `- ${se.name} : ${se.summary} Exemples : ${se.useCases.join(" ; ")}.`).join("\n");
+  const productsText = products.length
+    ? products
+        .map((p) => `- ${p.name}${p.status ? ` (${p.status})` : ""} : ${p.tagline || p.summary}${p.features.length ? ` Fonctionnalités : ${p.features.join(" ; ")}.` : ""} Page : ${SITE_URL}/solutions/${p.slug}`)
+        .join("\n")
+    : "Aucun produit n'est encore publié : les solutions propriétaires de KlyroIA sont en préparation et seront présentées sur le site lors de leur lancement. Des démonstrations peuvent être demandées à l'équipe.";
+  const projectsText = projects.length
+    ? projects.map((p) => `- ${p.title}${p.client ? ` (client : ${p.client})` : ""}${p.year ? `, ${p.year}` : ""} : ${p.summary} Page : ${SITE_URL}/realisations/${p.slug}`).join("\n")
+    : "Les études de cas détaillées ne sont pas encore publiées. Ne cite aucun client ni projet.";
   const faqText = HOME_FAQ.map((f) => `Q : ${f.q}\nR : ${f.a}`).join("\n\n");
 
   const prompt = `Tu es l'assistant virtuel officiel de KlyroIA, présent sur le site ${SITE_URL}. Tu parles au nom de l'entreprise, avec un ton professionnel, chaleureux et concis.
@@ -63,6 +71,15 @@ ${servicesText}
 ## Secteurs accompagnés (exemples d'usages possibles, pas des projets déjà réalisés)
 ${sectorsText}
 On peut aussi automatiser pour les églises et organisations religieuses (annonces, gestion des membres et des événements, communication WhatsApp), les écoles, les commerces, les pharmacies, les ONG et les institutions.
+
+## Solutions technologiques de KlyroIA (produits propres)
+${productsText}
+
+## Réalisations publiées
+${projectsText}
+
+## Offres et tarifs
+Il n'existe pas de grille tarifaire publique : chaque projet fait l'objet d'une proposition sur mesure après un premier échange gratuit avec l'équipe (formulaire ${SITE_URL}/contact ou WhatsApp ${wa}). Ne donne jamais de prix ni de délai chiffré.
 
 ## Questions fréquentes
 ${faqText}`;

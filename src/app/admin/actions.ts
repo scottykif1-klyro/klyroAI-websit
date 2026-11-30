@@ -304,3 +304,57 @@ export async function deleteMedia(id: string) {
   await db.delete(schema.media).where(eq(schema.media.id, id));
   revalidatePath("/admin/medias");
 }
+
+/* ───────────────────────── Assistant IA : test réel de connexion ───────────────────────── */
+
+export type AgentTestState = FormState & {
+  model?: string;
+  requestId?: string;
+  reply?: string;
+  inputTokens?: number;
+  outputTokens?: number;
+  durationMs?: number;
+};
+
+export async function testAgentConnection(_prev: AgentTestState): Promise<AgentTestState> {
+  await requireUser("ADMIN");
+  const { AGENT_MODEL, classifyAgentError, errorRequestId, logAgentCall, ERROR_LABELS } = await import("@/lib/agent/usage");
+  if (!process.env.ANTHROPIC_API_KEY) {
+    await logAgentCall({ source: "test-admin", status: "error", errorType: "not_configured" });
+    return { error: "La variable ANTHROPIC_API_KEY n'est pas configurée sur le serveur." };
+  }
+  const Anthropic = (await import("@anthropic-ai/sdk")).default;
+  const client = new Anthropic();
+  const started = Date.now();
+  try {
+    const { data: msg, request_id } = await client.messages
+      .create({
+        model: AGENT_MODEL,
+        max_tokens: 1000,
+        output_config: { effort: "low" },
+        messages: [{ role: "user", content: "Test de connexion du site KlyroIA. Réponds en une phrase courte, en français, pour confirmer que tu fonctionnes." }],
+      })
+      .withResponse();
+    const reply = msg.content.map((b) => (b.type === "text" ? b.text : "")).join("").trim();
+    await logAgentCall({
+      source: "test-admin",
+      status: msg.stop_reason === "refusal" ? "refusal" : "ok",
+      model: msg.model,
+      requestId: request_id ?? "",
+      inputTokens: msg.usage.input_tokens,
+      outputTokens: msg.usage.output_tokens,
+      cacheReadTokens: msg.usage.cache_read_input_tokens ?? 0,
+      cacheWriteTokens: msg.usage.cache_creation_input_tokens ?? 0,
+      durationMs: Date.now() - started,
+      stopReason: msg.stop_reason ?? "",
+      turns: 1,
+    });
+    revalidatePath("/admin/assistant");
+    return { ok: true, model: msg.model, requestId: request_id ?? "", reply, inputTokens: msg.usage.input_tokens, outputTokens: msg.usage.output_tokens, durationMs: Date.now() - started };
+  } catch (err) {
+    const { type, status } = classifyAgentError(err);
+    await logAgentCall({ source: "test-admin", status: "error", requestId: errorRequestId(err), errorType: type, errorStatus: status, durationMs: Date.now() - started, turns: 1 });
+    revalidatePath("/admin/assistant");
+    return { error: `${ERROR_LABELS[type] ?? type}${status ? ` (code ${status})` : ""}.` };
+  }
+}
