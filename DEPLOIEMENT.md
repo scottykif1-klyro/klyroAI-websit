@@ -1,0 +1,73 @@
+# Déploiement en production — Vercel + Neon
+
+## 1. Architecture
+
+| Élément | Choix | Remarque Vercel |
+| --- | --- | --- |
+| Framework | Next.js 16 (App Router, Server Components, Server Actions, `src/proxy.ts`) | Détecté automatiquement (`vercel.json` : `framework: nextjs`) |
+| Langage / UI | TypeScript, React 19, Tailwind CSS v4 | — |
+| Base de données | PostgreSQL Neon via `postgres` (postgres.js) + Drizzle ORM | Adresse « pooled » + `prepare: false` (compatible PgBouncer) |
+| Authentification admin | Comptes en base, bcrypt, JWT signé (`jose`) en cookie `httpOnly` | `AUTH_SECRET` obligatoire |
+| E-mails | Nodemailer → SMTP Hostinger (port 465) | Délais d'attente courts (10–15 s) |
+| Assistant IA | `@anthropic-ai/sdk`, modèle `claude-opus-5-5`, secours automatique | Route en streaming, `maxDuration = 60` |
+| Images téléversées | Stockées en base, servies par `/media/[id]` | 4 Mo max par envoi (limite Vercel : 4,5 Mo par requête) |
+| Région | `fra1` (Francfort) dans `vercel.json` | Même région que la base Neon : latence minimale |
+
+Toutes les pages publiques sont rendues à la demande (`force-dynamic`) : les modifications faites dans `/admin` apparaissent immédiatement, sans redéploiement.
+
+## 2. Variables d'environnement (Vercel → Settings → Environment Variables)
+
+| Variable | Obligatoire | Valeur |
+| --- | --- | --- |
+| `DATABASE_URL` | **oui** | Adresse Neon **pooled** (hôte contenant `-pooler`), `?sslmode=require&channel_binding=require` |
+| `DATABASE_URL_UNPOOLED` | conseillée | Adresse Neon **directe** (sans `-pooler`), utilisée pour les migrations. Ajoutée automatiquement si vous passez par l'intégration Neon de Vercel |
+| `AUTH_SECRET` | **oui** | Chaîne aléatoire de 32 caractères minimum |
+| `ADMIN_PASSWORD` | **oui** (1er déploiement) | Mot de passe (12 caractères min.) du compte `support@klyroia.com`, créé s'il n'existe aucun compte |
+| `NEXT_PUBLIC_SITE_URL` | **oui** | `https://www.klyroia.com` (intégrée au build : redéployer après modification) |
+| `ANTHROPIC_API_KEY` | **oui** (assistant IA) | Clé de console.anthropic.com |
+| `SMTP_HOST` | **oui** (e-mails) | `smtp.hostinger.com` |
+| `SMTP_PORT` | **oui** | `465` |
+| `SMTP_SECURE` | **oui** | `true` |
+| `SMTP_USER` | **oui** | `support@klyroia.com` |
+| `SMTP_PASSWORD` | **oui** | Mot de passe de la boîte support@ |
+| `CONTACT_TO`, `MAIL_FROM`, `ADMIN_EMAIL`, `ADMIN_NAME` | non | Par défaut : support@klyroia.com / boîte SMTP / support@klyroia.com / Scotty Kif |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION` | non | Codes de vérification des moteurs |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_META_PIXEL_ID` | non | Chargés seulement après consentement aux cookies |
+| `DATABASE_POOL_MAX`, `MIGRATE_ON_PREVIEW` | non | Connexions par instance (défaut 5) ; `1` pour migrer aussi en prévisualisation |
+
+Cochez au minimum l'environnement **Production** pour chaque variable.
+
+## 3. Ce que fait le build
+
+`npm run build` = `node scripts/prepare-db.mjs && next build` :
+
+1. **Production** (`VERCEL_ENV=production`) : applique les migrations (`drizzle/`), ajoute les contenus officiels **sans jamais écraser** les modifications faites dans l'administration, et crée le compte administrateur s'il n'en existe aucun.
+2. **Prévisualisation** : ne touche pas à la base de production (sauf `MIGRATE_ON_PREVIEW=1`).
+3. **Sans `DATABASE_URL`** : le build réussit quand même ; aucune connexion n'est ouverte pendant la compilation.
+
+## 4. Mise en ligne
+
+1. Vercel → **Add New → Project** → importer `scottykif1-klyro/klyroAI-websit` (branche `main`).
+2. Renseigner les variables (§ 2), puis **Deploy**.
+3. Vérifier `https://<projet>.vercel.app/api/health` : il doit renvoyer `"ok": true`, avec `database`, `authSecret`, `aiAssistant` et `email` à `true`. Aucune valeur secrète n'est affichée.
+4. Se connecter à `/admin` avec `support@klyroia.com` et `ADMIN_PASSWORD`, puis changer le mot de passe (« Mon compte »).
+5. Tester : un message depuis `/contact` (arrivée dans support@klyroia.com), une question à l'assistant IA.
+
+## 5. Domaine www.klyroia.com (DNS chez Hostinger)
+
+1. Vercel → **Settings → Domains** : ajouter `www.klyroia.com` et `klyroia.com`.
+2. Hostinger → hPanel → Domaines → klyroia.com → **DNS** : modifier **uniquement** l'enregistrement **A** de `@` et le **CNAME** de `www` avec les valeurs affichées par Vercel.
+3. **Ne pas toucher aux enregistrements MX et TXT** (messagerie support@klyroia.com).
+
+## 6. Google
+
+1. Search Console → propriété **Domaine** `klyroia.com` → vérification par enregistrement TXT (Hostinger).
+2. **Sitemaps** → `sitemap.xml` (17 pages + articles et réalisations publiés).
+3. **Inspection de l'URL** → `https://www.klyroia.com` → « Demander l'indexation ».
+4. Recommandé : fiche Google Business Profile « KlyroIA – Kinshasa ».
+
+## 7. Limites connues
+
+- La limite de débit de la connexion à l'administration et de l'assistant IA est conservée en mémoire, par instance ; celle du formulaire de contact s'appuie sur la base et vaut pour toutes les instances.
+- `images.remotePatterns` accepte toute adresse `https` pour permettre de coller des liens d'images externes dans l'administration ; privilégiez la Médiathèque (`/media/…`).
+- Les bases Neon gratuites se mettent en veille : la première visite après une période d'inactivité peut prendre une seconde de plus.

@@ -1,6 +1,6 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { and, count, eq, gt } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/db";
 import { isMailConfigured, sendContactNotification } from "@/lib/mail";
@@ -48,6 +48,19 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
   const limit = rateLimit(`contact:${client.ipHash}`, 5, 15 * 60 * 1000);
   if (!limit.ok) {
     return { status: "error", values, message: "Trop de demandes envoyées. Merci de réessayer dans quelques minutes ou de nous écrire sur WhatsApp." };
+  }
+
+  try {
+    const since = new Date(Date.now() - 15 * 60 * 1000);
+    const [{ value: recent }] = await db
+      .select({ value: count() })
+      .from(schema.contactRequests)
+      .where(and(eq(schema.contactRequests.ipHash, client.ipHash), gt(schema.contactRequests.createdAt, since)));
+    if (recent >= 5) {
+      return { status: "error", values, message: "Trop de demandes envoyées. Merci de réessayer dans quelques minutes ou de nous écrire sur WhatsApp." };
+    }
+  } catch (err) {
+    console.error("[contact] vérification de la limite impossible", err);
   }
 
   // 3) Validation

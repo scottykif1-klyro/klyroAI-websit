@@ -3,7 +3,7 @@ import { Trash2 } from "lucide-react";
 import { db, schema } from "@/db";
 import { deleteMedia, uploadMedia } from "@/app/admin/actions";
 import { AdminHeader } from "@/components/admin/ui";
-import { StatefulForm } from "@/components/admin/stateful-form";
+import { MediaUploadForm } from "@/components/admin/media-upload-form";
 import { CopyButton } from "@/components/admin/copy-button";
 import { ConfirmButton } from "@/components/admin/confirm-button";
 
@@ -17,10 +17,7 @@ export default async function MediaPage() {
   return (
     <>
       <AdminHeader title="Médiathèque" description="Logos, captures d'écran et visuels utilisés dans les contenus du site." />
-      <StatefulForm action={uploadMedia} submitLabel="Téléverser" successMessage="Images ajoutées à la médiathèque." resetOnSuccess className="card mb-8 p-6" encType="multipart/form-data">
-        <label htmlFor="files" className="field-label">Ajouter des images (PNG, JPEG, WebP, GIF, AVIF — 4 Mo max. chacune)</label>
-        <input id="files" name="files" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif,image/avif" className="field file:mr-4 file:rounded-full file:border-0 file:bg-brand-50 file:px-4 file:py-1.5 file:font-semibold file:text-brand-700" />
-      </StatefulForm>
+      <MediaUploadForm action={uploadMedia} />
       {items.length === 0 ? (
         <p className="text-muted">Aucune image pour le moment.</p>
       ) : (

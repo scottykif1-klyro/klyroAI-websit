@@ -10,6 +10,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // Téléversement d'images depuis l'administration. Vercel refuse les requêtes de plus de 4,5 Mo.
+    serverActions: { bodySizeLimit: "4.4mb" },
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [{ protocol: "https", hostname: "**" }],

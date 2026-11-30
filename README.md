@@ -67,6 +67,8 @@ Bouton en bas à droite de chaque page : il répond uniquement aux questions sur
 
 ### Option A — Vercel + PostgreSQL managé (recommandé)
 
+Guide détaillé : [`DEPLOIEMENT.md`](./DEPLOIEMENT.md).
+
 1. Créer une base PostgreSQL (Neon, Supabase, Railway, etc.) et récupérer son URL.
 2. Importer le dépôt GitHub dans Vercel (framework détecté : Next.js).
 3. Renseigner les variables d'environnement ci-dessus dans Vercel (Production).

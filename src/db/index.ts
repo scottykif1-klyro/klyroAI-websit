@@ -8,7 +8,13 @@ function createClient() {
   const url = process.env.DATABASE_URL;
   // La connexion n'est ouverte qu'à la première requête : le build fonctionne sans base.
   if (!url) console.warn("[db] DATABASE_URL n'est pas défini : les requêtes échoueront.");
-  return postgres(url || "postgres://localhost:5432/klyroia", { max: 10, prepare: false });
+  // prepare: false est requis avec le pooler Neon (PgBouncer, mode transaction).
+  return postgres(url || "postgres://localhost:5432/klyroia", {
+    max: Number(process.env.DATABASE_POOL_MAX || 5),
+    prepare: false,
+    idle_timeout: 20,
+    connect_timeout: 15,
+  });
 }
 
 const client = globalForDb.pgClient ?? createClient();
