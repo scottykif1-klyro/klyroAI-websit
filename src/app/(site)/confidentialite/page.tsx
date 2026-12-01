@@ -52,7 +52,10 @@ export default async function PrivacyPage() {
             <li><strong>Mesure d&apos;audience</strong> (avec votre accord) : statistiques de fréquentation, par exemple via Google Analytics, pour améliorer le site.</li>
             <li><strong>Marketing et réseaux sociaux</strong> (avec votre accord) : mesure de l&apos;efficacité de nos campagnes, par exemple via le pixel Meta (Facebook et Instagram).</li>
           </ul>
-          <p>Si vous refusez, aucun outil de mesure d&apos;audience ni de marketing n&apos;est chargé, et vous accédez au site normalement.</p>
+          <p>Si vous refusez, aucun outil tiers de mesure d&apos;audience ni de marketing n&apos;est chargé, et vous accédez au site normalement.</p>
+          <p>
+            Indépendamment de ces cookies, le site compte ses visites de façon anonyme, sans cookie : pour chaque page vue, nous enregistrons la page, la langue, le type d&apos;appareil, le pays et le site d&apos;origine, avec une empreinte qui change chaque jour et ne permet pas de vous identifier. Aucune adresse IP n&apos;est conservée et ces statistiques sont supprimées après 13 mois.
+          </p>
           <h2>Vos droits</h2>
           <p>
             Vous pouvez demander à consulter, corriger ou supprimer les informations vous concernant en écrivant à{" "}

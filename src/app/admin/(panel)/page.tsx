@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { count, desc, eq } from "drizzle-orm";
-import { ArrowRight, Briefcase, FileText, Inbox, Layers, MailWarning, Wrench } from "lucide-react";
+import { ArrowRight, BarChart3, Briefcase, FileText, Inbox, Layers, MailWarning, Wrench } from "lucide-react";
 import { db, schema } from "@/db";
 import { requireUser } from "@/lib/auth";
 import { isMailConfigured } from "@/lib/mail";
 import { AdminHeader, Badge, Notice, STATUS_LABELS } from "@/components/admin/ui";
 import { formatDateTime } from "@/lib/utils";
+import { getKpis } from "@/lib/analytics";
 
 export const metadata = { title: "Tableau de bord" };
 
@@ -25,6 +26,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     countOf(schema.projects),
     countOf(schema.posts),
   ]);
+  const visits = await getKpis().catch(() => null);
   const tiles = [
     { href: "/admin/demandes", label: "Nouvelles demandes", value: newReq, icon: Inbox },
     { href: "/admin/contenus/services", label: "Services", value: services, icon: Wrench },
@@ -41,6 +43,17 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           <MailWarning className="h-5 w-5 shrink-0" aria-hidden />
           L&apos;envoi d&apos;e-mails (SMTP) n&apos;est pas configuré : les demandes de contact sont enregistrées ici mais ne sont pas transmises par e-mail.
         </p>
+      )}
+      {visits && (
+        <Link href="/admin/statistiques" className="card mb-6 flex flex-wrap items-center gap-x-8 gap-y-3 p-5 transition hover:border-brand-200">
+          <span className="flex items-center gap-2 font-bold"><BarChart3 className="h-5 w-5 text-brand-500" aria-hidden /> Visites du site</span>
+          {[visits.today, ...visits.periods.slice(0, 2)].map((k) => (
+            <span key={k.key} className="text-sm text-muted">
+              {k.label} : <strong className="font-display text-lg text-ink tabular-nums">{k.visitors.toLocaleString("fr-FR")}</strong> visiteurs
+            </span>
+          ))}
+          <span className="ml-auto flex items-center gap-1 text-sm font-semibold text-brand-600">Statistiques détaillées <ArrowRight className="h-4 w-4" aria-hidden /></span>
+        </Link>
       )}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {tiles.map((t) => (

@@ -241,6 +241,26 @@ export const translations = pgTable(
   (t) => [primaryKey({ columns: [t.locale, t.hash] })],
 );
 
+/**
+ * Mesure d'audience interne, sans cookie : une ligne par page vue.
+ * « visitor » est une empreinte anonyme qui change chaque jour (impossible de suivre
+ * une personne d'un jour à l'autre) ; aucune adresse IP n'est conservée.
+ */
+export const pageViews = pgTable(
+  "page_views",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+    path: text("path").notNull(),
+    locale: text("locale").notNull().default("fr"),
+    visitor: text("visitor").notNull(),
+    referrer: text("referrer").notNull().default(""),
+    device: text("device").notNull().default("ordinateur"), // ordinateur | mobile | tablette
+    country: text("country").notNull().default(""),
+  },
+  (t) => [index("page_views_created_idx").on(t.createdAt), index("page_views_visitor_idx").on(t.visitor, t.createdAt)],
+);
+
 export type User = typeof users.$inferSelect;
 export type Service = typeof services.$inferSelect;
 export type Product = typeof products.$inferSelect;
