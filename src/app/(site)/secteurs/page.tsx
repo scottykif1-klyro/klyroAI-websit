@@ -24,7 +24,7 @@ export default async function SectorsPage() {
         intro="Chaque secteur a ses enjeux. Voici des exemples d'usages de l'intelligence artificielle et de l'automatisation que KlyroIA peut concevoir pour votre organisation."
       />
       <section className="container-x py-20 lg:py-24">
-        <p className="mb-10 flex items-start gap-3 rounded-xl border border-brand-500/30 bg-brand-500/15 p-4 text-sm text-brand-900" data-reveal>
+        <p className="mb-10 flex items-start gap-3 rounded-xl border border-brand-500/30 bg-brand-500/15 p-4 text-sm text-ink-soft" data-reveal>
           <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           Les exemples ci-dessous illustrent des usages possibles. Ils ne constituent pas une liste de projets déjà déployés.
         </p>

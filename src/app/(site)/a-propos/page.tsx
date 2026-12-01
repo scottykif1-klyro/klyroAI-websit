@@ -85,7 +85,7 @@ export default async function AboutPage() {
             { icon: Lightbulb, n: "03", t: "Innovation et développement technologique", d: "Créer des plateformes, logiciels et produits qui préparent l'avenir des organisations." },
           ].map((p) => (
             <div key={p.n} className="relative overflow-hidden rounded-2xl border border-line p-8" data-reveal>
-              <span className="absolute top-4 right-6 font-display text-6xl font-extrabold text-surface-2">{p.n}</span>
+              <span className="absolute top-4 right-6 font-display text-6xl font-extrabold text-gold-200/60">{p.n}</span>
               <p.icon className="relative h-7 w-7 text-gold-300" aria-hidden />
               <h3 className="relative mt-6 text-xl font-bold">{p.t}</h3>
               <p className="relative mt-2 text-muted">{p.d}</p>
@@ -136,7 +136,7 @@ export default async function AboutPage() {
             <p className="mt-1 text-white/70">{s["company.founderTitle"]}</p>
             <p className="mt-6 text-lg leading-relaxed text-white/70">{s["about.founderBio"]}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <LinkButton href={s["social.whatsappChannelFounder"]} className="bg-none! bg-[#25D366]! text-white shadow-none hover:bg-[#1ebe5b]!" external>
+              <LinkButton href={s["social.whatsappChannelFounder"]} className="bg-none! bg-[#0e7a3f]! text-white shadow-none hover:bg-[#0b6534]!" external>
                 <WhatsAppIcon className="h-4 w-4" /> Chaîne WhatsApp du fondateur
               </LinkButton>
               <LinkButton href={s["social.linkedin"]} variant="outline-night" external>

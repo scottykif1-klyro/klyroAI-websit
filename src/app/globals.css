@@ -420,10 +420,10 @@
   --color-ink: #070f24;
   --color-ink-soft: #263049;
   --color-muted: #4f586e;
-  --color-subtle: #6b7183;
+  --color-subtle: #555b6d;
   --color-line: #e6dfcc;
   --color-line-strong: #d6cbb0;
-  --color-success: #12b76a;
+  --color-success: #067647;
   color: var(--color-ink);
 }
 

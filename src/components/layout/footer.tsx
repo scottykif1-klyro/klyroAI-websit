@@ -59,7 +59,7 @@ export function Footer({ settings, services }: { settings: SiteSettings; service
                 { href: settings["social.whatsappChannel"], label: "Chaîne KlyroIA" },
                 { href: settings["social.whatsappChannelFounder"], label: "Chaîne du fondateur" },
               ].map((c) => (
-                <a key={c.label} href={c.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line-night px-3.5 py-2 text-sm text-white/80 transition hover:border-[#25D366] hover:bg-[#25D366] hover:text-white">
+                <a key={c.label} href={c.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line-night px-3.5 py-2 text-sm text-white/80 transition hover:border-[#0e7a3f] hover:bg-[#0e7a3f] hover:text-white">
                   <WhatsAppIcon className="h-4 w-4" /> {c.label}
                 </a>
               ))}

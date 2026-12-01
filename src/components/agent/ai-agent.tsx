@@ -228,7 +228,7 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
                     href={waLink(`Bonjour KlyroIA, je viens de discuter avec votre assistant sur le site et je souhaite parler à un conseiller.`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ml-10 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-3.5 py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#1ebe5b]"
+                    className="ml-10 inline-flex items-center gap-2 rounded-full bg-[#0e7a3f] px-3.5 py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#0b6534]"
                   >
                     <WhatsAppIcon className="h-4 w-4" /> Discuter avec un conseiller sur WhatsApp
                   </a>
