@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import Link from "next/link";
 import { AlertCircle, Loader2, LogIn } from "lucide-react";
 import { buttonClass } from "@/components/ui/button";
 import { login } from "../actions";
@@ -20,7 +21,10 @@ export function LoginForm({ next }: { next?: string }) {
         <input id="email" name="email" type="email" autoComplete="username" required className="field" defaultValue={state.email} key={state.email ?? "e"} />
       </div>
       <div>
-        <label htmlFor="password" className="field-label">Mot de passe</label>
+        <div className="flex items-baseline justify-between gap-3">
+          <label htmlFor="password" className="field-label">Mot de passe</label>
+          <Link href="/admin/mot-de-passe-oublie" className="text-sm font-medium text-brand-600 hover:underline">Mot de passe oublié ?</Link>
+        </div>
         <input id="password" name="password" type="password" autoComplete="current-password" required className="field" />
       </div>
       <button type="submit" disabled={pending} className={buttonClass("primary", "lg", "w-full")}>

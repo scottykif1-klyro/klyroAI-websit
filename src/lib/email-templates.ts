@@ -34,7 +34,7 @@ function button(href: string, label: string, bg = C.ink) {
 </td></tr></table>`;
 }
 
-function layout({ lang, dir, preheader, banner, bannerAlt, body, footer }: {
+export function layout({ lang, dir, preheader, banner, bannerAlt, body, footer }: {
   lang: string; dir: "ltr" | "rtl"; preheader: string; banner: string; bannerAlt: string; body: string; footer: string;
 }) {
   const align = dir === "rtl" ? "right" : "left";
@@ -227,5 +227,25 @@ ${esc(t(company.address))} · <a href="${SITE_URL}" style="color:${C.lavender}">
     `${company.email} · ${company.phone} · ${SITE_URL}`,
   ].join("\n");
 
+  return { subject, html, text };
+}
+
+/* ───────────── Code de réinitialisation du mot de passe (administration) ───────────── */
+
+export function passwordResetEmail(name: string, code: string, minutes: number) {
+  const subject = `Votre code de réinitialisation KlyroIA : ${code}`;
+  const body = `
+<p style="margin:0 0 6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:${C.lavender};font-weight:700">Espace d'administration</p>
+<h1 class="h1" style="margin:0 0 18px;font-size:26px;line-height:1.3;font-weight:700;color:${C.ink}">Réinitialisation du mot de passe</h1>
+<p style="margin:0 0 14px;font-size:16px;line-height:1.7">Bonjour ${esc(name)},</p>
+<p style="margin:0 0 20px;font-size:16px;line-height:1.7">Une demande de réinitialisation du mot de passe a été faite pour votre accès à l'espace d'administration de klyroia.com. Saisissez ce code sur la page « Mot de passe oublié » :</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="background:${C.lavenderSoft};border-radius:14px;padding:22px 12px">
+<span style="font-family:${FONT};font-size:36px;font-weight:700;letter-spacing:10px;color:${C.ink}">${esc(code)}</span>
+</td></tr></table>
+<p style="margin:20px 0 14px;font-size:15px;line-height:1.7;color:${C.muted}">Ce code est valable <strong style="color:${C.ink}">${minutes} minutes</strong> et ne peut être utilisé qu'une seule fois. Ne le communiquez à personne : l'équipe KlyroIA ne vous le demandera jamais.</p>
+<p style="margin:0;font-size:15px;line-height:1.7;color:${C.muted}">Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail : votre mot de passe actuel reste inchangé.</p>`;
+  const footer = `<strong style="color:${C.ink}">KlyroIA</strong> — message de sécurité automatique envoyé par klyroia.com.`;
+  const html = layout({ lang: "fr", dir: "ltr", preheader: `Code : ${code} (valable ${minutes} minutes)`, banner: "/email/bandeau-agents-ia.jpg", bannerAlt: "KlyroIA", body, footer });
+  const text = `Bonjour ${name},\n\nVotre code de réinitialisation du mot de passe KlyroIA : ${code}\nIl est valable ${minutes} minutes et ne peut être utilisé qu'une seule fois.\n\nSi vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail : votre mot de passe actuel reste inchangé.`;
   return { subject, html, text };
 }

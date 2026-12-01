@@ -26,6 +26,8 @@ export async function getCurrentUser() {
   if (!session) return null;
   const [user] = await db.select().from(schema.users).where(eq(schema.users.id, session.sub)).limit(1);
   if (!user || !user.active) return null;
+  // Après une réinitialisation du mot de passe, les sessions ouvertes auparavant ne sont plus valables.
+  if (user.passwordChangedAt && (session.iat ?? 0) * 1000 < user.passwordChangedAt.getTime() - 1000) return null;
   return { id: user.id, email: user.email, name: user.name, role: user.role };
 }
 

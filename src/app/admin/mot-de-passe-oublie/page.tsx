@@ -1,0 +1,23 @@
+import { redirect } from "next/navigation";
+import Image from "next/image";
+import { getCurrentUser } from "@/lib/auth";
+import { ResetForm } from "./reset-form";
+
+export const metadata = { title: "Mot de passe oublié", robots: { index: false } };
+
+export default async function ForgotPasswordPage() {
+  if (await getCurrentUser()) redirect("/admin");
+  return (
+    <main className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-night px-4 py-16">
+      <div className="bg-grid-night absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" aria-hidden />
+      <div className="absolute top-0 left-1/2 h-72 w-[40rem] -translate-x-1/2 rounded-full bg-brand-500/30 blur-3xl" aria-hidden />
+      <div className="relative w-full max-w-md">
+        <Image src="/brand/klyroia-logo-white.png" alt="KlyroIA" width={519} height={160} className="mx-auto h-11 w-auto" priority />
+        <div className="mt-8 rounded-3xl bg-white p-8 shadow-2xl sm:p-10">
+          <ResetForm />
+        </div>
+        <p className="mt-6 text-center text-sm text-white/50">Accès réservé à l&apos;équipe KlyroIA.</p>
+      </div>
+    </main>
+  );
+}

@@ -7,7 +7,12 @@ const BOT = /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthou
 /** Protège l'espace d'administration : toute page /admin exige une session valide. */
 async function adminGuard(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (pathname === "/admin/login") return NextResponse.next();
+  // Pages publiques de l'administration : connexion et mot de passe oublié.
+  if (pathname === "/admin/login" || pathname === "/admin/mot-de-passe-oublie") {
+    const res = NextResponse.next();
+    res.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return res;
+  }
   const session = await verifySession(request.cookies.get(SESSION_COOKIE)?.value);
   if (!session) {
     const url = new URL("/admin/login", request.url);
