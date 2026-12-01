@@ -6,6 +6,7 @@ import { ArrowUp, Square, X, Sparkles, RotateCcw } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/icon";
 import { renderMarkdown } from "@/lib/markdown";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/i18n/client";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -42,6 +43,7 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [teaser, setTeaser] = useState(false);
+  const { locale, t } = useI18n();
   const abortRef = useRef<AbortController | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -108,7 +110,8 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
         const res = await fetch("/api/agent", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: history.filter((m) => m.content).slice(-16) }),
+          // La langue active du site accompagne chaque question : l'assistant y répond.
+          body: JSON.stringify({ messages: history.filter((m) => m.content).slice(-16), locale }),
           signal: ctrl.signal,
         });
         if (!res.body) throw new Error("no body");
@@ -122,7 +125,7 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
         }
       } catch (err) {
         if ((err as Error).name !== "AbortError" && !answer) {
-          answer = "La connexion a été interrompue. Réessayez dans un instant, ou écrivez-nous directement sur WhatsApp.";
+          answer = t("La connexion a été interrompue. Réessayez dans un instant, ou écrivez-nous directement sur WhatsApp.");
         }
       } finally {
         const final: Msg[] = [...history, { role: "assistant", content: answer || "…" }];
@@ -132,7 +135,7 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
         abortRef.current = null;
       }
     },
-    [busy, messages],
+    [busy, messages, locale, t],
   );
 
   const reset = () => {
@@ -207,12 +210,12 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
         </header>
 
         <div ref={listRef} className="flex-1 space-y-4 overflow-y-auto bg-surface px-4 py-5" aria-live="polite">
-          <Bubble role="assistant" content={WELCOME} />
+          <Bubble role="assistant" content={t(WELCOME)} />
           {messages.length === 0 && (
             <div className="flex flex-wrap gap-2 pl-10">
               {SUGGESTIONS.map((s) => (
-                <button key={s} type="button" onClick={() => send(s)} className="rounded-full border border-gold-300 bg-white px-3 py-1.5 text-left text-[13px] font-medium text-gold-800 transition duration-200 hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-50">
-                  {s}
+                <button key={s} type="button" onClick={() => send(t(s))} className="rounded-full border border-gold-300 bg-white px-3 py-1.5 text-left text-[13px] font-medium text-gold-800 transition duration-200 hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-50">
+                  {t(s)}
                 </button>
               ))}
             </div>
@@ -225,7 +228,7 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
                 <Bubble role={m.role} content={m.content} typing={streaming && !m.content} />
                 {m.role === "assistant" && m.content && !streaming && (
                   <a
-                    href={waLink(`Bonjour KlyroIA, je viens de discuter avec votre assistant sur le site et je souhaite parler à un conseiller.`)}
+                    href={waLink(t("Bonjour KlyroIA, je viens de discuter avec votre assistant sur le site et je souhaite parler à un conseiller."))}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="ml-10 inline-flex items-center gap-2 rounded-full bg-[#0e7a3f] px-3.5 py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#0b6534]"
@@ -286,7 +289,7 @@ function Bubble({ role, content, typing }: { role: "user" | "assistant"; content
   if (role === "user") {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[85%] animate-[consent-in_.35s_ease-out] rounded-2xl rounded-br-md bg-gradient-to-br from-brand-500 to-brand-700 px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap text-white">{content}</div>
+        <div translate="no" className="max-w-[85%] animate-[consent-in_.35s_ease-out] rounded-2xl rounded-br-md bg-gradient-to-br from-brand-500 to-brand-700 px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap text-white">{content}</div>
       </div>
     );
   }
@@ -301,7 +304,8 @@ function Bubble({ role, content, typing }: { role: "user" | "assistant"; content
             {[0, 1, 2].map((i) => <span key={i} className="typing-dot h-2 w-2 rounded-full bg-subtle" style={{ animationDelay: `${i * 150}ms` }} />)}
           </span>
         ) : (
-          <div dangerouslySetInnerHTML={{ __html: renderMarkdown(content) }} />
+          // Contenu déjà dans la langue du visiteur : jamais retraduit par l'interface.
+          <div translate="no" dangerouslySetInnerHTML={{ __html: renderMarkdown(content) }} />
         )}
       </div>
     </div>

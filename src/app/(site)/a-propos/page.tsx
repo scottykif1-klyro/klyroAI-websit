@@ -7,14 +7,17 @@ import { LinkButton } from "@/components/ui/button";
 import { LinkedInIcon, WhatsAppIcon } from "@/components/ui/icon";
 import { getSettings } from "@/lib/settings";
 import { JsonLd, founderJsonLd, pageMetadata } from "@/lib/seo";
+import { localizeMetadata } from "@/lib/i18n-metadata";
 import { MISSION_VISUALS, SECURITY_VISUAL } from "@/content/visuals";
 
-export const metadata: Metadata = pageMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return localizeMetadata(pageMetadata({
   title: "À propos de KlyroIA — Entreprise technologique en intelligence artificielle",
   description:
     "Découvrez KlyroIA, entreprise technologique fondée à Kinshasa en 2026 par Scotty Kif, ingénieur IA : histoire, mission, vision, objectif, valeurs et approche.",
   path: "/a-propos",
-});
+  }));
+}
 
 const values = [
   { icon: Lightbulb, title: "Innovation", text: "Nous suivons de près les avancées de l'intelligence artificielle pour proposer des solutions modernes et pertinentes." },

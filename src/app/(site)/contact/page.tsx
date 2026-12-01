@@ -6,13 +6,16 @@ import { LinkButton } from "@/components/ui/button";
 import { getServices } from "@/lib/queries";
 import { getSettings, telLink, whatsappLink } from "@/lib/settings";
 import { pageMetadata } from "@/lib/seo";
+import { localizeMetadata } from "@/lib/i18n-metadata";
 import { ContactForm } from "./contact-form";
 
-export const metadata: Metadata = pageMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return localizeMetadata(pageMetadata({
   title: "Contact — Parlons de votre projet",
   description: "Contactez KlyroIA à Kinshasa : formulaire, e-mail support@klyroia.com, téléphone et WhatsApp +243 812 622 804.",
   path: "/contact",
-});
+  }));
+}
 
 type Props = { searchParams: Promise<{ service?: string }> };
 

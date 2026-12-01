@@ -8,6 +8,7 @@ import { CtaBand } from "@/components/cta-band";
 import { getPost, getPosts } from "@/lib/queries";
 import { renderMarkdown } from "@/lib/markdown";
 import { JsonLd, pageMetadata } from "@/lib/seo";
+import { localizeMetadata } from "@/lib/i18n-metadata";
 import { absoluteUrl } from "@/lib/site";
 import { formatDate, readingTime } from "@/lib/utils";
 
@@ -16,7 +17,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getPost((await params).slug);
   if (!p) return { title: "Article introuvable" };
-  return pageMetadata({ title: p.seoTitle || p.title, description: p.seoDescription || p.excerpt, path: `/blog/${p.slug}`, image: p.coverUrl || undefined, type: "article" });
+  return localizeMetadata(pageMetadata({ title: p.seoTitle || p.title, description: p.seoDescription || p.excerpt, path: `/blog/${p.slug}`, image: p.coverUrl || undefined, type: "article" }));
 }
 
 export default async function PostPage({ params }: Props) {

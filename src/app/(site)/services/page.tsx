@@ -6,15 +6,18 @@ import { Icon } from "@/components/ui/icon";
 import { CtaBand } from "@/components/cta-band";
 import { getServices } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
+import { localizeMetadata } from "@/lib/i18n-metadata";
 import Image from "next/image";
 import { serviceVisual } from "@/content/visuals";
 
-export const metadata: Metadata = pageMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return localizeMetadata(pageMetadata({
   title: "Nos services — Agents IA, automatisation, développement et conseil",
   description:
     "Agents IA, automatisation des entreprises, sites web et plateformes, développement logiciel, marketing digital, formation IA et conseil en transformation numérique.",
   path: "/services",
-});
+  }));
+}
 
 export default async function ServicesPage() {
   const services = await getServices();

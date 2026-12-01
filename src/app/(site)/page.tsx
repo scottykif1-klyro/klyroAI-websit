@@ -19,15 +19,18 @@ import Image from "next/image";
 import { getSettings } from "@/lib/settings";
 import { getPosts, getProducts, getProjects, getSectors, getServices } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
+import { localizeMetadata } from "@/lib/i18n-metadata";
 import { MISSION_VISUALS, serviceVisual } from "@/content/visuals";
 
-export const metadata: Metadata = pageMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return localizeMetadata(pageMetadata({
   title: "KlyroIA | Agents IA et automatisation pour entreprises à Kinshasa",
   absoluteTitle: true,
   description:
     "Agents IA, automatisation intelligente et solutions numériques : KlyroIA, entreprise technologique basée à Kinshasa, transforme les entreprises grâce à l'intelligence artificielle.",
   path: "/",
-});
+  }));
+}
 
 const pillars = [
   { icon: BrainCircuit, title: "Intelligence artificielle", text: "Des agents et assistants capables de comprendre, de répondre et d'agir pour vos clients comme pour vos équipes." },

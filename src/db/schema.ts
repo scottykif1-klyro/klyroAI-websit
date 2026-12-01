@@ -9,6 +9,7 @@ import {
   pgEnum,
   index,
   customType,
+  primaryKey,
 } from "drizzle-orm/pg-core";
 
 const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => "bytea" });
@@ -151,6 +152,7 @@ export const contactRequests = pgTable(
     emailSent: boolean("email_sent").notNull().default(false),
     emailError: text("email_error").notNull().default(""),
     ipHash: text("ip_hash").notNull().default(""),
+    locale: text("locale").notNull().default("fr"),
     userAgent: text("user_agent").notNull().default(""),
     ...timestamps,
   },
@@ -192,6 +194,30 @@ export const agentLogs = pgTable(
     turns: integer("turns").notNull().default(0), // nombre de messages dans la conversation
   },
   (t) => [index("agent_logs_created_idx").on(t.createdAt)],
+);
+
+/**
+ * Textes sources du site (français) à traduire, collectés depuis les pages publiques.
+ * hash = SHA-1 du texte normalisé.
+ */
+export const i18nSources = pgTable("i18n_sources", {
+  hash: text("hash").primaryKey(),
+  source: text("source").notNull(),
+  seenAt: timestamp("seen_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+/** Traductions des textes du site, par langue. */
+export const translations = pgTable(
+  "translations",
+  {
+    locale: text("locale").notNull(),
+    hash: text("hash").notNull(),
+    source: text("source").notNull(),
+    text: text("text").notNull(),
+    origin: text("origin").notNull().default("ai"), // ai | manual
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.locale, t.hash] })],
 );
 
 export type User = typeof users.$inferSelect;

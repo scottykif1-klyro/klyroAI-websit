@@ -425,3 +425,6 @@ button:not(:disabled):active, a.btn-sheen:active { transform: scale(0.97); }
 .card-hover img { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .card-hover:hover img { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) { .page-enter { animation: none; } }
+
+/* Multilingue : le contenu reste masqué le temps d'appliquer la traduction (sécurité : 2,5 s max). */
+html.js.i18n-pending body { visibility: hidden; }

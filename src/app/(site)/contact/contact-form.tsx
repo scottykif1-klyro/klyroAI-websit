@@ -4,12 +4,14 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { buttonClass } from "@/components/ui/button";
 import { submitContact, type ContactState } from "./actions";
+import { useI18n } from "@/i18n/client";
 
 const initial: ContactState = { status: "idle" };
 
 export function ContactForm({ services, defaultService }: { services: string[]; defaultService?: string }) {
   const [state, action, pending] = useActionState(submitContact, initial);
   const [startedAt, setStartedAt] = useState(0);
+  const { locale } = useI18n();
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
 
@@ -93,6 +95,7 @@ export function ContactForm({ services, defaultService }: { services: string[]; 
         <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <input type="hidden" name="startedAt" value={startedAt} />
+      <input type="hidden" name="locale" value={locale} />
 
       <div>
         <label className="flex items-start gap-3 text-sm text-muted">

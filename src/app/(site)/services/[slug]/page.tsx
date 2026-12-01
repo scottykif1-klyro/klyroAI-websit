@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaBand } from "@/components/cta-band";
 import { getService, getServices } from "@/lib/queries";
 import { JsonLd, pageMetadata } from "@/lib/seo";
+import { localizeMetadata } from "@/lib/i18n-metadata";
 import { absoluteUrl } from "@/lib/site";
 import Image from "next/image";
 import { serviceVisual } from "@/content/visuals";
@@ -17,7 +18,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = await getService((await params).slug);
   if (!s) return { title: "Service introuvable" };
-  return pageMetadata({ title: s.seoTitle || s.title, description: s.seoDescription || s.summary, path: `/services/${s.slug}` });
+  return localizeMetadata(pageMetadata({ title: s.seoTitle || s.title, description: s.seoDescription || s.summary, path: `/services/${s.slug}` }));
 }
 
 export default async function ServicePage({ params }: Props) {

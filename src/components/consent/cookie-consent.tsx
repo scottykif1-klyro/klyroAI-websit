@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { splitLocale } from "@/i18n/locales";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Cookie, ShieldCheck } from "lucide-react";
 import {
@@ -37,7 +38,7 @@ function saveConsent(choices: ConsentChoices): Consent {
 }
 
 export function CookieConsent({ initial }: { initial: Consent | null }) {
-  const pathname = usePathname();
+  const pathname = splitLocale(usePathname()).path;
   const [open, setOpen] = useState(!initial);
   const [custom, setCustom] = useState(false);
   const [choices, setChoices] = useState<ConsentChoices>({ analytics: initial?.analytics ?? false, marketing: initial?.marketing ?? false });

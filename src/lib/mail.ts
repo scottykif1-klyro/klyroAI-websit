@@ -1,6 +1,9 @@
 import "server-only";
 import nodemailer from "nodemailer";
 import type { ContactRequest } from "@/db/schema";
+import { getSettings } from "./settings";
+import { getTranslator } from "./i18n";
+import { internalNotification, visitorConfirmation, type Company } from "./email-templates";
 
 export function isMailConfigured() {
   return Boolean(process.env.SMTP_HOST);
@@ -18,48 +21,53 @@ function transport() {
   });
 }
 
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+/** Adresse officielle qui reçoit les demandes (variable CONTACT_TO, sinon l'adresse de la société). */
+export function contactRecipient() {
+  return process.env.CONTACT_TO || "support@klyroia.com";
+}
 
-export async function sendContactNotification(req: ContactRequest) {
+function sender() {
+  return process.env.MAIL_FROM || `KlyroIA <${process.env.SMTP_USER || "support@klyroia.com"}>`;
+}
+
+async function company(): Promise<Company> {
+  const s = await getSettings();
+  return {
+    email: s["company.email"],
+    phone: s["company.phone"],
+    whatsapp: s["company.whatsapp"],
+    address: s["company.address"],
+    tagline: s["company.tagline"],
+  };
+}
+
+/** Modèle A : notification interne à l'équipe (le visiteur est en « Répondre à »). Erreur bloquante. */
+export async function sendTeamNotification(req: ContactRequest) {
   if (!isMailConfigured()) throw new Error("SMTP non configuré (SMTP_HOST manquant).");
-  const to = process.env.CONTACT_TO || "support@klyroia.com";
-  const from = process.env.MAIL_FROM || `KlyroIA <${process.env.SMTP_USER || "support@klyroia.com"}>`;
-  const rows: [string, string][] = [
-    ["Nom", req.name],
-    ["E-mail", req.email],
-    ["Téléphone", req.phone || "—"],
-    ["Entreprise", req.company || "—"],
-    ["Service recherché", req.service || "—"],
-  ];
-  const text = `${rows.map(([k, v]) => `${k} : ${v}`).join("\n")}\n\nDescription du projet :\n${req.message}\n\nRéférence : ${req.id}`;
-  const html = `<div style="font-family:Arial,sans-serif;color:#1D1D1D">
-<h2 style="color:#6564A8">Nouvelle demande de contact — klyroia.com</h2>
-<table cellpadding="6" style="border-collapse:collapse">${rows
-    .map(([k, v]) => `<tr><td style="color:#5A6584">${k}</td><td><strong>${esc(v)}</strong></td></tr>`)
-    .join("")}</table>
-<h3>Description du projet</h3><p style="white-space:pre-wrap">${esc(req.message)}</p>
-<p style="color:#5A6584;font-size:12px">Référence : ${req.id}</p></div>`;
-
-  const t = transport();
-  await t.sendMail({
-    from,
-    to,
-    replyTo: `${req.name.replace(/[<>"]/g, "")} <${req.email}>`,
-    subject: `Nouvelle demande : ${req.service || "Contact"} — ${req.name}`,
-    text,
-    html,
+  const mail = internalNotification(req, await company());
+  await transport().sendMail({
+    from: sender(),
+    to: contactRecipient(),
+    replyTo: { name: req.name.replace(/[<>"\r\n]/g, ""), address: req.email },
+    subject: mail.subject,
+    text: mail.text,
+    html: mail.html,
+    headers: { "X-KlyroIA-Request": req.id },
   });
+}
 
-  // Accusé de réception au demandeur (échec non bloquant).
-  try {
-    await t.sendMail({
-      from,
-      to: req.email,
-      replyTo: to,
-      subject: "Nous avons bien reçu votre demande — KlyroIA",
-      text: `Bonjour ${req.name},\n\nMerci d'avoir contacté KlyroIA. Votre demande a bien été reçue et notre équipe vous répondra dans les meilleurs délais.\n\nKlyroIA — L'intelligence au service de vos ambitions.\nhttps://www.klyroia.com`,
-    });
-  } catch (err) {
-    console.warn("[mail] accusé de réception non envoyé", err);
-  }
+/** Modèle B : confirmation au visiteur, dans la langue du site au moment de l'envoi. */
+export async function sendVisitorConfirmation(req: ContactRequest, opts: { showService: boolean }) {
+  if (!isMailConfigured()) throw new Error("SMTP non configuré (SMTP_HOST manquant).");
+  const t = await getTranslator(req.locale);
+  const mail = visitorConfirmation(req, await company(), t, opts);
+  await transport().sendMail({
+    from: sender(),
+    to: { name: req.name.replace(/[<>"\r\n]/g, ""), address: req.email },
+    replyTo: contactRecipient(),
+    subject: mail.subject,
+    text: mail.text,
+    html: mail.html,
+    headers: { "Auto-Submitted": "auto-replied", "X-Auto-Response-Suppress": "All" },
+  });
 }

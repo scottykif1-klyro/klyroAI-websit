@@ -10,15 +10,16 @@ import { cookies } from "next/headers";
 import { CONSENT_COOKIE, parseConsent } from "@/lib/consent";
 import { CookieConsent } from "@/components/consent/cookie-consent";
 import { ConsentScripts } from "@/components/consent/consent-scripts";
+import { getLocale } from "@/lib/i18n";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [settings, services, cookieStore] = await Promise.all([getSettings(), getServices().catch(() => []), cookies()]);
+  const [settings, services, cookieStore, locale] = await Promise.all([getSettings(), getServices().catch(() => []), cookies(), getLocale()]);
   const consent = parseConsent(cookieStore.get(CONSENT_COOKIE)?.value);
   const nav = services.map(({ slug, title, icon, summary }) => ({ slug, title, icon, summary }));
   return (
     <>
       <JsonLd data={[organizationJsonLd(settings), websiteJsonLd(), professionalServiceJsonLd(settings)]} />
-      <Header services={nav} />
+      <Header services={nav} locale={locale} />
       <main id="contenu">{children}</main>
       <Footer settings={settings} services={nav} />
       <CookieConsent initial={consent} />

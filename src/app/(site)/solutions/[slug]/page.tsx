@@ -8,6 +8,7 @@ import { CtaBand } from "@/components/cta-band";
 import { getProduct } from "@/lib/queries";
 import { renderMarkdown } from "@/lib/markdown";
 import { JsonLd, pageMetadata } from "@/lib/seo";
+import { localizeMetadata } from "@/lib/i18n-metadata";
 import { absoluteUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -15,7 +16,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProduct((await params).slug);
   if (!p) return { title: "Solution introuvable" };
-  return pageMetadata({ title: `${p.name} — Solution KlyroIA`, description: p.summary || p.tagline, path: `/solutions/${p.slug}`, image: p.screenshots[0] });
+  return localizeMetadata(pageMetadata({ title: `${p.name} — Solution KlyroIA`, description: p.summary || p.tagline, path: `/solutions/${p.slug}`, image: p.screenshots[0] }));
 }
 
 export default async function ProductPage({ params }: Props) {

@@ -6,13 +6,16 @@ import { LinkButton } from "@/components/ui/button";
 import { CtaBand } from "@/components/cta-band";
 import { getSectors } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
+import { localizeMetadata } from "@/lib/i18n-metadata";
 
-export const metadata: Metadata = pageMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return localizeMetadata(pageMetadata({
   title: "Secteurs d'activité — L'intelligence artificielle appliquée à votre domaine",
   description:
     "Hôtellerie, restauration, santé, éducation, immobilier, finance, commerce, startups et institutions : découvrez des usages concrets de l'IA et de l'automatisation par secteur.",
   path: "/secteurs",
-});
+  }));
+}
 
 export default async function SectorsPage() {
   const sectors = await getSectors();

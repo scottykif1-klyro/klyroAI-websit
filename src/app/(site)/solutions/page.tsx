@@ -5,12 +5,15 @@ import { ProductCard } from "@/components/cards";
 import { CtaBand } from "@/components/cta-band";
 import { getProducts } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
+import { localizeMetadata } from "@/lib/i18n-metadata";
 
-export const metadata: Metadata = pageMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return localizeMetadata(pageMetadata({
   title: "Nos solutions technologiques — Produits et plateformes KlyroIA",
   description: "Découvrez les produits, logiciels, applications et plateformes basés sur l'intelligence artificielle développés par KlyroIA.",
   path: "/solutions",
-});
+  }));
+}
 
 export default async function SolutionsPage() {
   const products = await getProducts();

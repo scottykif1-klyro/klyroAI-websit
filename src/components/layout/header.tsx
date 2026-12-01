@@ -9,11 +9,14 @@ import { Icon } from "@/components/ui/icon";
 import { buttonClass } from "@/components/ui/button";
 import { NAV_LINKS } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
+import { splitLocale } from "@/i18n/locales";
 
 type NavService = { slug: string; title: string; icon: string; summary: string };
 
-export function Header({ services }: { services: NavService[] }) {
-  const pathname = usePathname();
+export function Header({ services, locale = "fr" }: { services: NavService[]; locale?: string }) {
+  // Chemin sans préfixe de langue (/en/services → /services).
+  const pathname = splitLocale(usePathname()).path;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
@@ -132,6 +135,7 @@ export function Header({ services }: { services: NavService[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <LanguageSwitcher locale={locale} light={overHero} />
           <span className="hidden sm:block">
             <Link href="/contact" className={buttonClass("gold", "md")}>
               Parlons de votre projet

@@ -5,15 +5,18 @@ import { EmptyState, PageHero } from "@/components/ui/section";
 import { PostCard } from "@/components/cards";
 import { getPosts } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
+import { localizeMetadata } from "@/lib/i18n-metadata";
 import { cn } from "@/lib/utils";
 import { BLOG_CATEGORIES } from "@/lib/site";
 
-export const metadata: Metadata = pageMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return localizeMetadata(pageMetadata({
   title: "Blog et actualités — Intelligence artificielle et transformation numérique",
   description:
     "Actualités de KlyroIA, innovations en intelligence artificielle, conseils technologiques, automatisation des entreprises, guides pratiques et analyses.",
   path: "/blog",
-});
+  }));
+}
 
 
 
