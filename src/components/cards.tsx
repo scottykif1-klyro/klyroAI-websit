@@ -9,16 +9,14 @@ export function ServiceCard({ service, index = 0 }: { service: Pick<Service, "sl
   return (
     <Link
       href={`/services/${service.slug}`}
-      className="card card-hover group flex h-full flex-col p-7"
+      className="group flex h-full flex-col border-t border-ink/15 pt-6 transition-colors duration-500 hover:border-ink"
       data-reveal
       style={{ ["--reveal-delay" as string]: `${(index % 3) * 80}ms` }}
     >
-      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-50 to-brand-50 text-brand-600 ring-1 ring-gold-200 transition duration-300 group-hover:scale-110 group-hover:from-brand-500 group-hover:to-brand-700 group-hover:text-white">
-        <Icon name={service.icon} className="h-6 w-6" />
-      </span>
-      <h3 className="mt-6 text-xl font-bold">{service.title}</h3>
+      <span className="font-serif text-2xl text-brand-500 italic">{String(index + 1).padStart(2, "0")}</span>
+      <h3 className="mt-3 text-xl transition group-hover:translate-x-1">{service.title}</h3>
       <p className="mt-3 flex-1 leading-relaxed text-muted">{service.summary}</p>
-      <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600">
+      <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
         En savoir plus <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
       </span>
     </Link>

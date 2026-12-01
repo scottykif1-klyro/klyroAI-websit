@@ -37,20 +37,20 @@ export default async function SolutionsPage() {
       </section>
       <section className="bg-surface py-20 lg:py-24">
         <div className="container-x">
-          <SectionHeading eyebrow="Notre démarche produit" title="Comment nous concevons nos solutions" />
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <SectionHeading align="left" eyebrow="Notre démarche produit" title="Comment nous concevons nos solutions" />
+          <ol className="mt-12 grid gap-x-12 md:grid-cols-3">
             {[
-              { icon: BrainCircuit, t: "L'IA là où elle est utile", d: "Nous intégrons l'intelligence artificielle aux étapes où elle fait réellement gagner du temps ou de la qualité." },
-              { icon: Layers, t: "Une architecture évolutive", d: "Nos produits reposent sur des fondations modernes, sécurisées et pensées pour évoluer avec leurs utilisateurs." },
-              { icon: Rocket, t: "Conçus avec le terrain", d: "Chaque solution s'appuie sur les besoins concrets observés auprès des entreprises que nous accompagnons." },
-            ].map((c) => (
-              <div key={c.t} className="card p-7" data-reveal>
-                <c.icon className="h-7 w-7 text-brand-500" aria-hidden />
-                <h3 className="mt-5 text-lg font-bold">{c.t}</h3>
-                <p className="mt-2 text-muted">{c.d}</p>
-              </div>
+              { t: "L'IA là où elle est utile", d: "Nous intégrons l'intelligence artificielle aux étapes où elle fait réellement gagner du temps ou de la qualité." },
+              { t: "Une architecture évolutive", d: "Nos produits reposent sur des fondations modernes, sécurisées et pensées pour évoluer avec leurs utilisateurs." },
+              { t: "Conçus avec le terrain", d: "Chaque solution s'appuie sur les besoins concrets observés auprès des entreprises que nous accompagnons." },
+            ].map((c, i) => (
+              <li key={c.t} className="border-t border-ink/15 pt-6 pb-8 transition-colors duration-500 hover:border-ink" data-reveal style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>
+                <span className="font-serif text-3xl text-brand-500 italic">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-3 text-xl">{c.t}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{c.d}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
       <CtaBand title="Besoin d'une solution sur mesure dès aujourd'hui ?" />

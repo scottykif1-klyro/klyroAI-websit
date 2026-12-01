@@ -47,9 +47,7 @@ export function SectorsCarousel({ sectors }: { sectors: Sector[] }) {
                   <Icon name={s.icon} className="absolute -right-6 -bottom-6 h-48 w-48 text-ink/[0.07] transition duration-700 group-hover:scale-110 group-hover:rotate-6" />
                 </>
               )}
-              <span className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-white text-ink shadow-sm transition duration-500 group-hover:scale-110">
-                <Icon name={s.icon} className="h-7 w-7" />
-              </span>
+              <span className={`relative font-serif text-3xl italic ${s.imageUrl ? "text-white/85" : "text-ink/70"}`}>{String(i + 1).padStart(2, "0")}</span>
               <h3 className={`relative mt-6 text-2xl font-extrabold ${s.imageUrl ? "text-white" : "text-ink"}`}>{s.name}</h3>
               <p className={`relative mt-2 ${s.imageUrl ? "text-white/80" : "text-ink/80"}`}>{s.summary}</p>
               <ul className="relative mt-auto space-y-2">

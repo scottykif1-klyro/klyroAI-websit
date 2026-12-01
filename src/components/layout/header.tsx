@@ -98,12 +98,9 @@ export function Header({ services }: { services: NavService[] }) {
                       <Link
                         key={s.slug}
                         href={`/services/${s.slug}`}
-                        className="group flex gap-3 rounded-xl p-3 transition hover:bg-surface"
+                        className="group block rounded-xl p-3 transition hover:bg-surface"
                       >
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-gold-50 to-brand-50 text-brand-600 ring-1 ring-gold-200 transition duration-300 group-hover:scale-110 group-hover:from-brand-500 group-hover:to-brand-700 group-hover:text-white">
-                          <Icon name={s.icon} className="h-5 w-5" />
-                        </span>
-                        <span>
+                        <span className="block transition duration-300 group-hover:translate-x-1">
                           <span className="block text-sm font-semibold text-ink">{s.title}</span>
                           <span className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-muted">{s.summary}</span>
                         </span>

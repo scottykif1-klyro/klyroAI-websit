@@ -49,12 +49,12 @@ export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string;
   );
 }
 
-export function EmptyState({ icon, title, children }: { icon: ReactNode; title: string; children?: ReactNode }) {
+/** Message d'attente éditorial (sans carte ni icône). `icon` est conservé pour compatibilité. */
+export function EmptyState({ title, children }: { icon?: ReactNode; title: string; children?: ReactNode }) {
   return (
-    <div className="card mx-auto max-w-2xl px-6 py-14 text-center sm:px-12" data-reveal>
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-50 to-brand-50 text-brand-600 ring-1 ring-gold-200">{icon}</div>
-      <h2 className="mt-6 text-2xl font-bold">{title}</h2>
-      {children && <div className="mt-3 text-muted">{children}</div>}
+    <div className="mx-auto grid max-w-5xl gap-4 border-t border-ink/15 pt-10 md:grid-cols-[1fr_1.3fr] md:gap-12" data-reveal>
+      <h2 className="text-3xl sm:text-4xl">{title}</h2>
+      {children && <div className="text-lg leading-relaxed text-muted">{children}</div>}
     </div>
   );
 }

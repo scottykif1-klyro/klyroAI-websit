@@ -53,10 +53,7 @@ export default async function ServicePage({ params }: Props) {
             <Breadcrumbs items={[{ name: "Services", path: "/services" }, { name: service.title, path: `/services/${service.slug}` }]} />
           </div>
           <div className="mt-10 max-w-3xl" data-reveal>
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500 text-white shadow-glow">
-              <Icon name={service.icon} className="h-7 w-7" />
-            </span>
-            <h1 className="mt-6 text-4xl leading-tight font-extrabold text-white sm:text-6xl">{service.title}</h1>
+            <h1 className="text-4xl leading-tight font-extrabold text-white sm:text-6xl">{service.title}</h1>
             <p className="mt-5 text-xl leading-relaxed text-white/80">{service.summary}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <LinkButton href={`/contact?service=${encodeURIComponent(service.title)}`} size="lg">

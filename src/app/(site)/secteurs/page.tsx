@@ -24,24 +24,21 @@ export default async function SectorsPage() {
         intro="Chaque secteur a ses enjeux. Voici des exemples d'usages de l'intelligence artificielle et de l'automatisation que KlyroIA peut concevoir pour votre organisation."
       />
       <section className="container-x py-20 lg:py-24">
-        <p className="mb-10 flex items-start gap-3 rounded-xl border border-brand-100 bg-brand-50 p-4 text-sm text-brand-900" data-reveal>
-          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+        <p className="mb-14 max-w-3xl border-l-2 border-gold-400 pl-4 text-muted" data-reveal>
           Les exemples ci-dessous illustrent des usages possibles. Ils ne constituent pas une liste de projets déjà déployés.
         </p>
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="border-b border-line">
           {sectors.map((s, i) => (
-            <article key={s.slug} id={s.slug} className="card card-hover scroll-mt-28 p-7 sm:p-8" data-reveal style={{ ["--reveal-delay" as string]: `${(i % 2) * 80}ms` }}>
-              <div className="flex items-center gap-4">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
-                  <Icon name={s.icon} className="h-6 w-6" />
-                </span>
-                <h2 className="text-xl font-bold">{s.name}</h2>
+            <article key={s.slug} id={s.slug} className="group grid scroll-mt-28 gap-6 border-t border-line py-10 transition-colors duration-500 hover:border-ink lg:grid-cols-12 lg:gap-12" data-reveal>
+              <div className="lg:col-span-5">
+                <span className="font-serif text-2xl text-brand-500 italic">{String(i + 1).padStart(2, "0")}</span>
+                <h2 className="mt-2 text-2xl transition duration-500 group-hover:translate-x-1 sm:text-3xl">{s.name}</h2>
+                <p className="mt-3 text-lg leading-relaxed text-muted">{s.summary}</p>
               </div>
-              <p className="mt-4 text-muted">{s.summary}</p>
-              <ul className="mt-5 space-y-2.5 border-t border-line pt-5">
+              <ul className="space-y-3 lg:col-span-6 lg:col-start-7 lg:pt-10">
                 {s.useCases.map((u) => (
-                  <li key={u} className="flex gap-3 text-[15px] text-ink-soft">
-                    <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-brand-500" aria-hidden />{u}
+                  <li key={u} className="flex gap-3 text-ink-soft">
+                    <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-gold-500" aria-hidden />{u}
                   </li>
                 ))}
               </ul>

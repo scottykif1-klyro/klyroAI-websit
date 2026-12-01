@@ -52,7 +52,6 @@ export function Showcase({
       <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-2.5" data-reveal>
         {chips.map((c) => (
           <li key={c.label} className="flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-sm font-medium text-ink-soft shadow-[0_1px_2px_rgb(2_6_14/0.05)] transition duration-300 hover:-translate-y-0.5 hover:border-gold-400 hover:text-gold-800 hover:shadow-gold">
-            <Icon name={c.icon} className="h-4 w-4 text-gold-600" />
             {c.label}
           </li>
         ))}

@@ -38,13 +38,8 @@ export default async function ServicesPage() {
         {services.map((s, i) => (
           <section key={s.slug} id={s.slug} className="grid gap-10 py-20 lg:grid-cols-[1fr_1.15fr] lg:gap-16" aria-labelledby={`t-${s.slug}`}>
             <div data-reveal>
-              <div className="flex items-center gap-4">
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500 text-white shadow-glow">
-                  <Icon name={s.icon} className="h-7 w-7" />
-                </span>
-                <span className="font-display text-sm font-bold text-subtle">{String(i + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}</span>
-              </div>
-              <h2 id={`t-${s.slug}`} className="mt-6 text-3xl font-bold">{s.title}</h2>
+              <span className="font-serif text-3xl text-brand-500 italic">{String(i + 1).padStart(2, "0")}<span className="text-xl text-subtle"> / {String(services.length).padStart(2, "0")}</span></span>
+              <h2 id={`t-${s.slug}`} className="mt-4 text-3xl sm:text-4xl">{s.title}</h2>
               <p className="mt-4 text-lg leading-relaxed text-muted">{s.description}</p>
               {s.benefits.length > 0 && (
                 <>
