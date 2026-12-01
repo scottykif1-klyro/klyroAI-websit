@@ -9,7 +9,7 @@ export default function NotFound() {
   return (
     <main className="relative flex min-h-dvh flex-col overflow-hidden bg-surface">
       <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" aria-hidden />
-      <div className="container-x relative py-6"><Logo /></div>
+      <div className="container-x relative py-6"><Logo variant="light" /></div>
       <div className="container-x relative flex flex-1 flex-col items-center justify-center pb-24 text-center">
         <p className="text-gradient font-display text-[7rem] leading-none font-extrabold sm:text-[10rem]">404</p>
         <h1 className="mt-4 text-3xl font-bold sm:text-4xl">Cette page est introuvable</h1>

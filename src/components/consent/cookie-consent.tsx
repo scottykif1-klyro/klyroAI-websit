@@ -88,10 +88,10 @@ export function CookieConsent({ initial }: { initial: Consent | null }) {
         aria-modal={blocking}
         aria-labelledby="consent-title"
         aria-describedby="consent-desc"
-        className="pointer-events-auto relative max-h-[92dvh] w-full max-w-xl animate-[consent-in_.45s_cubic-bezier(.2,.7,.2,1)] overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl ring-1 ring-gold-200 sm:p-8"
+        className="pointer-events-auto relative max-h-[92dvh] w-full max-w-xl animate-[consent-in_.45s_cubic-bezier(.2,.7,.2,1)] overflow-y-auto rounded-3xl bg-panel p-6 shadow-2xl ring-1 ring-gold-200/30 sm:p-8"
       >
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-100 to-gold-200 text-gold-800 ring-1 ring-gold-300">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-200/15 to-gold-200 text-gold-200 ring-1 ring-gold-300">
             <Cookie className="h-6 w-6" aria-hidden />
           </span>
           <h2 id="consent-title" className="text-xl font-bold">Votre vie privée compte</h2>
@@ -99,7 +99,7 @@ export function CookieConsent({ initial }: { initial: Consent | null }) {
         <p id="consent-desc" className="mt-4 text-[15px] leading-relaxed text-muted">
           KlyroIA utilise des cookies pour assurer le bon fonctionnement du site et, avec votre accord, mesurer son audience et l&apos;efficacité de ses
           campagnes. Vous pouvez accepter, refuser ou personnaliser vos choix, et les modifier à tout moment via « Gérer les cookies » en bas de page.{" "}
-          <Link href="/confidentialite" className="font-medium text-brand-600 underline underline-offset-2">En savoir plus</Link>
+          <Link href="/confidentialite" className="font-medium text-brand-300 underline underline-offset-2">En savoir plus</Link>
         </p>
 
         {custom && (
@@ -126,8 +126,8 @@ export function CookieConsent({ initial }: { initial: Consent | null }) {
                         onChange={(e) => setChoices((s) => ({ ...s, [c.key]: e.target.checked }))}
                         aria-label={c.title}
                       />
-                      <span className="h-6 w-11 rounded-full bg-line-strong transition peer-checked:bg-brand-500 peer-focus-visible:ring-4 peer-focus-visible:ring-brand-100 peer-disabled:opacity-60" />
-                      <span className="absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition peer-checked:translate-x-5" />
+                      <span className="h-6 w-11 rounded-full bg-line-strong transition peer-checked:bg-brand-500 peer-focus-visible:ring-4 peer-focus-visible:ring-brand-500/30 peer-disabled:opacity-60" />
+                      <span className="absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-gold-100 shadow transition peer-checked:translate-x-5" />
                     </span>
                   </label>
                 </li>

@@ -28,7 +28,7 @@ export function AgentTest({ action }: { action: (prev: AgentTestState) => Promis
             <div><dt className="inline text-muted">Jetons : </dt><dd className="inline">{state.inputTokens} en entrée, {state.outputTokens} en sortie</dd></div>
             <div className="truncate"><dt className="inline text-muted">Identifiant de requête : </dt><dd className="inline font-mono text-xs">{state.requestId}</dd></div>
           </dl>
-          {state.reply && <p className="mt-3 rounded-lg bg-white p-3 text-ink">« {state.reply} »</p>}
+          {state.reply && <p className="mt-3 rounded-lg bg-panel p-3 text-ink">« {state.reply} »</p>}
         </div>
       )}
     </form>

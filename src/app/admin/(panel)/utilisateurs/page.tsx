@@ -35,7 +35,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
               <button className={buttonClass("secondary", "sm")}>Mettre à jour</button>
             </form>
             <details className="text-sm">
-              <summary className="cursor-pointer font-medium text-brand-600">Nouveau mot de passe</summary>
+              <summary className="cursor-pointer font-medium text-brand-300">Nouveau mot de passe</summary>
               <StatefulForm action={resetUserPassword.bind(null, u.id)} submitLabel="Définir" successMessage="Mot de passe modifié." resetOnSuccess className="mt-3">
                 <input name="password" type="password" minLength={12} required placeholder="12 caractères minimum" className="field" aria-label="Nouveau mot de passe" autoComplete="new-password" />
               </StatefulForm>

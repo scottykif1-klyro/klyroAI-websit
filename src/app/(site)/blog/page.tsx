@@ -40,7 +40,7 @@ export default async function BlogPage({ searchParams }: Props) {
                 href={c.value ? `/blog?categorie=${encodeURIComponent(c.value)}` : "/blog"}
                 className={cn(
                   "rounded-full border px-4 py-2 text-sm font-medium transition",
-                  (categorie ?? "") === c.value ? "border-brand-500 bg-brand-500 text-white" : "border-line bg-white text-ink-soft hover:border-brand-300",
+                  (categorie ?? "") === c.value ? "border-brand-500 bg-brand-500 text-white" : "border-line bg-panel text-ink-soft hover:border-brand-400/60",
                 )}
               >
                 {c.label}

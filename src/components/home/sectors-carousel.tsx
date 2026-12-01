@@ -26,7 +26,7 @@ export function SectorsCarousel({ sectors }: { sectors: Sector[] }) {
   return (
     <div className="relative">
       <div className="mb-6 flex justify-end gap-2">
-        <button type="button" onClick={() => scroll(-1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-white text-ink transition hover:border-gold-400 hover:text-gold-800" aria-label="Secteurs précédents">
+        <button type="button" onClick={() => scroll(-1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-panel text-ink transition hover:border-gold-400 hover:text-gold-200" aria-label="Secteurs précédents">
           <ArrowLeft className="h-5 w-5" />
         </button>
         <button type="button" onClick={() => scroll(1)} className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-gold-200 to-gold-400 text-gold-900 shadow-gold transition hover:scale-105" aria-label="Secteurs suivants">

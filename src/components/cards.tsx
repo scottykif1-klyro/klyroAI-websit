@@ -13,12 +13,12 @@ export function ServiceCard({ service, index = 0 }: { service: Pick<Service, "sl
       data-reveal
       style={{ ["--reveal-delay" as string]: `${(index % 3) * 80}ms` }}
     >
-      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-50 to-brand-50 text-brand-600 ring-1 ring-gold-200 transition duration-300 group-hover:scale-110 group-hover:from-brand-500 group-hover:to-brand-700 group-hover:text-white">
+      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-200/10 to-brand-500/15 text-brand-300 ring-1 ring-gold-200/30 transition duration-300 group-hover:scale-110 group-hover:from-brand-500 group-hover:to-brand-700 group-hover:text-white">
         <Icon name={service.icon} className="h-6 w-6" />
       </span>
       <h3 className="mt-6 text-xl font-bold">{service.title}</h3>
       <p className="mt-3 flex-1 leading-relaxed text-muted">{service.summary}</p>
-      <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600">
+      <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-300">
         En savoir plus <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
       </span>
     </Link>
@@ -28,7 +28,7 @@ export function ServiceCard({ service, index = 0 }: { service: Pick<Service, "sl
 export function ProductCard({ product }: { product: Product }) {
   return (
     <Link href={`/solutions/${product.slug}`} className="card card-hover group flex h-full flex-col overflow-hidden" data-reveal>
-      <div className="relative aspect-[16/9] bg-gradient-to-br from-brand-50 to-surface-2">
+      <div className="relative aspect-[16/9] bg-gradient-to-br from-brand-500/15 to-surface-2">
         {product.screenshots[0] ? (
           <Image src={product.screenshots[0]} alt={`Aperçu de ${product.name}`} fill className="object-cover" sizes="(min-width:1024px) 33vw, 100vw" />
         ) : (
@@ -44,11 +44,11 @@ export function ProductCard({ product }: { product: Product }) {
           )}
           <div>
             <h3 className="text-lg font-bold">{product.name}</h3>
-            {product.status && <p className="text-xs font-semibold text-brand-600">{product.status}</p>}
+            {product.status && <p className="text-xs font-semibold text-brand-300">{product.status}</p>}
           </div>
         </div>
         <p className="mt-4 flex-1 text-muted">{product.tagline || product.summary}</p>
-        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600">
+        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-300">
           Découvrir le produit <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
         </span>
       </div>
@@ -65,13 +65,13 @@ export function ProjectCard({ project }: { project: Project }) {
         ) : (
           <div className="bg-grid absolute inset-0" />
         )}
-        <span className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-ink opacity-0 shadow transition group-hover:opacity-100">
+        <span className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-gold-200 text-gold-900 opacity-0 shadow transition group-hover:opacity-100">
           <ArrowUpRight className="h-5 w-5" aria-hidden />
         </span>
       </div>
       <div className="mt-5">
-        <p className="text-sm font-semibold text-brand-600">{[project.category, project.year].filter(Boolean).join(" · ")}</p>
-        <h3 className="mt-1.5 text-xl font-bold group-hover:text-brand-700">{project.title}</h3>
+        <p className="text-sm font-semibold text-brand-300">{[project.category, project.year].filter(Boolean).join(" · ")}</p>
+        <h3 className="mt-1.5 text-xl font-bold group-hover:text-gold-200">{project.title}</h3>
         {project.summary && <p className="mt-2 line-clamp-2 text-muted">{project.summary}</p>}
       </div>
     </Link>
@@ -96,9 +96,9 @@ export function PostCard({ post }: { post: Post }) {
           <Calendar className="h-4 w-4" aria-hidden />
           <time dateTime={post.publishedAt?.toISOString()}>{formatDate(post.publishedAt)}</time>
         </p>
-        <h3 className="mt-3 text-lg leading-snug font-bold group-hover:text-brand-700">{post.title}</h3>
+        <h3 className="mt-3 text-lg leading-snug font-bold group-hover:text-gold-200">{post.title}</h3>
         <p className="mt-3 line-clamp-3 flex-1 text-[15px] text-muted">{post.excerpt}</p>
-        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600">
+        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-300">
           Lire l&apos;article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
         </span>
       </div>
