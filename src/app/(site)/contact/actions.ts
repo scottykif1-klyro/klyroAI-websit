@@ -32,7 +32,16 @@ const schemaContact = z.object({
 
 const MIN_FILL_MS = 3000;
 
-export async function submitContact(_prev: ContactState, formData: FormData): Promise<ContactState> {
+export async function submitContact(prev: ContactState, formData: FormData): Promise<ContactState> {
+  try {
+    return await handleContact(prev, formData);
+  } catch (err) {
+    console.error("[contact] erreur inattendue", err);
+    return { status: "error", message: "Une erreur technique est survenue. Merci de réessayer ou de nous contacter par e-mail ou WhatsApp." };
+  }
+}
+
+async function handleContact(_prev: ContactState, formData: FormData): Promise<ContactState> {
   const values = Object.fromEntries(
     ["name", "email", "phone", "company", "service", "message"].map((k) => [k, String(formData.get(k) ?? "")]),
   );

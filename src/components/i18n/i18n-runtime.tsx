@@ -12,9 +12,9 @@ declare global {
 }
 
 const ATTRS = ["placeholder", "aria-label", "alt", "title"] as const;
-const SKIP = 'script,style,noscript,textarea,code,pre,[translate="no"],[data-no-translate],.notranslate';
+const SKIP = 'script,style,noscript,textarea,code,pre,[translate="no"]:not(html),[data-no-translate],.notranslate';
 /** Pour les attributs (placeholder…), un champ de saisie reste traduisible. */
-const ATTR_SKIP = 'script,style,noscript,[translate="no"],[data-no-translate],.notranslate';
+const ATTR_SKIP = 'script,style,noscript,[translate="no"]:not(html),[data-no-translate],.notranslate';
 const EXCLUDED_PATHS = /^\/(api|admin|media|_next|brand|images|videos)(\/|$)/;
 
 function isInternalPage(href: string | null): href is string {

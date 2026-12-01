@@ -8,8 +8,25 @@ import { useI18n } from "@/i18n/client";
 
 const initial: ContactState = { status: "idle" };
 
+const NETWORK_ERROR =
+  "Une erreur technique est survenue. Merci de réessayer ou de nous contacter par e-mail ou WhatsApp.";
+
+/**
+ * Envoi protégé : une coupure réseau ou une mise à jour du site pendant la saisie
+ * affiche un message dans le formulaire, jamais la page d'erreur.
+ */
+async function safeSubmit(prev: ContactState, formData: FormData): Promise<ContactState> {
+  try {
+    return await submitContact(prev, formData);
+  } catch (err) {
+    console.error("[contact] envoi impossible", err);
+    const values = Object.fromEntries(["name", "email", "phone", "company", "service", "message"].map((k) => [k, String(formData.get(k) ?? "")]));
+    return { status: "error", values, message: NETWORK_ERROR };
+  }
+}
+
 export function ContactForm({ services, defaultService }: { services: string[]; defaultService?: string }) {
-  const [state, action, pending] = useActionState(submitContact, initial);
+  const [state, action, pending] = useActionState(safeSubmit, initial);
   const [startedAt, setStartedAt] = useState(0);
   const { locale } = useI18n();
   const formRef = useRef<HTMLFormElement>(null);
