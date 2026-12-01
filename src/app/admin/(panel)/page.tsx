@@ -37,15 +37,15 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <AdminHeader title={`Bonjour ${user.name.split(" ")[0]}`} description="Vue d'ensemble du site KlyroIA." />
       {erreur === "permission" && <Notice tone="danger">Cette section est réservée aux administrateurs.</Notice>}
       {!isMailConfigured() && (
-        <p className="mb-6 flex gap-2 rounded-xl border border-warning/30 bg-warning/5 p-4 text-sm text-warning">
+        <p className="mb-6 flex gap-2 rounded-xl border border-warning/30 bg-warning/5 p-4 text-sm text-[#b54708]">
           <MailWarning className="h-5 w-5 shrink-0" aria-hidden />
           L&apos;envoi d&apos;e-mails (SMTP) n&apos;est pas configuré : les demandes de contact sont enregistrées ici mais ne sont pas transmises par e-mail.
         </p>
       )}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {tiles.map((t) => (
-          <Link key={t.href} href={t.href} className="card p-5 transition hover:border-brand-400/40">
-            <t.icon className="h-5 w-5 text-gold-300" aria-hidden />
+          <Link key={t.href} href={t.href} className="card p-5 transition hover:border-brand-200">
+            <t.icon className="h-5 w-5 text-brand-500" aria-hidden />
             <p className="mt-4 font-display text-3xl font-bold">{t.value}</p>
             <p className="text-sm text-muted">{t.label}</p>
           </Link>
@@ -54,7 +54,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <section className="card mt-8">
         <div className="flex items-center justify-between border-b border-line p-5">
           <h2 className="font-bold">Dernières demandes de contact</h2>
-          <Link href="/admin/demandes" className="flex items-center gap-1 text-sm font-semibold text-brand-300">Tout voir <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+          <Link href="/admin/demandes" className="flex items-center gap-1 text-sm font-semibold text-brand-600">Tout voir <ArrowRight className="h-4 w-4" aria-hidden /></Link>
         </div>
         {latest.length === 0 ? (
           <p className="p-6 text-sm text-muted">Aucune demande reçue pour le moment.</p>

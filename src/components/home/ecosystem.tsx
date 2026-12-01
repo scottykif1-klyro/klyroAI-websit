@@ -51,7 +51,7 @@ export function Ecosystem() {
 
         {/* Noyau lumineux */}
         <div className="relative mx-auto mt-16 flex justify-center" data-reveal>
-          <div className="eco-core relative flex h-28 w-28 items-center justify-center rounded-[2rem] bg-gradient-to-br from-white to-gold-200/10 shadow-[0_0_80px_10px_rgb(3_86_197/0.55)] ring-2 ring-gold-200/60">
+          <div className="eco-core relative flex h-28 w-28 items-center justify-center rounded-[2rem] bg-gradient-to-br from-white to-gold-50 shadow-[0_0_80px_10px_rgb(3_86_197/0.55)] ring-2 ring-gold-200/60">
             <Image src="/brand/klyroia-mark.png" alt="KlyroIA" width={72} height={72} />
           </div>
         </div>
@@ -60,14 +60,14 @@ export function Ecosystem() {
         <svg className="mx-auto hidden h-32 w-full max-w-5xl lg:block" viewBox="0 0 1000 130" fill="none" aria-hidden>
           <defs>
             <linearGradient id="eco-g" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#ffeb97" />
-              <stop offset="1" stopColor="#0356c5" stopOpacity="0.5" />
+              <stop offset="0" stopColor="#cfcdec" />
+              <stop offset="1" stopColor="#a6a5d9" stopOpacity="0.5" />
             </linearGradient>
           </defs>
           {["M500 0 C500 70 165 50 165 130", "M500 0 L500 130", "M500 0 C500 70 835 50 835 130"].map((d) => (
             <g key={d}>
               <path d={d} stroke="url(#eco-g)" strokeOpacity="0.35" strokeWidth="2" />
-              <path d={d} stroke="#ffeb97" strokeWidth="2.5" strokeLinecap="round" className="eco-flow" />
+              <path d={d} stroke="#f9c7b8" strokeWidth="2.5" strokeLinecap="round" className="eco-flow" />
             </g>
           ))}
         </svg>

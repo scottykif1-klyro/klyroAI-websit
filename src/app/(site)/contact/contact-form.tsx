@@ -99,7 +99,7 @@ export function ContactForm({ services, defaultService }: { services: string[]; 
           <input type="checkbox" name="consent" className="mt-0.5 h-4 w-4 rounded border-line-strong accent-brand-500" aria-invalid={err.consent ? true : undefined} aria-describedby={err.consent ? "e-consent" : undefined} />
           <span>
             J&apos;accepte que KlyroIA utilise ces informations pour répondre à ma demande, conformément à la{" "}
-            <a href="/confidentialite" className="font-medium text-brand-300 underline underline-offset-2">politique de confidentialité</a>. <span className="text-danger">*</span>
+            <a href="/confidentialite" className="font-medium text-brand-600 underline underline-offset-2">politique de confidentialité</a>. <span className="text-danger">*</span>
           </span>
         </label>
         <Err name="consent" />

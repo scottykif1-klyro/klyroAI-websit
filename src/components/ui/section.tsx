@@ -39,8 +39,8 @@ export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string;
   return (
     <section className="relative overflow-hidden border-b border-line bg-surface">
       <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" aria-hidden />
-      <div className="orb -top-40 right-0 h-96 w-96 bg-brand-500/30" aria-hidden />
-      <div className="orb -bottom-40 -left-20 h-80 w-80 bg-gold-600/25" aria-hidden />
+      <div className="orb -top-40 right-0 h-96 w-96 bg-brand-200/45" aria-hidden />
+      <div className="orb -bottom-40 -left-20 h-80 w-80 bg-gold-200/50" aria-hidden />
       <div className="container-x relative pt-36 pb-16 sm:pt-40 sm:pb-20">
         <SectionHeading as="h1" eyebrow={eyebrow} title={title} intro={intro} />
         {children}
@@ -52,7 +52,7 @@ export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string;
 export function EmptyState({ icon, title, children }: { icon: ReactNode; title: string; children?: ReactNode }) {
   return (
     <div className="card mx-auto max-w-2xl px-6 py-14 text-center sm:px-12" data-reveal>
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-200/10 to-brand-500/15 text-brand-300 ring-1 ring-gold-200/30">{icon}</div>
+      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-50 to-brand-50 text-brand-600 ring-1 ring-gold-200">{icon}</div>
       <h2 className="mt-6 text-2xl font-bold">{title}</h2>
       {children && <div className="mt-3 text-muted">{children}</div>}
     </div>

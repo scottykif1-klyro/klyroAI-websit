@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource/instrument-serif/400-italic.css";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 import { RevealObserver } from "@/components/ui/reveal";
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#02060e",
+  themeColor: "#f5f0e8",
   width: "device-width",
   initialScale: 1,
 };

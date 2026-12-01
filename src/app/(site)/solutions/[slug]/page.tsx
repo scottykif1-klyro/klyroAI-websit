@@ -74,7 +74,7 @@ export default async function ProductPage({ params }: Props) {
             <div className="card p-7">
               <h2 className="text-lg font-bold">Fonctionnalités</h2>
               <ul className="mt-4 space-y-3">
-                {p.features.map((f) => <li key={f} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-gold-300" aria-hidden />{f}</li>)}
+                {p.features.map((f) => <li key={f} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-brand-500" aria-hidden />{f}</li>)}
               </ul>
             </div>
           )}
@@ -95,7 +95,7 @@ export default async function ProductPage({ params }: Props) {
             <h2 className="text-2xl font-bold sm:text-3xl">Captures d&apos;écran</h2>
             <div className="mt-10 grid gap-6 md:grid-cols-2">
               {p.screenshots.map((src, i) => (
-                <div key={src} className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-panel shadow-card">
+                <div key={src} className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-white shadow-card">
                   <Image src={src} alt={`${p.name} — capture ${i + 1}`} fill className="object-cover" sizes="(min-width:768px) 50vw, 100vw" />
                 </div>
               ))}

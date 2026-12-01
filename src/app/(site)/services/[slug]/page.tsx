@@ -76,8 +76,8 @@ export default async function ServicePage({ params }: Props) {
           <h2 className="mt-14 text-2xl font-bold sm:text-3xl">Nos prestations</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {service.offerings.map((o) => (
-              <li key={o} className="flex items-start gap-3 rounded-xl border border-line bg-panel p-4 font-medium">
-                <Check className="mt-0.5 h-5 w-5 shrink-0 text-gold-300" aria-hidden />{o}
+              <li key={o} className="flex items-start gap-3 rounded-xl border border-line bg-white p-4 font-medium">
+                <Check className="mt-0.5 h-5 w-5 shrink-0 text-brand-500" aria-hidden />{o}
               </li>
             ))}
           </ul>

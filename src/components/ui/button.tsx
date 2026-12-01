@@ -8,16 +8,14 @@ type Size = "md" | "lg" | "sm";
 const base =
   "group inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition duration-200 ease-out focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-60";
 const variants: Record<Variant, string> = {
-  // Bleu électrique (#0356C5 → bleu profond), texte blanc
-  primary:
-    "btn-sheen bg-gradient-to-r from-brand-500 to-brand-700 text-white shadow-glow ring-1 ring-inset ring-white/10 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-12px_rgb(3_86_197/0.75),0_0_0_1px_rgb(255_235_151/0.45)] active:translate-y-0",
-  // Champagne → or, texte brun très foncé (contraste élevé) : actions premium
-  gold:
-    "btn-sheen bg-gradient-to-r from-gold-200 via-gold-300 to-gold-400 text-gold-900 shadow-gold ring-1 ring-inset ring-gold-500/30 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-10px_rgb(217_176_92/0.8)] active:translate-y-0",
-  secondary: "border border-line-strong bg-panel/80 text-ink backdrop-blur hover:-translate-y-0.5 hover:border-gold-200/70 hover:text-gold-200",
-  ghost: "text-gold-200 hover:text-gold-100 px-0!",
-  white: "btn-sheen bg-gold-200 text-gold-900 hover:bg-gold-100 hover:-translate-y-0.5",
-  "outline-night": "border border-gold-200/35 text-white hover:border-gold-200/80 hover:bg-gold-200/10",
+  // Pilule noire, texte blanc (bouton principal de la référence)
+  primary: "btn-sheen bg-ink text-white shadow-glow hover:-translate-y-0.5 hover:bg-black active:translate-y-0",
+  gold: "btn-sheen bg-ink text-white shadow-glow hover:-translate-y-0.5 hover:bg-black active:translate-y-0",
+  // Pilule blanche bordée
+  secondary: "border border-line bg-white text-ink shadow-[0_1px_2px_rgb(29_29_29/0.05)] hover:-translate-y-0.5 hover:border-line-strong",
+  ghost: "text-ink underline decoration-gold-400 decoration-2 underline-offset-[6px] hover:decoration-ink px-0!",
+  white: "bg-white text-ink hover:-translate-y-0.5 hover:bg-surface",
+  "outline-night": "border border-white/30 text-white hover:border-white/70 hover:bg-white/10",
 };
 const sizes: Record<Size, string> = {
   sm: "h-9 px-4 text-sm",

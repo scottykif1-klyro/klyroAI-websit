@@ -2,7 +2,7 @@ import { Sparkles } from "lucide-react";
 import { AI_BRANDS, PLATFORM_BRANDS, type Brand } from "@/content/brands";
 
 function hoverColor(hex: string | null) {
-  if (!hex) return "#ffeb97";
+  if (!hex) return "#cfcdec";
   const n = parseInt(hex.slice(1), 16);
   const lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
   return lum < 0.3 ? "#ffffff" : hex; // marques noires : blanc sur fond sombre

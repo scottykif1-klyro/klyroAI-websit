@@ -21,7 +21,7 @@ export function Notice({ children, tone = "success" }: { children: ReactNode; to
       className={cn(
         "mb-6 flex items-center gap-2 rounded-xl border p-3.5 text-sm",
         tone === "success" && "border-success/30 bg-success/5 text-success",
-        tone === "warning" && "border-warning/30 bg-warning/5 text-warning",
+        tone === "warning" && "border-warning/30 bg-warning/5 text-[#b54708]",
         tone === "danger" && "border-danger/30 bg-danger/5 text-danger",
       )}
     >
@@ -36,9 +36,9 @@ export function Badge({ children, tone = "neutral" }: { children: ReactNode; ton
       className={cn(
         "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold",
         tone === "neutral" && "bg-surface-2 text-ink-soft",
-        tone === "brand" && "bg-brand-500/15 text-gold-200",
+        tone === "brand" && "bg-brand-50 text-brand-700",
         tone === "success" && "bg-success/10 text-success",
-        tone === "warning" && "bg-warning/10 text-warning",
+        tone === "warning" && "bg-warning/10 text-[#b54708]",
         tone === "muted" && "bg-surface-2 text-subtle",
       )}
     >

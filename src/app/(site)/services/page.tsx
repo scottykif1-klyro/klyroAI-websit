@@ -27,7 +27,7 @@ export default async function ServicesPage() {
       >
         <nav aria-label="Accès rapide aux services" className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-2">
           {services.map((s) => (
-            <a key={s.slug} href={`#${s.slug}`} className="rounded-full border border-line bg-panel px-4 py-2 text-sm font-medium text-ink-soft transition hover:border-brand-400/60 hover:text-gold-200">
+            <a key={s.slug} href={`#${s.slug}`} className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink-soft transition hover:border-brand-300 hover:text-brand-700">
               {s.title}
             </a>
           ))}
@@ -48,15 +48,15 @@ export default async function ServicesPage() {
               <p className="mt-4 text-lg leading-relaxed text-muted">{s.description}</p>
               {s.benefits.length > 0 && (
                 <>
-                  <h3 className="mt-8 text-sm font-semibold tracking-wide text-brand-300 uppercase">Avantages</h3>
+                  <h3 className="mt-8 text-sm font-semibold tracking-wide text-brand-600 uppercase">Avantages</h3>
                   <ul className="mt-4 space-y-2.5">
                     {s.benefits.map((b) => (
-                      <li key={b} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-gold-300" aria-hidden />{b}</li>
+                      <li key={b} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-brand-500" aria-hidden />{b}</li>
                     ))}
                   </ul>
                 </>
               )}
-              <Link href={`/services/${s.slug}`} className="mt-8 inline-flex items-center gap-2 font-semibold text-brand-300 hover:text-gold-200">
+              <Link href={`/services/${s.slug}`} className="mt-8 inline-flex items-center gap-2 font-semibold text-brand-600 hover:text-brand-800">
                 Voir le détail du service <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
@@ -85,7 +85,7 @@ export default async function ServicesPage() {
                   <h3 className="text-sm font-semibold text-ink">Exemples d&apos;applications concrètes</h3>
                   <ul className="mt-3 space-y-2 text-[15px] text-muted">
                     {s.useCases.map((u) => (
-                      <li key={u} className="flex gap-2"><ArrowRight className="mt-1 h-3.5 w-3.5 shrink-0 text-gold-300" aria-hidden />{u}</li>
+                      <li key={u} className="flex gap-2"><ArrowRight className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-500" aria-hidden />{u}</li>
                     ))}
                   </ul>
                 </div>

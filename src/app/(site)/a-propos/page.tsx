@@ -85,8 +85,8 @@ export default async function AboutPage() {
             { icon: Lightbulb, n: "03", t: "Innovation et développement technologique", d: "Créer des plateformes, logiciels et produits qui préparent l'avenir des organisations." },
           ].map((p) => (
             <div key={p.n} className="relative overflow-hidden rounded-2xl border border-line p-8" data-reveal>
-              <span className="absolute top-4 right-6 font-display text-6xl font-extrabold text-gold-200/60">{p.n}</span>
-              <p.icon className="relative h-7 w-7 text-gold-300" aria-hidden />
+              <span className="absolute top-4 right-6 font-display text-6xl font-extrabold text-brand-400">{p.n}</span>
+              <p.icon className="relative h-7 w-7 text-brand-500" aria-hidden />
               <h3 className="relative mt-6 text-xl font-bold">{p.t}</h3>
               <p className="relative mt-2 text-muted">{p.d}</p>
             </div>
@@ -105,7 +105,7 @@ export default async function AboutPage() {
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {values.map((v, i) => (
               <div key={v.title} className="card p-6" data-reveal style={{ ["--reveal-delay" as string]: `${i * 70}ms` }}>
-                <v.icon className="h-6 w-6 text-gold-300" aria-hidden />
+                <v.icon className="h-6 w-6 text-brand-500" aria-hidden />
                 <h3 className="mt-5 text-lg font-bold">{v.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{v.text}</p>
               </div>

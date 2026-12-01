@@ -53,7 +53,7 @@ export default async function EntityList({ params, searchParams }: Props) {
                 {entity.listColumns.map((c, i) => (
                   <td key={c.name} className="p-4">
                     {i === 0 ? (
-                      <Link href={`/admin/contenus/${key}/${row.id}`} className="font-semibold text-ink hover:text-gold-200">{row[c.name]}</Link>
+                      <Link href={`/admin/contenus/${key}/${row.id}`} className="font-semibold text-ink hover:text-brand-600">{row[c.name]}</Link>
                     ) : row[c.name] instanceof Date ? formatDate(row[c.name]) : String(row[c.name] ?? "—")}
                   </td>
                 ))}
