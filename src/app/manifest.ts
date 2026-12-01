@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "L'intelligence au service de vos ambitions.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#2f63ff",
+    background_color: "#02060e",
+    theme_color: "#02060e",
     lang: "fr",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },

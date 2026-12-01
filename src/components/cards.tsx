@@ -13,7 +13,7 @@ export function ServiceCard({ service, index = 0 }: { service: Pick<Service, "sl
       data-reveal
       style={{ ["--reveal-delay" as string]: `${(index % 3) * 80}ms` }}
     >
-      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 transition duration-300 group-hover:bg-brand-500 group-hover:text-white">
+      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-50 to-brand-50 text-brand-600 ring-1 ring-gold-200 transition duration-300 group-hover:scale-110 group-hover:from-brand-500 group-hover:to-brand-700 group-hover:text-white">
         <Icon name={service.icon} className="h-6 w-6" />
       </span>
       <h3 className="mt-6 text-xl font-bold">{service.title}</h3>
@@ -81,13 +81,13 @@ export function ProjectCard({ project }: { project: Project }) {
 export function PostCard({ post }: { post: Post }) {
   return (
     <Link href={`/blog/${post.slug}`} className="card card-hover group flex h-full flex-col overflow-hidden" data-reveal>
-      <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-night-2 via-brand-800 to-brand-500">
+      <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-night via-brand-800 to-gold-700">
         {post.coverUrl ? (
           <Image src={post.coverUrl} alt="" fill className="object-cover" sizes="(min-width:1024px) 33vw, 100vw" />
         ) : (
           <>
             <div className="bg-grid-night absolute inset-0" />
-            <p className="absolute bottom-4 left-5 text-xs font-semibold tracking-wide text-white/80 uppercase">{post.category}</p>
+            <p className="absolute bottom-4 left-5 text-xs font-semibold tracking-wide text-gold-200 uppercase">{post.category}</p>
           </>
         )}
       </div>

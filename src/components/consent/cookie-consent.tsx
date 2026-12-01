@@ -88,10 +88,10 @@ export function CookieConsent({ initial }: { initial: Consent | null }) {
         aria-modal={blocking}
         aria-labelledby="consent-title"
         aria-describedby="consent-desc"
-        className="pointer-events-auto relative max-h-[92dvh] w-full max-w-xl animate-[consent-in_.45s_cubic-bezier(.2,.7,.2,1)] overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl sm:p-8"
+        className="pointer-events-auto relative max-h-[92dvh] w-full max-w-xl animate-[consent-in_.45s_cubic-bezier(.2,.7,.2,1)] overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl ring-1 ring-gold-200 sm:p-8"
       >
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-100 to-gold-200 text-gold-800 ring-1 ring-gold-300">
             <Cookie className="h-6 w-6" aria-hidden />
           </span>
           <h2 id="consent-title" className="text-xl font-bold">Votre vie privée compte</h2>

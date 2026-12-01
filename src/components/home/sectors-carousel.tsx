@@ -9,10 +9,10 @@ import { Icon } from "@/components/ui/icon";
 type Sector = { slug: string; name: string; icon: string; imageUrl: string; summary: string; useCases: string[] };
 
 const GRADIENTS = [
-  "from-[#0c1433] via-[#18339b] to-[#2f63ff]",
-  "from-[#060b1f] via-[#0b4f8a] to-[#19a7f5]",
-  "from-[#0c1433] via-[#1238e0] to-[#5a86ff]",
-  "from-[#141e45] via-[#183cc4] to-[#3db8f8]",
+  "from-[#02060e] via-[#032f6c] to-[#0356c5]",
+  "from-[#02060e] via-[#2a1a08] to-[#6e4a1b]",
+  "from-[#02060e] via-[#03234f] to-[#3678da]",
+  "from-[#1a1206] via-[#583714] to-[#8e6528]",
 ];
 
 export function SectorsCarousel({ sectors }: { sectors: Sector[] }) {
@@ -26,10 +26,10 @@ export function SectorsCarousel({ sectors }: { sectors: Sector[] }) {
   return (
     <div className="relative">
       <div className="mb-6 flex justify-end gap-2">
-        <button type="button" onClick={() => scroll(-1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white transition hover:border-brand-300 hover:text-brand-600" aria-label="Secteurs précédents">
+        <button type="button" onClick={() => scroll(-1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-white text-ink transition hover:border-gold-400 hover:text-gold-800" aria-label="Secteurs précédents">
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <button type="button" onClick={() => scroll(1)} className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-500 text-white transition hover:bg-brand-600" aria-label="Secteurs suivants">
+        <button type="button" onClick={() => scroll(1)} className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-gold-200 to-gold-400 text-gold-900 shadow-gold transition hover:scale-105" aria-label="Secteurs suivants">
           <ArrowRight className="h-5 w-5" />
         </button>
       </div>
@@ -51,7 +51,7 @@ export function SectorsCarousel({ sectors }: { sectors: Sector[] }) {
                   <Icon name={s.icon} className="absolute -right-6 -bottom-6 h-48 w-48 text-white/[0.07] transition duration-700 group-hover:scale-110 group-hover:rotate-6" />
                 </>
               )}
-              <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 backdrop-blur ring-1 ring-white/20">
+              <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-gold-200/40 backdrop-blur transition duration-500 group-hover:ring-gold-200/80">
                 <Icon name={s.icon} className="h-7 w-7" />
               </span>
               <h3 className="relative mt-6 text-2xl font-bold text-white">{s.name}</h3>

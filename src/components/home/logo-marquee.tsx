@@ -2,7 +2,7 @@ import { Sparkles } from "lucide-react";
 import { AI_BRANDS, PLATFORM_BRANDS, type Brand } from "@/content/brands";
 
 function hoverColor(hex: string | null) {
-  if (!hex) return "#7cd3ff";
+  if (!hex) return "#ffeb97";
   const n = parseInt(hex.slice(1), 16);
   const lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
   return lum < 0.3 ? "#ffffff" : hex; // marques noires : blanc sur fond sombre
@@ -41,7 +41,7 @@ function Row({ brands, reverse, duration }: { brands: Brand[]; reverse?: boolean
 /** Fil défilant des plateformes et technologies d'IA que KlyroIA intègre. */
 export function LogoMarquee() {
   return (
-    <section id="apres-hero" className="relative overflow-hidden border-b border-line-night bg-night py-10" aria-labelledby="plateformes-titre">
+    <section id="apres-hero" className="edge-glow relative overflow-hidden border-b border-line-night bg-night py-10" aria-labelledby="plateformes-titre">
       <div className="container-x mb-6 flex flex-col items-center gap-1 text-center">
         <h2 id="plateformes-titre" className="text-sm font-semibold tracking-[0.18em] text-sky-400 uppercase">
           Les technologies et plateformes que nous intégrons
@@ -52,7 +52,7 @@ export function LogoMarquee() {
       <Row brands={PLATFORM_BRANDS} duration="80s" reverse />
       <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-night to-transparent sm:w-32" aria-hidden />
       <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-night to-transparent sm:w-32" aria-hidden />
-      <p className="container-x mt-5 text-center text-[11px] text-white/30">
+      <p className="container-x mt-5 text-center text-[11px] text-white/60">
         Les marques citées appartiennent à leurs propriétaires respectifs et ne signifient pas un partenariat.
       </p>
     </section>

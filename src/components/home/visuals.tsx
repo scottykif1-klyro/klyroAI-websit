@@ -28,7 +28,7 @@ export function ChatMockup({ className }: { className?: string }) {
   return (
     <div className={cn("card overflow-hidden", className)} role="img" aria-label="Illustration : conversation entre un client et un agent IA sur WhatsApp">
       <div className="flex items-center gap-3 border-b border-line bg-white px-4 py-3">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 to-indigo-deep text-white">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-indigo-deep text-white">
           <Bot className="h-5 w-5" aria-hidden />
         </span>
         <div className="min-w-0 flex-1">

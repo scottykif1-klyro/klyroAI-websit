@@ -136,7 +136,7 @@ export default async function AboutPage() {
             <p className="mt-1 text-white/70">{s["company.founderTitle"]}</p>
             <p className="mt-6 text-lg leading-relaxed text-white/70">{s["about.founderBio"]}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <LinkButton href={s["social.whatsappChannelFounder"]} className="bg-[#25D366]! shadow-none hover:bg-[#1ebe5b]!" external>
+              <LinkButton href={s["social.whatsappChannelFounder"]} className="bg-none! bg-[#25D366]! text-white shadow-none hover:bg-[#1ebe5b]!" external>
                 <WhatsAppIcon className="h-4 w-4" /> Chaîne WhatsApp du fondateur
               </LinkButton>
               <LinkButton href={s["social.linkedin"]} variant="outline-night" external>

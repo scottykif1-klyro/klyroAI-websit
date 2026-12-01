@@ -23,7 +23,9 @@ export function Footer({ settings, services }: { settings: SiteSettings; service
   ];
 
   return (
-    <footer className="relative overflow-hidden bg-night text-white/70">
+    <footer className="edge-glow relative overflow-hidden bg-night text-white/75">
+      <div className="orb orb-blue -top-32 -left-24 h-80 w-80" aria-hidden />
+      <div className="orb orb-gold -right-24 bottom-0 h-72 w-72" aria-hidden />
       <div className="bg-grid-night absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden />
       <div className="container-x relative grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-12 lg:py-20">
         <div className="sm:col-span-2 lg:col-span-4">
@@ -44,14 +46,14 @@ export function Footer({ settings, services }: { settings: SiteSettings; service
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-line-night text-white/80 transition hover:border-brand-400 hover:bg-brand-500 hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-gold-200/25 text-white/85 transition duration-300 hover:-translate-y-0.5 hover:border-gold-200 hover:bg-gradient-to-br hover:from-brand-500 hover:to-brand-700 hover:text-white"
               >
                 <I className="h-4 w-4" />
               </a>
             ))}
           </div>
           <div className="mt-6 space-y-2">
-            <p className="text-xs font-semibold tracking-wide text-white/50 uppercase">Nos chaînes WhatsApp</p>
+            <p className="text-xs font-semibold tracking-wide text-gold-200/80 uppercase">Nos chaînes WhatsApp</p>
             <div className="flex flex-wrap gap-2">
               {[
                 { href: settings["social.whatsappChannel"], label: "Chaîne KlyroIA" },
@@ -67,11 +69,11 @@ export function Footer({ settings, services }: { settings: SiteSettings; service
 
         {cols.map((col) => (
           <div key={col.title} className={col.title === "Services" ? "lg:col-span-3" : "lg:col-span-2"}>
-            <h2 className="text-sm font-semibold tracking-wide text-white uppercase">{col.title}</h2>
+            <h2 className="text-sm font-semibold tracking-wide text-gold-200 uppercase">{col.title}</h2>
             <ul className="mt-5 space-y-3 text-[15px]">
               {col.links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="transition hover:text-white">
+                  <Link href={l.href} className="inline-block transition duration-200 hover:translate-x-0.5 hover:text-gold-200">
                     {l.label}
                   </Link>
                 </li>
@@ -81,7 +83,7 @@ export function Footer({ settings, services }: { settings: SiteSettings; service
         ))}
 
         <div className="lg:col-span-3">
-          <h2 className="text-sm font-semibold tracking-wide text-white uppercase">Contact</h2>
+          <h2 className="text-sm font-semibold tracking-wide text-gold-200 uppercase">Contact</h2>
           <ul className="mt-5 space-y-4 text-[15px]">
             <li className="flex gap-3">
               <Mail className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" aria-hidden />

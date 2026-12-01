@@ -45,13 +45,13 @@ export function AdminSidebar({ user, newRequests }: { user: { name: string; emai
             aria-current={active ? "page" : undefined}
             className={cn(
               "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition",
-              active ? "bg-brand-500 text-white" : "text-white/70 hover:bg-white/5 hover:text-white",
+              active ? "bg-gradient-to-r from-brand-500 to-brand-700 text-white shadow-glow" : "text-white/70 hover:bg-white/5 hover:text-white",
             )}
           >
             <item.icon className="h-4 w-4" aria-hidden />
             <span className="flex-1">{item.label}</span>
             {"badge" in item && item.badge && newRequests > 0 && (
-              <span className="rounded-full bg-sky-500 px-2 py-0.5 text-[11px] font-bold text-white">{newRequests}</span>
+              <span className="rounded-full bg-gold-200 px-2 py-0.5 text-[11px] font-bold text-gold-900">{newRequests}</span>
             )}
           </Link>
         );

@@ -7,7 +7,7 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
         <div style={{ textAlign: "center", padding: 24 }}>
           <h1>Une erreur est survenue</h1>
           <p>Merci de réessayer dans un instant ou d&apos;écrire à support@klyroia.com.</p>
-          <button onClick={reset} style={{ marginTop: 16, padding: "10px 20px", borderRadius: 999, border: 0, background: "#2f63ff", color: "#fff", cursor: "pointer" }}>
+          <button onClick={reset} style={{ marginTop: 16, padding: "10px 20px", borderRadius: 999, border: 0, background: "#0356c5", color: "#fff", cursor: "pointer" }}>
             Réessayer
           </button>
         </div>

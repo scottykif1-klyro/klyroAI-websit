@@ -166,9 +166,10 @@ export default async function HomePage() {
       </Showcase>
 
       {/* ───────────── SERVICES (bento) ───────────── */}
-      <section className="relative overflow-hidden bg-night py-24 lg:py-32" id="services">
+      <section className="edge-glow relative overflow-hidden bg-night py-24 lg:py-32" id="services">
         <div className="bg-grid-night absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" aria-hidden />
-        <div className="absolute -top-40 left-1/2 h-80 w-[50rem] -translate-x-1/2 rounded-full bg-brand-500/25 blur-3xl" aria-hidden />
+        <div className="orb orb-blue -top-40 left-1/2 h-80 w-[50rem] -translate-x-1/2" aria-hidden />
+        <div className="orb orb-gold right-0 bottom-20 h-80 w-80" aria-hidden />
         <div className="container-x relative">
           <SectionHeading
             night
@@ -181,7 +182,7 @@ export default async function HomePage() {
               <Link
                 key={s.slug}
                 href={`/services/${s.slug}`}
-                className={`group relative flex flex-col overflow-hidden rounded-3xl border border-line-night bg-night p-7 transition duration-500 hover:-translate-y-1 hover:border-brand-400/60 ${i < 2 ? "min-h-[380px] lg:col-span-3" : "min-h-[340px] lg:col-span-2"}`}
+                className={`group relative flex flex-col overflow-hidden rounded-3xl border border-line-night bg-night p-7 transition duration-500 hover:-translate-y-1 hover:border-gold-300/60 hover:shadow-[0_24px_60px_-30px_rgb(217_176_92/0.5)] ${i < 2 ? "min-h-[380px] lg:col-span-3" : "min-h-[340px] lg:col-span-2"}`}
                 data-reveal
                 style={{ ["--reveal-delay" as string]: `${(i % 3) * 90}ms` }}
               >
@@ -196,7 +197,7 @@ export default async function HomePage() {
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-night via-night/80 to-night/20" aria-hidden />
                 <div className="relative flex items-start justify-between">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-deep text-white shadow-glow transition duration-500 group-hover:scale-110 group-hover:rotate-[-6deg]">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-deep text-gold-200 shadow-glow ring-1 ring-gold-200/40 transition duration-500 group-hover:scale-110 group-hover:rotate-[-6deg] group-hover:ring-gold-200">
                     <Icon name={s.icon} className="h-6 w-6" />
                   </span>
                   <span className="font-display text-sm font-bold text-white/25">{String(i + 1).padStart(2, "0")}</span>
@@ -205,7 +206,7 @@ export default async function HomePage() {
                 <p className="relative mt-2 leading-relaxed text-white/75">{s.summary}</p>
                 <span className="relative mt-5 inline-flex items-center gap-2 text-sm font-semibold text-sky-400">
                   En savoir plus
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 transition group-hover:translate-x-1 group-hover:bg-brand-500 group-hover:text-white">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 transition group-hover:translate-x-1 group-hover:bg-gold-200 group-hover:text-gold-900">
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                   </span>
                 </span>
@@ -213,12 +214,12 @@ export default async function HomePage() {
             ))}
             <Link
               href="/contact"
-              className="group relative flex min-h-[230px] flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-brand-500 via-brand-600 to-indigo-deep p-7 text-white shadow-glow transition duration-500 hover:-translate-y-1 lg:col-span-2"
+              className="group relative flex min-h-[230px] flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-gold-200 via-gold-300 to-gold-500 p-7 text-gold-900 shadow-gold transition duration-500 hover:-translate-y-1 lg:col-span-2"
               data-reveal
             >
-              <Sparkles className="absolute -right-4 -bottom-4 h-36 w-36 text-white/10 transition duration-700 group-hover:rotate-12" aria-hidden />
-              <h3 className="relative text-2xl font-bold text-white">Un besoin spécifique ?</h3>
-              <p className="relative text-white/80">Décrivez-nous votre situation : nous concevrons la combinaison de solutions la plus pertinente.</p>
+              <Sparkles className="absolute -right-4 -bottom-4 h-36 w-36 text-gold-900/10 transition duration-700 group-hover:rotate-12" aria-hidden />
+              <h3 className="relative text-2xl font-bold text-gold-900">Un besoin spécifique ?</h3>
+              <p className="relative text-gold-900/80">Décrivez-nous votre situation : nous concevrons la combinaison de solutions la plus pertinente.</p>
               <span className="relative inline-flex items-center gap-2 font-semibold">Échanger avec notre équipe <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden /></span>
             </Link>
           </div>
