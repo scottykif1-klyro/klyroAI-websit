@@ -79,7 +79,12 @@ Cochez au minimum l'environnement **Production** pour chaque variable.
 
 **Prévisualisation Vercel.** La migration `0004_i18n` (tables des traductions) n'est appliquée automatiquement qu'en production ; pour tester sur une prévisualisation reliée à une base de test, définir `MIGRATE_ON_PREVIEW=1`.
 
-## 8. Limites connues
+## 8. Mot de passe administrateur perdu
+
+1. **Par e-mail** : page de connexion → « Mot de passe oublié ? » → code à 6 chiffres envoyé à l'adresse du compte.
+2. **Secours, sans e-mail** : Vercel → Settings → Environment Variables → ajouter `ADMIN_RESET_PASSWORD` (Production, 12 caractères min.) avec le nouveau mot de passe → Deployments → **Redeploy** du dernier déploiement de production → se connecter avec `ADMIN_EMAIL` (par défaut support@klyroia.com) → **supprimer la variable** (sinon le mot de passe est réimposé à chaque déploiement).
+
+## 9. Limites connues
 
 - La limite de débit de la connexion à l'administration et de l'assistant IA est conservée en mémoire, par instance ; celle du formulaire de contact s'appuie sur la base et vaut pour toutes les instances.
 - `images.remotePatterns` accepte toute adresse `https` pour permettre de coller des liens d'images externes dans l'administration ; privilégiez la Médiathèque (`/media/…`).

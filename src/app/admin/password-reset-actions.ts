@@ -1,12 +1,13 @@
 "use server";
 
-import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { and, count, desc, eq, gt, isNull } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { isMailConfigured, sendPasswordResetCode } from "@/lib/mail";
 import { rateLimit } from "@/lib/rate-limit";
 import { getClientInfo } from "@/lib/request";
+import { getSettings } from "@/lib/settings";
 
 /** Durée de validité d'un code, nombre d'essais autorisés. */
 const CODE_MINUTES = 15;
@@ -26,6 +27,21 @@ function hashCode(resetId: string, code: string) {
 
 const NEUTRAL = "Si cette adresse correspond à un compte de l'espace d'administration, un code de confirmation à 6 chiffres vient d'y être envoyé. Il est valable 15 minutes.";
 
+/**
+ * Adresses officielles de la société (variables d'environnement et réglages du site).
+ * La boîte de la société fait foi : si aucun compte n'existe encore avec cette adresse,
+ * un compte administrateur lui est rattaché (avec un mot de passe aléatoire inutilisable),
+ * et c'est le code reçu dans cette boîte qui permet d'en choisir le mot de passe.
+ */
+async function officialAddresses() {
+  const s = await getSettings().catch(() => ({}) as Record<string, string>);
+  return new Set(
+    [process.env.ADMIN_EMAIL, process.env.CONTACT_TO, s["company.email"], "support@klyroia.com"]
+      .filter((v): v is string => Boolean(v))
+      .map((v) => v.trim().toLowerCase()),
+  );
+}
+
 /** Étape 1 : envoi d'un code à 6 chiffres à l'adresse du compte. */
 export async function requestPasswordReset(_prev: ResetState, formData: FormData): Promise<ResetState> {
   const email = String(formData.get("email") ?? "").trim().toLowerCase().slice(0, 160);
@@ -40,7 +56,17 @@ export async function requestPasswordReset(_prev: ResetState, formData: FormData
   }
 
   try {
-    const [user] = await db.select().from(schema.users).where(eq(schema.users.email, email)).limit(1);
+    let [user] = await db.select().from(schema.users).where(eq(schema.users.email, email)).limit(1);
+    if ((!user || !user.active) && (await officialAddresses()).has(email)) {
+      const unusable = await bcrypt.hash(randomBytes(32).toString("hex"), 12);
+      [user] = await db
+        .insert(schema.users)
+        .values({ email, name: process.env.ADMIN_NAME || "Administrateur", passwordHash: unusable, role: "ADMIN" })
+        .onConflictDoUpdate({ target: schema.users.email, set: { active: true, role: "ADMIN" } })
+        .returning();
+      console.info("[reset] compte administrateur rattaché à l'adresse officielle de la société");
+    }
+    if (!user) console.info("[reset] demande pour une adresse sans compte (aucun e-mail envoyé)");
     if (user && user.active) {
       // Au plus 5 codes par heure et par compte (vaut pour toutes les instances du serveur).
       const [{ n }] = await db
@@ -70,7 +96,14 @@ export async function requestPasswordReset(_prev: ResetState, formData: FormData
     console.error("[reset] envoi du code impossible", err);
     return { step: "email", email, error: "Le code n'a pas pu être envoyé. Réessayez dans un instant." };
   }
-  return { step: "code", email, info: NEUTRAL };
+  const official = (await officialAddresses().catch(() => new Set<string>())).has(email);
+  return {
+    step: "code",
+    email,
+    info: official
+      ? `Un code de confirmation à 6 chiffres vient d'être envoyé à ${email}. Il est valable 15 minutes. Pensez à regarder dans les courriers indésirables.`
+      : NEUTRAL,
+  };
 }
 
 /** Étape 2 : vérification du code et choix du nouveau mot de passe. */

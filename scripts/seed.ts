@@ -52,6 +52,27 @@ async function main() {
     }
   }
 
+  // Réinitialisation de secours (sans e-mail) : variable temporaire ADMIN_RESET_PASSWORD.
+  // Le compte (créé s'il n'existe pas) prend ce mot de passe à chaque déploiement de production
+  // tant que la variable existe : la supprimer de Vercel une fois connecté.
+  const RESET = process.env.ADMIN_RESET_PASSWORD;
+  if (RESET) {
+    const email = (process.env.ADMIN_EMAIL || "support@klyroia.com").trim().toLowerCase();
+    if (RESET.length < 12) {
+      console.warn("! ADMIN_RESET_PASSWORD ignoré : 12 caractères minimum.");
+    } else {
+      const now = new Date();
+      await db
+        .insert(schema.users)
+        .values({ email, name: process.env.ADMIN_NAME || "Administrateur", passwordHash: await bcrypt.hash(RESET, 12), role: "ADMIN", passwordChangedAt: now })
+        .onConflictDoUpdate({
+          target: schema.users.email,
+          set: { passwordHash: await bcrypt.hash(RESET, 12), role: "ADMIN", active: true, passwordChangedAt: now },
+        });
+      console.log(`✓ Réinitialisation de secours : mot de passe mis à jour pour ${email}. Supprimez maintenant ADMIN_RESET_PASSWORD dans Vercel.`);
+    }
+  }
+
   await client.end();
   console.log("✓ Contenus initiaux en place");
 }
