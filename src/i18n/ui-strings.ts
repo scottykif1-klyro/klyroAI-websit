@@ -1,0 +1,107 @@
+/**
+ * Textes affichés uniquement après une action du visiteur (fenêtres, messages d'erreur,
+ * assistant, e-mails…) et donc absents du HTML initial des pages. Ils sont ajoutés aux
+ * textes à traduire par la génération des traductions (Administration → Traductions).
+ * Les textes visibles dans les pages sont, eux, collectés automatiquement.
+ */
+export const UI_STRINGS: string[] = [
+  // Sélecteur de langue
+  "Choisir la langue",
+
+  // Assistant IA
+  "Bonjour et bienvenue chez **KlyroIA** ! Je suis l'assistant de l'entreprise. Posez-moi vos questions sur nos agents IA, l'automatisation, nos sites et logiciels, nos formations ou la manière de démarrer un projet.",
+  "Quels services proposez-vous ?",
+  "Je veux un agent IA pour WhatsApp",
+  "Proposez-vous des formations en IA ?",
+  "Comment démarrer un projet avec vous ?",
+  "Une question sur l'IA ?",
+  "Notre assistant vous répond tout de suite.",
+  "Fermer l'assistant KlyroIA",
+  "Discuter avec l'assistant IA de KlyroIA",
+  "Assistant IA KlyroIA",
+  "Assistant KlyroIA",
+  "En ligne · Intelligence artificielle",
+  "Nouvelle conversation",
+  "Fermer",
+  "Discuter avec un conseiller sur WhatsApp",
+  "Bonjour KlyroIA, je viens de discuter avec votre assistant sur le site et je souhaite parler à un conseiller.",
+  "Votre message",
+  "Écrivez votre question…",
+  "Arrêter la réponse",
+  "Envoyer",
+  "Réponses générées par IA, à confirmer avec notre équipe.",
+  "L'assistant écrit",
+  "La connexion a été interrompue. Réessayez dans un instant, ou écrivez-nous directement sur WhatsApp.",
+  "Vous avez envoyé beaucoup de messages en peu de temps. Merci de patienter quelques minutes, ou de nous écrire sur WhatsApp.",
+  "Requête invalide.",
+  "Message invalide (2000 caractères maximum).",
+  "L'assistant est très sollicité en ce moment. Réessayez dans un instant, ou écrivez-nous directement sur WhatsApp au +243 812 622 804.",
+  "L'assistant est momentanément indisponible. Notre équipe vous répond directement sur WhatsApp au +243 812 622 804 ou par e-mail à support@klyroia.com.",
+  "Je ne peux pas répondre à cette demande. Je reste à votre disposition pour toute question sur KlyroIA et ses services.",
+
+  // Menus
+  "Ouvrir le menu",
+  "Fermer le menu",
+
+  // Cookies (vue « Personnaliser »)
+  "Cookies strictement nécessaires",
+  "Indispensables au fonctionnement du site : mémorisation de vos choix de cookies et sécurité de l'espace d'administration. Ils ne peuvent pas être désactivés.",
+  "Mesure d'audience",
+  "Nous aident à comprendre comment le site est utilisé (pages consultées, durée de visite) afin de l'améliorer. Données statistiques uniquement.",
+  "Marketing et réseaux sociaux",
+  "Permettent de mesurer l'efficacité de nos campagnes publicitaires (par exemple sur Facebook et Instagram) et de vous proposer des contenus pertinents.",
+  "Enregistrer",
+  "Personnaliser",
+  "Tout refuser",
+  "Tout accepter",
+  "Votre vie privée compte",
+  "En savoir plus",
+  "Gérer les cookies",
+
+  // Formulaire de contact : messages de validation et de résultat
+  "Indiquez votre nom complet.",
+  "Adresse e-mail invalide.",
+  "Numéro de téléphone invalide.",
+  "Sélectionnez le type de service recherché.",
+  "Décrivez votre projet en quelques phrases (20 caractères minimum).",
+  "Votre accord est nécessaire pour traiter votre demande.",
+  "Merci de corriger les champs indiqués.",
+  "Votre message contient trop de liens.",
+  "Trop de demandes envoyées. Merci de réessayer dans quelques minutes ou de nous écrire sur WhatsApp.",
+  "Une erreur technique est survenue. Merci de réessayer ou de nous contacter par e-mail ou WhatsApp.",
+  "Merci, votre demande a bien été envoyée.",
+  "Merci ! Votre demande a bien été envoyée. Notre équipe vous répondra dans les meilleurs délais.",
+  "Demande envoyée",
+  "Envoi en cours…",
+  "Envoyer ma demande",
+
+  // Pages d'erreur
+  "Une erreur est survenue",
+  "Un incident technique empêche l'affichage de cette page. Merci de réessayer dans un instant ou de nous écrire à support@klyroia.com.",
+  "Référence :",
+  "Réessayer",
+  "Accueil",
+
+  // E-mail de confirmation envoyé au visiteur
+  "Nous avons bien reçu votre demande — KlyroIA",
+  "Bonjour {name},",
+  "Nous vous remercions d'avoir contacté KlyroIA.",
+  "Votre demande a bien été reçue et sera examinée avec attention par notre équipe.",
+  "Nous vous répondrons dans les meilleurs délais.",
+  "En attendant, vous pouvez découvrir nos solutions en intelligence artificielle, automatisation et transformation numérique sur notre site web.",
+  "Objet de votre demande",
+  "Découvrir nos solutions",
+  "Nous écrire sur WhatsApp",
+  "Cordialement,",
+  "L'équipe KlyroIA",
+  "L'intelligence au service de vos ambitions.",
+  "Intelligence artificielle, agents IA et automatisation",
+  "E-mail",
+  "Téléphone / WhatsApp",
+  "Kinshasa, République démocratique du Congo",
+  "Vous recevez cet e-mail car une demande a été envoyée avec cette adresse depuis le formulaire de contact de klyroia.com.",
+  "L'équipe KlyroIA au travail sur des projets d'intelligence artificielle",
+  "Démonstration d'un produit KlyroIA",
+  "Partenariat",
+  "Autre demande",
+];

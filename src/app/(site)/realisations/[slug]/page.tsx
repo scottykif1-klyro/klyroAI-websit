@@ -8,13 +8,14 @@ import { CtaBand } from "@/components/cta-band";
 import { getProject } from "@/lib/queries";
 import { renderMarkdown } from "@/lib/markdown";
 import { pageMetadata } from "@/lib/seo";
+import { localizeMetadata } from "@/lib/i18n-metadata";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProject((await params).slug);
   if (!p) return { title: "Réalisation introuvable" };
-  return pageMetadata({ title: `${p.title} — Réalisation KlyroIA`, description: p.summary, path: `/realisations/${p.slug}`, image: p.coverUrl || undefined });
+  return localizeMetadata(pageMetadata({ title: `${p.title} — Réalisation KlyroIA`, description: p.summary, path: `/realisations/${p.slug}`, image: p.coverUrl || undefined }));
 }
 
 export default async function ProjectPage({ params }: Props) {

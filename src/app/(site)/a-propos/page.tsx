@@ -7,14 +7,17 @@ import { LinkButton } from "@/components/ui/button";
 import { LinkedInIcon, WhatsAppIcon } from "@/components/ui/icon";
 import { getSettings } from "@/lib/settings";
 import { JsonLd, founderJsonLd, pageMetadata } from "@/lib/seo";
+import { localizeMetadata } from "@/lib/i18n-metadata";
 import { MISSION_VISUALS, SECURITY_VISUAL } from "@/content/visuals";
 
-export const metadata: Metadata = pageMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return localizeMetadata(pageMetadata({
   title: "À propos de KlyroIA — Entreprise technologique en intelligence artificielle",
   description:
     "Découvrez KlyroIA, entreprise technologique fondée à Kinshasa en 2026 par Scotty Kif, ingénieur IA : histoire, mission, vision, objectif, valeurs et approche.",
   path: "/a-propos",
-});
+  }));
+}
 
 const values = [
   { icon: Lightbulb, title: "Innovation", text: "Nous suivons de près les avancées de l'intelligence artificielle pour proposer des solutions modernes et pertinentes." },
@@ -35,63 +38,60 @@ export default async function AboutPage() {
         <SectionHeading align="left" eyebrow="Notre histoire" title="Née à Kinshasa, pensée pour l'Afrique et le monde" />
         <div className="space-y-6 text-lg leading-relaxed text-muted" data-reveal>
           <p>{s["about.history"]}</p>
-          <dl className="grid gap-4 pt-4 sm:grid-cols-3">
+          <dl className="grid divide-y divide-line border-y border-line pt-0 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {[
               ["Création", s["company.founded"]],
               ["Siège", "Kinshasa, RDC"],
               ["Fondateur", s["company.founder"]],
             ].map(([k, v]) => (
-              <div key={k} className="rounded-2xl border border-line bg-surface p-5">
-                <dt className="text-sm text-muted">{k}</dt>
-                <dd className="mt-1 font-display font-bold text-ink">{v}</dd>
+              <div key={k} className="py-5 sm:px-6 sm:first:pl-0">
+                <dt className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">{k}</dt>
+                <dd className="mt-1.5 font-display text-lg font-bold text-ink">{v}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <section className="bg-surface py-24">
-        <div className="container-x grid gap-6 lg:grid-cols-3">
+      {/* Mission, vision, objectif : rangées asymétriques image / texte */}
+      <section className="bg-surface py-24 lg:py-32">
+        <div className="container-x space-y-20 lg:space-y-28">
           {MISSION_VISUALS.map((m, i) => (
-            <figure key={m.key} className="card overflow-hidden" data-reveal style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>
-              <div className="relative aspect-[4/3]">
-                <Image src={m.visual.src} alt={m.visual.alt} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover" />
+            <figure key={m.key} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16" data-reveal>
+              <div className={`relative aspect-[4/3] overflow-hidden rounded-[2rem] lg:col-span-7 ${i % 2 === 1 ? "lg:order-2" : ""}`}>
+                <Image src={m.visual.src} alt={m.visual.alt} fill sizes="(min-width:1024px) 58vw, 100vw" className="object-cover transition duration-[1.4s] hover:scale-105" />
               </div>
-              <div className="p-7">
-                <h2 className="text-2xl font-bold">{m.title}</h2>
-                <p className="mt-3 leading-relaxed text-muted">{m.key === "mission" ? s["about.mission"] : m.key === "vision" ? s["about.vision"] : s["about.objective"]}</p>
-                <figcaption className="mt-4 border-t border-line pt-3 text-sm text-subtle">{m.visual.caption}</figcaption>
+              <div className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+                <span className="eyebrow">{m.title}</span>
+                <p className="mt-5 font-display text-2xl leading-snug font-bold text-ink sm:text-3xl">
+                  {m.key === "mission" ? s["about.mission"] : m.key === "vision" ? s["about.vision"] : s["about.objective"]}
+                </p>
+                <figcaption className="mt-6 font-serif text-xl text-brand-500 italic">{m.visual.caption}</figcaption>
               </div>
             </figure>
           ))}
-        </div>
-        <div className="container-x mt-6">
-          <div className="card grid items-center gap-6 p-7 sm:grid-cols-[auto_1fr]" data-reveal>
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500 text-white shadow-glow"><Cog className="h-6 w-6" aria-hidden /></span>
-            <div>
-              <h2 className="text-xl font-bold">Notre approche</h2>
-              <p className="mt-2 leading-relaxed text-muted">{s["about.approach"]}</p>
-            </div>
+          <div className="grid gap-6 border-t border-ink/15 pt-10 lg:grid-cols-12 lg:gap-16" data-reveal>
+            <h2 className="text-3xl lg:col-span-5 sm:text-4xl">Notre <span className="text-gradient">approche</span></h2>
+            <p className="text-lg leading-relaxed text-muted lg:col-span-7">{s["about.approach"]}</p>
           </div>
         </div>
       </section>
 
-      <section className="container-x py-24">
-        <SectionHeading eyebrow="Notre identité" title="Trois piliers, une même ambition" intro="Notre approche repose sur trois piliers indissociables, qui guident chacune de nos solutions." />
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
+      <section className="container-x py-24 lg:py-32">
+        <SectionHeading align="left" eyebrow="Notre identité" title="Trois piliers, une même ambition" intro="Notre approche repose sur trois piliers indissociables, qui guident chacune de nos solutions." />
+        <ol className="mt-14 grid gap-x-12 md:grid-cols-3">
           {[
-            { icon: BrainCircuit, n: "01", t: "Intelligence artificielle", d: "Concevoir des systèmes capables de comprendre, d'analyser et d'agir." },
-            { icon: Cog, n: "02", t: "Automatisation intelligente", d: "Libérer les équipes des tâches répétitives grâce à des processus automatisés." },
-            { icon: Lightbulb, n: "03", t: "Innovation et développement technologique", d: "Créer des plateformes, logiciels et produits qui préparent l'avenir des organisations." },
-          ].map((p) => (
-            <div key={p.n} className="relative overflow-hidden rounded-2xl border border-line p-8" data-reveal>
-              <span className="absolute top-4 right-6 font-display text-6xl font-extrabold text-surface-2">{p.n}</span>
-              <p.icon className="relative h-7 w-7 text-gold-300" aria-hidden />
-              <h3 className="relative mt-6 text-xl font-bold">{p.t}</h3>
-              <p className="relative mt-2 text-muted">{p.d}</p>
-            </div>
+            { n: "01", t: "Intelligence artificielle", d: "Concevoir des systèmes capables de comprendre, d'analyser et d'agir." },
+            { n: "02", t: "Automatisation intelligente", d: "Libérer les équipes des tâches répétitives grâce à des processus automatisés." },
+            { n: "03", t: "Innovation et développement technologique", d: "Créer des plateformes, logiciels et produits qui préparent l'avenir des organisations." },
+          ].map((p, i) => (
+            <li key={p.n} className="border-t border-ink/15 pt-6 pb-8 transition-colors duration-500 hover:border-ink" data-reveal style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>
+              <span className="font-serif text-4xl text-brand-500 italic">{p.n}</span>
+              <h3 className="mt-4 text-xl">{p.t}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{p.d}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       <section className="bg-surface py-24">
@@ -102,15 +102,14 @@ export default async function AboutPage() {
             <div className="absolute inset-0 bg-gradient-to-r from-night/90 via-night/40 to-transparent" aria-hidden />
             <figcaption className="absolute inset-y-0 left-0 flex max-w-md items-end p-7 text-lg font-semibold text-white sm:items-center sm:text-2xl">{SECURITY_VISUAL.caption}</figcaption>
           </figure>
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <dl className="mx-auto mt-14 max-w-5xl border-b border-line">
             {values.map((v, i) => (
-              <div key={v.title} className="card p-6" data-reveal style={{ ["--reveal-delay" as string]: `${i * 70}ms` }}>
-                <v.icon className="h-6 w-6 text-gold-300" aria-hidden />
-                <h3 className="mt-5 text-lg font-bold">{v.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">{v.text}</p>
+              <div key={v.title} className="group grid gap-2 border-t border-line py-6 transition-colors duration-500 hover:border-ink sm:grid-cols-[14rem_1fr] sm:gap-10" data-reveal style={{ ["--reveal-delay" as string]: `${i * 60}ms` }}>
+                <dt className="font-display text-xl font-extrabold text-ink transition group-hover:translate-x-1">{v.title}</dt>
+                <dd className="text-lg leading-relaxed text-muted">{v.text}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
@@ -136,7 +135,7 @@ export default async function AboutPage() {
             <p className="mt-1 text-white/70">{s["company.founderTitle"]}</p>
             <p className="mt-6 text-lg leading-relaxed text-white/70">{s["about.founderBio"]}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <LinkButton href={s["social.whatsappChannelFounder"]} className="bg-none! bg-[#25D366]! text-white shadow-none hover:bg-[#1ebe5b]!" external>
+              <LinkButton href={s["social.whatsappChannelFounder"]} className="bg-none! bg-[#0e7a3f]! text-white shadow-none hover:bg-[#0b6534]!" external>
                 <WhatsAppIcon className="h-4 w-4" /> Chaîne WhatsApp du fondateur
               </LinkButton>
               <LinkButton href={s["social.linkedin"]} variant="outline-night" external>

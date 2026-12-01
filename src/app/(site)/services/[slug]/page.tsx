@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaBand } from "@/components/cta-band";
 import { getService, getServices } from "@/lib/queries";
 import { JsonLd, pageMetadata } from "@/lib/seo";
+import { localizeMetadata } from "@/lib/i18n-metadata";
 import { absoluteUrl } from "@/lib/site";
 import Image from "next/image";
 import { serviceVisual } from "@/content/visuals";
@@ -17,7 +18,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = await getService((await params).slug);
   if (!s) return { title: "Service introuvable" };
-  return pageMetadata({ title: s.seoTitle || s.title, description: s.seoDescription || s.summary, path: `/services/${s.slug}` });
+  return localizeMetadata(pageMetadata({ title: s.seoTitle || s.title, description: s.seoDescription || s.summary, path: `/services/${s.slug}` }));
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -53,10 +54,7 @@ export default async function ServicePage({ params }: Props) {
             <Breadcrumbs items={[{ name: "Services", path: "/services" }, { name: service.title, path: `/services/${service.slug}` }]} />
           </div>
           <div className="mt-10 max-w-3xl" data-reveal>
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500 text-white shadow-glow">
-              <Icon name={service.icon} className="h-7 w-7" />
-            </span>
-            <h1 className="mt-6 text-4xl leading-tight font-extrabold text-white sm:text-6xl">{service.title}</h1>
+            <h1 className="text-4xl leading-tight font-extrabold text-white sm:text-6xl">{service.title}</h1>
             <p className="mt-5 text-xl leading-relaxed text-white/80">{service.summary}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <LinkButton href={`/contact?service=${encodeURIComponent(service.title)}`} size="lg">
@@ -76,8 +74,8 @@ export default async function ServicePage({ params }: Props) {
           <h2 className="mt-14 text-2xl font-bold sm:text-3xl">Nos prestations</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {service.offerings.map((o) => (
-              <li key={o} className="flex items-start gap-3 rounded-xl border border-line bg-panel p-4 font-medium">
-                <Check className="mt-0.5 h-5 w-5 shrink-0 text-gold-300" aria-hidden />{o}
+              <li key={o} className="flex items-start gap-3 rounded-xl border border-line bg-white p-4 font-medium">
+                <Check className="mt-0.5 h-5 w-5 shrink-0 text-brand-500" aria-hidden />{o}
               </li>
             ))}
           </ul>

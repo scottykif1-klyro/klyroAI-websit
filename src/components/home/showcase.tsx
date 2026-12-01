@@ -34,9 +34,9 @@ export function Showcase({
   children: ReactNode;
 }) {
   const panel = {
-    blue: "from-brand-900/70 via-night-2 to-gold-900/50",
-    lavender: "from-gold-900/60 via-night-2 to-brand-900/60",
-    sky: "from-brand-800/60 via-night-2 to-gold-800/40",
+    blue: "from-brand-100/80 via-brand-50 to-gold-50",
+    lavender: "from-gold-100 via-gold-50 to-brand-50",
+    sky: "from-brand-50 via-white to-gold-100",
   }[tone];
   return (
     <section className="container-x py-20 lg:py-28">
@@ -45,14 +45,13 @@ export function Showcase({
         <h2 className="mt-4 text-3xl leading-tight font-bold sm:text-[2.6rem]">{title}</h2>
         <p className="mt-5 text-lg leading-relaxed text-muted">{text}</p>
       </div>
-      <div className={cn("showcase relative mx-auto mt-12 max-w-5xl overflow-hidden rounded-[2rem] border border-gold-200/10 bg-gradient-to-br p-5 sm:p-10 lg:p-14", panel)} data-reveal>
+      <div className={cn("showcase relative mx-auto mt-12 max-w-5xl overflow-hidden rounded-[2rem] bg-gradient-to-br p-5 sm:p-10 lg:p-14", panel)} data-reveal>
         <div className="bg-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" aria-hidden />
         <div className="relative">{children}</div>
       </div>
       <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-2.5" data-reveal>
         {chips.map((c) => (
-          <li key={c.label} className="flex items-center gap-2 rounded-full border border-line bg-panel px-3.5 py-2 text-sm font-medium text-ink-soft shadow-[0_1px_2px_rgb(2_6_14/0.05)] transition duration-300 hover:-translate-y-0.5 hover:border-gold-400 hover:text-gold-200 hover:shadow-gold">
-            <Icon name={c.icon} className="h-4 w-4 text-gold-300" />
+          <li key={c.label} className="flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-sm font-medium text-ink-soft shadow-[0_1px_2px_rgb(2_6_14/0.05)] transition duration-300 hover:-translate-y-0.5 hover:border-gold-400 hover:text-gold-800 hover:shadow-gold">
             {c.label}
           </li>
         ))}
@@ -91,7 +90,7 @@ function Msg({ me, children, t, delay }: { me?: boolean; children: ReactNode; t:
 
 export function AgentShowcaseVisual() {
   return (
-    <div role="img" aria-label="Illustration : un agent IA répond à un client sur WhatsApp, qualifie sa demande et planifie un rendez-vous" className="theme-light relative mx-auto flex min-h-[460px] max-w-3xl items-center justify-center sm:min-h-[520px]">
+    <div role="img" aria-label="Illustration : un agent IA répond à un client sur WhatsApp, qualifie sa demande et planifie un rendez-vous" className="relative mx-auto flex min-h-[460px] max-w-3xl items-center justify-center sm:min-h-[520px]">
       {/* Téléphone */}
       <div className="relative z-10 w-[250px] rounded-[2.4rem] bg-night p-2.5 shadow-[0_30px_60px_-20px_rgb(10_18_48/0.5)] sm:w-[270px]">
         <div className="absolute top-3 left-1/2 z-20 h-5 w-20 -translate-x-1/2 rounded-full bg-night" />
@@ -175,7 +174,7 @@ function Node({ icon, title, sub, tone = "white", className, delay }: { icon: Re
 
 export function WorkflowShowcaseVisual() {
   return (
-    <div role="img" aria-label="Illustration : workflow automatisé qui reçoit une demande, l'analyse par IA puis met à jour le CRM, envoie une confirmation et notifie l'équipe" className="theme-light relative mx-auto max-w-4xl">
+    <div role="img" aria-label="Illustration : workflow automatisé qui reçoit une demande, l'analyse par IA puis met à jour le CRM, envoie une confirmation et notifie l'équipe" className="relative mx-auto max-w-4xl">
       <div className="relative grid items-center gap-6 lg:grid-cols-[1fr_1.4fr_1fr]">
         <svg className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block" viewBox="0 0 1000 300" preserveAspectRatio="none" fill="none" aria-hidden>
           {["M294 150 L398 150", "M602 150 C655 150 650 45 705 45", "M602 150 L705 150", "M602 150 C655 150 650 255 705 255"].map((d) => (
@@ -222,7 +221,7 @@ export function WorkflowShowcaseVisual() {
 export function PlatformShowcaseVisual() {
   const bars = [30, 45, 38, 56, 50, 68, 62, 78, 72, 88, 82, 94];
   return (
-    <div role="img" aria-label="Illustration : plateforme de gestion sur ordinateur et application mobile" className="theme-light relative mx-auto max-w-4xl pb-6 sm:pb-10">
+    <div role="img" aria-label="Illustration : plateforme de gestion sur ordinateur et application mobile" className="relative mx-auto max-w-4xl pb-6 sm:pb-10">
       <div className="float-in overflow-hidden rounded-2xl border border-line bg-white shadow-[0_30px_60px_-25px_rgb(10_18_48/0.35)]" style={{ ["--fd" as string]: "100ms" }}>
         <div className="flex items-center gap-1.5 border-b border-line bg-surface px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" /><span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" /><span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />

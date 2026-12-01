@@ -4,12 +4,14 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { buttonClass } from "@/components/ui/button";
 import { submitContact, type ContactState } from "./actions";
+import { useI18n } from "@/i18n/client";
 
 const initial: ContactState = { status: "idle" };
 
 export function ContactForm({ services, defaultService }: { services: string[]; defaultService?: string }) {
   const [state, action, pending] = useActionState(submitContact, initial);
   const [startedAt, setStartedAt] = useState(0);
+  const { locale } = useI18n();
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
 
@@ -93,13 +95,14 @@ export function ContactForm({ services, defaultService }: { services: string[]; 
         <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <input type="hidden" name="startedAt" value={startedAt} />
+      <input type="hidden" name="locale" value={locale} />
 
       <div>
         <label className="flex items-start gap-3 text-sm text-muted">
           <input type="checkbox" name="consent" className="mt-0.5 h-4 w-4 rounded border-line-strong accent-brand-500" aria-invalid={err.consent ? true : undefined} aria-describedby={err.consent ? "e-consent" : undefined} />
           <span>
             J&apos;accepte que KlyroIA utilise ces informations pour répondre à ma demande, conformément à la{" "}
-            <a href="/confidentialite" className="font-medium text-brand-300 underline underline-offset-2">politique de confidentialité</a>. <span className="text-danger">*</span>
+            <a href="/confidentialite" className="font-medium text-brand-600 underline underline-offset-2">politique de confidentialité</a>. <span className="text-danger">*</span>
           </span>
         </label>
         <Err name="consent" />

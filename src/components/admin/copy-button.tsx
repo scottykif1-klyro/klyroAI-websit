@@ -17,7 +17,7 @@ export function CopyButton({ value }: { value: string }) {
           window.prompt("Copiez l'adresse :", value);
         }
       }}
-      className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-brand-300 hover:bg-brand-500/15"
+      className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-brand-600 hover:bg-brand-50"
     >
       {done ? <Check className="h-3.5 w-3.5" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />} {done ? "Copié" : "Copier l'adresse"}
     </button>

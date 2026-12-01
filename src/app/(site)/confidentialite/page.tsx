@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/section";
 import { getSettings } from "@/lib/settings";
 import { pageMetadata } from "@/lib/seo";
+import { localizeMetadata } from "@/lib/i18n-metadata";
 
-export const metadata: Metadata = pageMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return localizeMetadata(pageMetadata({
   title: "Politique de confidentialité",
   description: "Comment KlyroIA collecte, utilise et protège les informations transmises via le site klyroia.com.",
   path: "/confidentialite",
-});
+  }));
+}
 
 export default async function PrivacyPage() {
   const s = await getSettings();

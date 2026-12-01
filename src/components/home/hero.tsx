@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, MapPin, Sparkles } from "lucide-react";
 import { buttonClass } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { splitWords, useI18n } from "@/i18n/client";
 
 /**
  * Accueil plein écran : grande photo sans cadre, animée (zoom lent + apparition
@@ -40,7 +41,9 @@ export function HomeHero({ tagline, title, subtitle }: { tagline: string; title:
     return () => io.disconnect();
   }, []);
 
-  const words = tagline.replace(/\.$/, "").split(" ");
+  const { locale, t } = useI18n();
+  // Slogan traduit en entier, puis découpé en mots pour l'animation.
+  const words = splitWords(t(tagline).replace(/[.。．]\s*$/, ""), locale).map((w) => w.trimEnd()).filter(Boolean);
   const accentFrom = Math.max(words.length - 2, 0); // « vos ambitions » en dégradé
 
   return (
@@ -78,7 +81,7 @@ export function HomeHero({ tagline, title, subtitle }: { tagline: string; title:
       <div className="container-x relative pt-36 pb-24 sm:pb-28 lg:pt-40 lg:pb-32">
         <div className="max-w-3xl">
           <h1 id="hero-title" className="font-display text-white">
-            <span className="block text-[2.75rem] leading-[1.02] font-extrabold tracking-tight sm:text-7xl lg:text-[5.4rem]">
+            <span translate="no" data-i18n-source={tagline} className="block text-[2.75rem] leading-[1.02] font-extrabold tracking-tight sm:text-7xl lg:text-[5.4rem]">
               {words.map((w, i) => (
                 <span key={i}>
                   <span className="hero-word-mask">
@@ -103,7 +106,7 @@ export function HomeHero({ tagline, title, subtitle }: { tagline: string; title:
           </p>
 
           <div className="hero-anim mt-9 flex flex-col gap-3 sm:flex-row" style={{ ["--d" as string]: "1450ms" }}>
-            <Link href="/solutions" className={buttonClass("gold", "lg")}>
+            <Link href="/solutions" className={buttonClass("white", "lg")}>
               Découvrir nos solutions <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden />
             </Link>
             <Link href="/contact" className={buttonClass("outline-night", "lg", "backdrop-blur-md")}>

@@ -9,11 +9,14 @@ import { Icon } from "@/components/ui/icon";
 import { buttonClass } from "@/components/ui/button";
 import { NAV_LINKS } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
+import { splitLocale } from "@/i18n/locales";
 
 type NavService = { slug: string; title: string; icon: string; summary: string };
 
-export function Header({ services }: { services: NavService[] }) {
-  const pathname = usePathname();
+export function Header({ services, locale = "fr" }: { services: NavService[]; locale?: string }) {
+  // Chemin sans préfixe de langue (/en/services → /services).
+  const pathname = splitLocale(usePathname()).path;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
@@ -60,14 +63,14 @@ export function Header({ services }: { services: NavService[] }) {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        overHero ? "bg-gradient-to-b from-night/60 to-transparent" : scrolled || open ? "border-b border-gold-200/15 bg-night/85 shadow-[0_8px_30px_-18px_rgb(2_6_14/0.25)] backdrop-blur-xl" : "bg-transparent",
+        overHero ? "bg-gradient-to-b from-night/60 to-transparent" : scrolled || open ? "border-b border-line bg-surface/90 backdrop-blur-xl" : "bg-transparent",
       )}
     >
       <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow">
         Aller au contenu
       </a>
       <div className="container-x flex h-[4.5rem] items-center justify-between gap-6">
-        <Logo priority variant="light" />
+        <Logo priority variant={overHero ? "light" : "dark"} />
 
         <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((link) =>
@@ -80,7 +83,7 @@ export function Header({ services }: { services: NavService[] }) {
                   onClick={() => setMegaOpen((v) => !v)}
                   className={cn(
                     "nav-link inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[15px] font-medium transition",
-                    overHero ? "text-white/90 hover:text-white" : isActive(link.href) ? "text-gold-200" : "text-ink-soft hover:text-ink",
+                    overHero ? "text-white/90 hover:text-white" : isActive(link.href) ? "text-ink" : "text-muted hover:text-ink",
                   )}
                 >
                   {link.label}
@@ -98,12 +101,9 @@ export function Header({ services }: { services: NavService[] }) {
                       <Link
                         key={s.slug}
                         href={`/services/${s.slug}`}
-                        className="group flex gap-3 rounded-xl p-3 transition hover:bg-surface"
+                        className="group block rounded-xl p-3 transition hover:bg-surface"
                       >
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-gold-200/10 to-brand-500/15 text-brand-300 ring-1 ring-gold-200/30 transition duration-300 group-hover:scale-110 group-hover:from-brand-500 group-hover:to-brand-700 group-hover:text-white">
-                          <Icon name={s.icon} className="h-5 w-5" />
-                        </span>
-                        <span>
+                        <span className="block transition duration-300 group-hover:translate-x-1">
                           <span className="block text-sm font-semibold text-ink">{s.title}</span>
                           <span className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-muted">{s.summary}</span>
                         </span>
@@ -111,7 +111,7 @@ export function Header({ services }: { services: NavService[] }) {
                     ))}
                     <Link
                       href="/services"
-                      className="col-span-2 mt-1 flex items-center justify-between rounded-xl bg-gradient-to-r from-gold-200/10 to-brand-500/15 px-4 py-3 text-sm font-semibold text-gold-200 transition hover:text-gold-200"
+                      className="col-span-2 mt-1 flex items-center justify-between rounded-xl bg-gradient-to-r from-gold-50 to-brand-50 px-4 py-3 text-sm font-semibold text-gold-800 transition hover:text-brand-700"
                     >
                       Voir tous nos services <ArrowRight className="h-4 w-4" aria-hidden />
                     </Link>
@@ -124,7 +124,7 @@ export function Header({ services }: { services: NavService[] }) {
                 href={link.href}
                 className={cn(
                   "nav-link rounded-full px-3.5 py-2 text-[15px] font-medium transition",
-                  overHero ? "text-white/90 hover:text-white" : isActive(link.href) ? "text-gold-200" : "text-ink-soft hover:text-ink",
+                  overHero ? "text-white/90 hover:text-white" : isActive(link.href) ? "text-ink" : "text-muted hover:text-ink",
                 )}
                 aria-current={isActive(link.href) ? "page" : undefined}
               >
@@ -135,6 +135,7 @@ export function Header({ services }: { services: NavService[] }) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <LanguageSwitcher locale={locale} light={overHero} />
           <span className="hidden sm:block">
             <Link href="/contact" className={buttonClass("gold", "md")}>
               Parlons de votre projet
@@ -145,7 +146,7 @@ export function Header({ services }: { services: NavService[] }) {
             type="button"
             className={cn(
               "inline-flex h-11 w-11 items-center justify-center rounded-full border lg:hidden",
-              overHero ? "border-white/25 bg-white/10 text-white backdrop-blur-md" : "border-line bg-panel text-ink",
+              overHero ? "border-white/25 bg-white/10 text-white backdrop-blur-md" : "border-line bg-white text-ink",
             )}
             aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={open}
@@ -161,7 +162,7 @@ export function Header({ services }: { services: NavService[] }) {
       <div
         id="menu-mobile"
         className={cn(
-          "fixed inset-x-0 top-[4.5rem] bottom-0 z-40 overflow-y-auto bg-night transition duration-300 lg:hidden",
+          "fixed inset-x-0 top-[4.5rem] bottom-0 z-40 overflow-y-auto bg-white transition duration-300 lg:hidden",
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >
@@ -174,7 +175,7 @@ export function Header({ services }: { services: NavService[] }) {
               className={cn(
                 "flex items-center justify-between border-b border-line py-4 font-display text-xl font-semibold transition duration-500 ease-out",
                 open ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0",
-                isActive(link.href) ? "text-gold-200" : "text-ink",
+                isActive(link.href) ? "text-brand-700" : "text-ink",
               )}
             >
               {link.label}

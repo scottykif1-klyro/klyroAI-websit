@@ -1,9 +1,11 @@
 "use server";
 
-import { and, count, eq, gt } from "drizzle-orm";
+import { and, count, desc, eq, gt } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/db";
-import { isMailConfigured, sendContactNotification } from "@/lib/mail";
+import { isMailConfigured, sendTeamNotification, sendVisitorConfirmation } from "@/lib/mail";
+import { getServices } from "@/lib/queries";
+import { DEFAULT_LOCALE, isLocale } from "@/i18n/locales";
 import { rateLimit } from "@/lib/rate-limit";
 import { getClientInfo } from "@/lib/request";
 
@@ -79,33 +81,70 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
     return { status: "error", values, message: "Votre message contient trop de liens." };
   }
 
-  // 4) Enregistrement en base (la demande n'est jamais perdue)
+  const rawLocale = String(formData.get("locale") ?? "");
+  const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const success: ContactState = {
+    status: "success",
+    message: "Merci ! Votre demande a bien été envoyée. Notre équipe vous répondra dans les meilleurs délais.",
+  };
+
+  // 4) Double envoi (double clic, réseau lent, retour arrière) : la même demande n'est traitée qu'une fois.
+  try {
+    const [dup] = await db
+      .select({ id: schema.contactRequests.id })
+      .from(schema.contactRequests)
+      .where(
+        and(
+          eq(schema.contactRequests.ipHash, client.ipHash),
+          eq(schema.contactRequests.email, data.email),
+          eq(schema.contactRequests.message, data.message),
+          gt(schema.contactRequests.createdAt, new Date(Date.now() - 10 * 60 * 1000)),
+        ),
+      )
+      .orderBy(desc(schema.contactRequests.createdAt))
+      .limit(1);
+    if (dup) return success;
+  } catch (err) {
+    console.error("[contact] contrôle des doublons impossible", err);
+  }
+
+  // 5) Enregistrement en base (la demande n'est jamais perdue)
   let saved;
   try {
     [saved] = await db
       .insert(schema.contactRequests)
-      .values({ ...data, ipHash: client.ipHash, userAgent: client.userAgent })
+      .values({ ...data, locale, ipHash: client.ipHash, userAgent: client.userAgent })
       .returning();
   } catch (err) {
     console.error("[contact] enregistrement impossible", err);
     return { status: "error", values, message: "Une erreur technique est survenue. Merci de réessayer ou de nous contacter par e-mail ou WhatsApp." };
   }
 
-  // 5) Transmission par e-mail à l'adresse officielle
+  // 6) E-mails : notification à l'équipe (modèle A), puis confirmation au visiteur (modèle B).
   if (isMailConfigured()) {
+    const problems: string[] = [];
     try {
-      await sendContactNotification(saved);
-      await db.update(schema.contactRequests).set({ emailSent: true }).where(eq(schema.contactRequests.id, saved.id));
+      await sendTeamNotification(saved);
     } catch (err) {
-      console.error("[contact] e-mail non transmis", err);
-      await db
-        .update(schema.contactRequests)
-        .set({ emailError: String(err instanceof Error ? err.message : err).slice(0, 500) })
-        .where(eq(schema.contactRequests.id, saved.id));
+      console.error("[contact] notification à l'équipe non transmise", err);
+      problems.push(`équipe : ${err instanceof Error ? err.message : String(err)}`);
     }
+    try {
+      // L'objet n'est rappelé au visiteur que s'il fait partie des choix proposés par le formulaire.
+      const known = new Set([...(await getServices().catch(() => [])).map((x) => x.title), "Démonstration d'un produit KlyroIA", "Partenariat", "Autre demande"]);
+      await sendVisitorConfirmation(saved, { showService: known.has(saved.service) });
+    } catch (err) {
+      console.error("[contact] confirmation au visiteur non transmise", err);
+      problems.push(`visiteur : ${err instanceof Error ? err.message : String(err)}`);
+    }
+    await db
+      .update(schema.contactRequests)
+      .set(problems.length ? { emailSent: !problems[0]?.startsWith("équipe"), emailError: problems.join(" | ").slice(0, 500) } : { emailSent: true })
+      .where(eq(schema.contactRequests.id, saved.id))
+      .catch((err) => console.error("[contact] statut d'envoi non enregistré", err));
   } else {
     console.warn("[contact] SMTP non configuré : demande enregistrée en base uniquement.");
   }
 
-  return { status: "success", message: "Merci ! Votre demande a bien été envoyée. Notre équipe vous répondra dans les meilleurs délais." };
+  return success;
 }

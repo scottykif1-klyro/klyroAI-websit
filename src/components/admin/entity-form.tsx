@@ -14,7 +14,7 @@ function MediaPicker({ media, onPick }: { media: MediaItem[]; onPick: (url: stri
   const [open, setOpen] = useState(false);
   return (
     <div className="mt-2">
-      <button type="button" onClick={() => setOpen((v) => !v)} className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-300">
+      <button type="button" onClick={() => setOpen((v) => !v)} className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600">
         <ImagePlus className="h-3.5 w-3.5" aria-hidden /> {open ? "Fermer la médiathèque" : "Choisir dans la médiathèque"}
       </button>
       {open && (
@@ -89,7 +89,7 @@ export function EntityForm({
                 <div className="flex flex-wrap gap-1.5">
                   <input type="hidden" name={f.name} value={String(v || "spark")} />
                   {icons.map((ic) => (
-                    <button key={ic} type="button" aria-label={ic} aria-pressed={v === ic} onClick={() => set(f.name, ic)} className={cn("flex h-10 w-10 items-center justify-center rounded-lg border", v === ic ? "border-brand-500 bg-brand-500 text-white" : "border-line text-ink-soft hover:border-brand-400/60")}>
+                    <button key={ic} type="button" aria-label={ic} aria-pressed={v === ic} onClick={() => set(f.name, ic)} className={cn("flex h-10 w-10 items-center justify-center rounded-lg border", v === ic ? "border-brand-500 bg-brand-500 text-white" : "border-line text-ink-soft hover:border-brand-300")}>
                       <Icon name={ic} className="h-5 w-5" />
                     </button>
                   ))}

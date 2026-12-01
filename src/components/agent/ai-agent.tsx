@@ -6,6 +6,7 @@ import { ArrowUp, Square, X, Sparkles, RotateCcw } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/icon";
 import { renderMarkdown } from "@/lib/markdown";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/i18n/client";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -42,6 +43,7 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [teaser, setTeaser] = useState(false);
+  const { locale, t } = useI18n();
   const abortRef = useRef<AbortController | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -108,7 +110,8 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
         const res = await fetch("/api/agent", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: history.filter((m) => m.content).slice(-16) }),
+          // La langue active du site accompagne chaque question : l'assistant y répond.
+          body: JSON.stringify({ messages: history.filter((m) => m.content).slice(-16), locale }),
           signal: ctrl.signal,
         });
         if (!res.body) throw new Error("no body");
@@ -122,7 +125,7 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
         }
       } catch (err) {
         if ((err as Error).name !== "AbortError" && !answer) {
-          answer = "La connexion a été interrompue. Réessayez dans un instant, ou écrivez-nous directement sur WhatsApp.";
+          answer = t("La connexion a été interrompue. Réessayez dans un instant, ou écrivez-nous directement sur WhatsApp.");
         }
       } finally {
         const final: Msg[] = [...history, { role: "assistant", content: answer || "…" }];
@@ -132,7 +135,7 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
         abortRef.current = null;
       }
     },
-    [busy, messages],
+    [busy, messages, locale, t],
   );
 
   const reset = () => {
@@ -149,7 +152,7 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="animate-[consent-in_.4s_ease-out] hidden max-w-[240px] rounded-2xl rounded-br-sm bg-panel px-4 py-3 text-left text-sm text-ink shadow-lift ring-1 ring-line sm:block"
+            className="animate-[consent-in_.4s_ease-out] hidden max-w-[240px] rounded-2xl rounded-br-sm bg-white px-4 py-3 text-left text-sm text-ink shadow-lift ring-1 ring-line sm:block"
           >
             <span className="font-semibold">Une question sur l&apos;IA ?</span>
             <span className="mt-0.5 block text-muted">Notre assistant vous répond tout de suite.</span>
@@ -161,13 +164,13 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
           aria-label={open ? "Fermer l'assistant KlyroIA" : "Discuter avec l'assistant IA de KlyroIA"}
           aria-expanded={open}
           aria-controls="klyroia-agent"
-          className="group relative flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-indigo-deep text-white shadow-[0_14px_34px_-10px_rgb(3_86_197/0.8)] ring-2 ring-gold-200/70 transition duration-300 hover:scale-105 hover:ring-gold-200/30"
+          className="group relative flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-indigo-deep text-white shadow-[0_14px_34px_-10px_rgb(3_86_197/0.8)] ring-2 ring-gold-200/70 transition duration-300 hover:scale-105 hover:ring-gold-200"
         >
           {!open && <span className="absolute inset-0 animate-ping rounded-full bg-gold-300/30 [animation-duration:2.4s]" aria-hidden />}
           {open ? (
             <X className="h-6 w-6" />
           ) : (
-            <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-panel">
+            <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white">
               <Image src="/brand/klyroia-mark.png" alt="" width={28} height={28} />
             </span>
           )}
@@ -181,7 +184,7 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
         role="dialog"
         aria-label="Assistant IA KlyroIA"
         className={cn(
-          "fixed z-50 flex flex-col overflow-hidden bg-panel shadow-2xl transition duration-300 ease-out",
+          "fixed z-50 flex flex-col overflow-hidden bg-white shadow-2xl transition duration-300 ease-out",
           "inset-0 sm:inset-auto sm:right-6 sm:bottom-26 sm:h-[min(640px,calc(100dvh-8rem))] sm:w-[400px] sm:rounded-3xl sm:ring-1 sm:ring-line",
           open ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible translate-y-4 opacity-0",
         )}
@@ -189,7 +192,7 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
         <header className="edge-glow relative flex items-center gap-3 overflow-hidden bg-gradient-to-r from-night via-night-2 to-brand-900 px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-4 text-white after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-gold-200/70 after:to-transparent">
           <div className="bg-grid-night absolute inset-0 opacity-60" aria-hidden />
           <div className="absolute -top-10 right-0 h-28 w-28 rounded-full bg-gold-300/30 blur-2xl" aria-hidden />
-          <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-panel ring-2 ring-gold-200/60">
+          <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white ring-2 ring-gold-200/60">
             <Image src="/brand/klyroia-mark.png" alt="" width={30} height={30} />
           </span>
           <div className="relative min-w-0 flex-1">
@@ -207,12 +210,12 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
         </header>
 
         <div ref={listRef} className="flex-1 space-y-4 overflow-y-auto bg-surface px-4 py-5" aria-live="polite">
-          <Bubble role="assistant" content={WELCOME} />
+          <Bubble role="assistant" content={t(WELCOME)} />
           {messages.length === 0 && (
             <div className="flex flex-wrap gap-2 pl-10">
               {SUGGESTIONS.map((s) => (
-                <button key={s} type="button" onClick={() => send(s)} className="rounded-full border border-gold-300 bg-panel px-3 py-1.5 text-left text-[13px] font-medium text-gold-200 transition duration-200 hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-200/10">
-                  {s}
+                <button key={s} type="button" onClick={() => send(t(s))} className="rounded-full border border-gold-300 bg-white px-3 py-1.5 text-left text-[13px] font-medium text-gold-800 transition duration-200 hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-50">
+                  {t(s)}
                 </button>
               ))}
             </div>
@@ -225,10 +228,10 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
                 <Bubble role={m.role} content={m.content} typing={streaming && !m.content} />
                 {m.role === "assistant" && m.content && !streaming && (
                   <a
-                    href={waLink(`Bonjour KlyroIA, je viens de discuter avec votre assistant sur le site et je souhaite parler à un conseiller.`)}
+                    href={waLink(t("Bonjour KlyroIA, je viens de discuter avec votre assistant sur le site et je souhaite parler à un conseiller."))}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ml-10 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-3.5 py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#1ebe5b]"
+                    className="ml-10 inline-flex items-center gap-2 rounded-full bg-[#0e7a3f] px-3.5 py-2 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#0b6534]"
                   >
                     <WhatsAppIcon className="h-4 w-4" /> Discuter avec un conseiller sur WhatsApp
                   </a>
@@ -239,13 +242,13 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
         </div>
 
         <form
-          className="border-t border-line bg-panel p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+          className="border-t border-line bg-white p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
           onSubmit={(e) => {
             e.preventDefault();
             send(input);
           }}
         >
-          <div className="flex items-end gap-2 rounded-2xl border border-line-strong bg-panel p-1.5 pl-3.5 focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/30">
+          <div className="flex items-end gap-2 rounded-2xl border border-line-strong bg-white p-1.5 pl-3.5 focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-100">
             <label htmlFor="agent-input" className="sr-only">Votre message</label>
             <textarea
               id="agent-input"
@@ -264,7 +267,7 @@ export function AiAgent({ whatsappNumber }: { whatsappNumber: string }) {
               className="max-h-32 min-h-[40px] flex-1 resize-none bg-transparent py-2 text-[15px] outline-none placeholder:text-subtle"
             />
             {busy ? (
-              <button type="button" onClick={() => abortRef.current?.abort()} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-700 text-white" aria-label="Arrêter la réponse">
+              <button type="button" onClick={() => abortRef.current?.abort()} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink text-white" aria-label="Arrêter la réponse">
                 <Square className="h-4 w-4" />
               </button>
             ) : (
@@ -286,22 +289,23 @@ function Bubble({ role, content, typing }: { role: "user" | "assistant"; content
   if (role === "user") {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[85%] animate-[consent-in_.35s_ease-out] rounded-2xl rounded-br-md bg-gradient-to-br from-brand-500 to-brand-700 px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap text-white">{content}</div>
+        <div translate="no" className="max-w-[85%] animate-[consent-in_.35s_ease-out] rounded-2xl rounded-br-md bg-gradient-to-br from-brand-500 to-brand-700 px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-wrap text-white">{content}</div>
       </div>
     );
   }
   return (
     <div className="flex items-start gap-2">
-      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-panel shadow-sm ring-1 ring-line">
+      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-line">
         <Image src="/brand/klyroia-mark.png" alt="" width={20} height={20} />
       </span>
-      <div className="agent-md max-w-[85%] animate-[consent-in_.35s_ease-out] rounded-2xl rounded-tl-md bg-panel px-4 py-2.5 text-[15px] leading-relaxed text-ink shadow-sm ring-1 ring-line">
+      <div className="agent-md max-w-[85%] animate-[consent-in_.35s_ease-out] rounded-2xl rounded-tl-md bg-white px-4 py-2.5 text-[15px] leading-relaxed text-ink shadow-sm ring-1 ring-line">
         {typing ? (
           <span className="flex gap-1 py-1.5" aria-label="L'assistant écrit">
             {[0, 1, 2].map((i) => <span key={i} className="typing-dot h-2 w-2 rounded-full bg-subtle" style={{ animationDelay: `${i * 150}ms` }} />)}
           </span>
         ) : (
-          <div dangerouslySetInnerHTML={{ __html: renderMarkdown(content) }} />
+          // Contenu déjà dans la langue du visiteur : jamais retraduit par l'interface.
+          <div translate="no" dangerouslySetInnerHTML={{ __html: renderMarkdown(content) }} />
         )}
       </div>
     </div>

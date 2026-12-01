@@ -5,12 +5,15 @@ import { ProjectCard } from "@/components/cards";
 import { CtaBand } from "@/components/cta-band";
 import { getProjects } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
+import { localizeMetadata } from "@/lib/i18n-metadata";
 
-export const metadata: Metadata = pageMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return localizeMetadata(pageMetadata({
   title: "Réalisations — Projets livrés par KlyroIA",
   description: "Découvrez les projets réalisés par KlyroIA : agents IA, automatisation, plateformes web et solutions numériques pour nos clients.",
   path: "/realisations",
-});
+  }));
+}
 
 export default async function ProjectsPage() {
   const projects = await getProjects();

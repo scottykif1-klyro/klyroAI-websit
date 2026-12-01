@@ -4,6 +4,8 @@ import { buildSystemPrompt } from "@/lib/agent/knowledge";
 import { AGENT_MODEL, classifyAgentError, errorRequestId, logAgentCall, visitorMessage } from "@/lib/agent/usage";
 import { rateLimit } from "@/lib/rate-limit";
 import { getClientInfo } from "@/lib/request";
+import { DEFAULT_LOCALE, isLocale, localeInfo } from "@/i18n/locales";
+import { getTranslator } from "@/lib/i18n";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -18,7 +20,22 @@ const bodySchema = z.object({
     .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().trim().min(1).max(2000) }))
     .min(1)
     .max(24),
+  /** Langue active du site (ex. « en », « ar »). */
+  locale: z.string().max(10).optional(),
 });
+
+/** Consigne de langue : l'assistant suit la langue choisie sur le site. */
+function languageRule(locale: string) {
+  const l = localeInfo(locale);
+  return [
+    `Langue active sur le site du visiteur : ${l.french} (${l.native}, code ${l.hreflang}).`,
+    `Réponds par défaut en ${l.french}, avec un style naturel et professionnel.`,
+    "Si le dernier message du visiteur est clairement rédigé dans une autre langue, réponds dans la langue de ce message.",
+    "Si la langue du site change en cours de conversation, poursuis la conversation dans la nouvelle langue en gardant tout le contexte.",
+    "Garde tels quels les noms propres et marques (KlyroIA, WhatsApp…), les adresses e-mail, numéros de téléphone et liens.",
+    "Toutes les autres règles ci-dessus restent inchangées, y compris la proposition de contacter un conseiller humain sur WhatsApp.",
+  ].join("\n");
+}
 
 function textResponse(text: string, status = 200) {
   return new Response(text, { status, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
@@ -26,27 +43,30 @@ function textResponse(text: string, status = 200) {
 
 export async function POST(req: Request) {
   const { ipHash } = await getClientInfo();
-  if (!rateLimit(`agent:${ipHash}`, 30, 10 * 60 * 1000).ok) {
-    return textResponse("Vous avez envoyé beaucoup de messages en peu de temps. Merci de patienter quelques minutes, ou de nous écrire sur WhatsApp.", 429);
-  }
-
   let parsed;
   try {
     parsed = bodySchema.safeParse(await req.json());
   } catch {
-    return textResponse("Requête invalide.", 400);
+    parsed = null;
   }
-  if (!parsed.success) return textResponse("Message invalide (2000 caractères maximum).", 400);
+  const locale = parsed?.success && isLocale(parsed.data.locale) ? parsed.data.locale : DEFAULT_LOCALE;
+  const t = await getTranslator(locale);
+
+  if (!rateLimit(`agent:${ipHash}`, 30, 10 * 60 * 1000).ok) {
+    return textResponse(t("Vous avez envoyé beaucoup de messages en peu de temps. Merci de patienter quelques minutes, ou de nous écrire sur WhatsApp."), 429);
+  }
+  if (!parsed) return textResponse(t("Requête invalide."), 400);
+  if (!parsed.success) return textResponse(t("Message invalide (2000 caractères maximum)."), 400);
 
   // L'historique doit commencer et finir par un message du visiteur.
   const history = parsed.data.messages.slice(-16);
   while (history.length && history[0].role !== "user") history.shift();
-  if (!history.length || history[history.length - 1].role !== "user") return textResponse("Requête invalide.", 400);
+  if (!history.length || history[history.length - 1].role !== "user") return textResponse(t("Requête invalide."), 400);
 
   // La clé reste exclusivement côté serveur (variable d'environnement, jamais transmise au navigateur).
   if (!process.env.ANTHROPIC_API_KEY) {
     await logAgentCall({ status: "error", errorType: "not_configured", turns: history.length });
-    return textResponse(visitorMessage("not_configured"), 503);
+    return textResponse(t(visitorMessage("not_configured")), 503);
   }
 
   const client = new Anthropic();
@@ -62,7 +82,11 @@ export async function POST(req: Request) {
           model: MODEL,
           max_tokens: 2000, // inclut l'éventuelle réflexion du modèle
           output_config: { effort: "low" },
-          system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
+          system: [
+            { type: "text", text: system, cache_control: { type: "ephemeral" } },
+            // Bloc court après le point de cache : la base de connaissances reste mise en cache pour toutes les langues.
+            { type: "text", text: languageRule(locale) },
+          ],
           messages: history,
         },
         { signal: req.signal },
@@ -77,7 +101,7 @@ export async function POST(req: Request) {
         const final = await s.finalMessage();
         if (final.stop_reason === "refusal") {
           // Haiku 5.5 n'a pas de modèle de secours : le refus est traité ici.
-          const notice = "Je ne peux pas répondre à cette demande. Je reste à votre disposition pour toute question sur KlyroIA et ses services.";
+          const notice = t("Je ne peux pas répondre à cette demande. Je reste à votre disposition pour toute question sur KlyroIA et ses services.");
           controller.enqueue(encoder.encode(sent ? `\n\n${notice}` : notice));
         }
         // Journal : modèle confirmé par Anthropic, consommation, durée. Aucun contenu de message.
@@ -106,8 +130,8 @@ export async function POST(req: Request) {
             durationMs: Date.now() - started,
             turns: history.length,
           });
-          if (!sent) controller.enqueue(encoder.encode(visitorMessage(type)));
-          else controller.enqueue(encoder.encode(`\n\n${visitorMessage(type)}`));
+          if (!sent) controller.enqueue(encoder.encode(t(visitorMessage(type))));
+          else controller.enqueue(encoder.encode(`\n\n${t(visitorMessage(type))}`));
         }
       } finally {
         controller.close();

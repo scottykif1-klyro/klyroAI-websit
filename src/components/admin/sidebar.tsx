@@ -5,8 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
-  Bot, Briefcase, ExternalLink, FileText, Image as ImageIcon, Inbox, LayoutDashboard, Layers, LogOut, Menu, Settings, Shapes, UserCog, Users, Wrench, X,
-} from "lucide-react";
+  Bot, Briefcase, ExternalLink, FileText, Image as ImageIcon, Inbox, LayoutDashboard, Layers, LogOut, Menu, Settings, Shapes, UserCog, Users, Wrench, X, Languages } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { logout } from "@/app/admin/actions";
 
@@ -14,6 +13,7 @@ const NAV = [
   { href: "/admin", label: "Tableau de bord", icon: LayoutDashboard, exact: true },
   { href: "/admin/demandes", label: "Demandes de contact", icon: Inbox, badge: true },
   { href: "/admin/assistant", label: "Assistant IA", icon: Bot, admin: true },
+  { href: "/admin/traductions", label: "Traductions", icon: Languages, admin: true },
   { section: "Contenus" },
   { href: "/admin/contenus/services", label: "Services", icon: Wrench },
   { href: "/admin/contenus/solutions", label: "Solutions technologiques", icon: Layers },

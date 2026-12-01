@@ -6,13 +6,16 @@ import { LinkButton } from "@/components/ui/button";
 import { getServices } from "@/lib/queries";
 import { getSettings, telLink, whatsappLink } from "@/lib/settings";
 import { pageMetadata } from "@/lib/seo";
+import { localizeMetadata } from "@/lib/i18n-metadata";
 import { ContactForm } from "./contact-form";
 
-export const metadata: Metadata = pageMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return localizeMetadata(pageMetadata({
   title: "Contact — Parlons de votre projet",
   description: "Contactez KlyroIA à Kinshasa : formulaire, e-mail support@klyroia.com, téléphone et WhatsApp +243 812 622 804.",
   path: "/contact",
-});
+  }));
+}
 
 type Props = { searchParams: Promise<{ service?: string }> };
 
@@ -53,23 +56,23 @@ export default async function ContactPage({ searchParams }: Props) {
                 <div><p className="text-sm text-white/50">Zone d&apos;intervention</p><p className="font-medium text-white">En RDC, en Afrique et à l&apos;international</p></div>
               </li>
             </ul>
-            <LinkButton href={whatsappLink(settings, "Bonjour KlyroIA, je souhaite échanger sur un projet.")} external className="mt-8 w-full bg-none! bg-[#25D366]! text-white shadow-none hover:bg-[#1ebe5b]!">
+            <LinkButton href={whatsappLink(settings, "Bonjour KlyroIA, je souhaite échanger sur un projet.")} external className="mt-8 w-full bg-none! bg-[#0e7a3f]! text-white shadow-none hover:bg-[#0b6534]!">
               <WhatsAppIcon className="h-5 w-5" /> Discuter sur WhatsApp
             </LinkButton>
           </div>
           <div className="card p-7">
             <h2 className="text-lg font-bold">Suivez KlyroIA</h2>
             <div className="mt-5 flex flex-col gap-3">
-              <a href={settings["social.linkedin"]} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-line p-3.5 font-medium transition hover:border-brand-400/60 hover:bg-surface">
+              <a href={settings["social.linkedin"]} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-line p-3.5 font-medium transition hover:border-brand-300 hover:bg-surface">
                 <LinkedInIcon className="h-5 w-5 text-[#0A66C2]" /> LinkedIn
               </a>
-              <a href={settings["social.facebook"]} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-line p-3.5 font-medium transition hover:border-brand-400/60 hover:bg-surface">
+              <a href={settings["social.facebook"]} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-line p-3.5 font-medium transition hover:border-brand-300 hover:bg-surface">
                 <FacebookIcon className="h-5 w-5 text-[#1877F2]" /> Facebook
               </a>
-              <a href={settings["social.whatsappChannel"]} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-line p-3.5 font-medium transition hover:border-brand-400/60 hover:bg-surface">
+              <a href={settings["social.whatsappChannel"]} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-line p-3.5 font-medium transition hover:border-brand-300 hover:bg-surface">
                 <WhatsAppIcon className="h-5 w-5 text-[#25D366]" /> Chaîne WhatsApp KlyroIA
               </a>
-              <a href={settings["social.whatsappChannelFounder"]} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-line p-3.5 font-medium transition hover:border-brand-400/60 hover:bg-surface">
+              <a href={settings["social.whatsappChannelFounder"]} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-line p-3.5 font-medium transition hover:border-brand-300 hover:bg-surface">
                 <WhatsAppIcon className="h-5 w-5 text-[#25D366]" /> Chaîne WhatsApp du fondateur
               </a>
             </div>

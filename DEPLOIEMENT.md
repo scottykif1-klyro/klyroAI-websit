@@ -66,7 +66,20 @@ Cochez au minimum l'environnement **Production** pour chaque variable.
 3. **Inspection de l'URL** → `https://www.klyroia.com` → « Demander l'indexation ».
 4. Recommandé : fiche Google Business Profile « KlyroIA – Kinshasa ».
 
-## 7. Limites connues
+## 7. Site multilingue et e-mails
+
+**Langues.** 33 langues (liste et ajout d'une langue : `src/i18n/locales.ts`). Le français est à la racine (`/services`), les autres langues ont un préfixe (`/en/services`, `/ar/services`…). À la première visite, la langue du navigateur est détectée ; le choix fait dans le sélecteur (globe, en haut à droite) est mémorisé un an dans le cookie `klyroia_lang` et reste prioritaire. L'arabe, l'hébreu, l'ourdou et le persan s'affichent de droite à gauche.
+
+**Traductions.** L'anglais est fourni avec le code (relu). Les autres langues se génèrent depuis **Administration → Traductions** :
+1. **Analyser le site** (liste les textes de toutes les pages publiques et de l'interface) ;
+2. **Compléter toutes les langues** (Claude Haiku 5.5, par lots ; seuls les textes manquants sont traduits). Coût indicatif : quelques centimes de dollar pour l'ensemble des langues.
+À relancer après l'ajout ou la modification de contenus. Une langue n'est déclarée aux moteurs de recherche (hreflang, plan du site) qu'à partir de 80 % de textes traduits ; en dessous, ses pages sont en `noindex`.
+
+**E-mails du formulaire.** À chaque demande valide : notification HTML à `CONTACT_TO` (défaut support@klyroia.com, « Répondre » écrit au visiteur) et confirmation HTML au visiteur, dans la langue du site au moment de l'envoi. Les images des e-mails sont servies par le site (`/email/…`) : `NEXT_PUBLIC_SITE_URL` doit être l'adresse publique. Une même demande renvoyée dans les 10 minutes n'est enregistrée et envoyée qu'une fois.
+
+**Prévisualisation Vercel.** La migration `0004_i18n` (tables des traductions) n'est appliquée automatiquement qu'en production ; pour tester sur une prévisualisation reliée à une base de test, définir `MIGRATE_ON_PREVIEW=1`.
+
+## 8. Limites connues
 
 - La limite de débit de la connexion à l'administration et de l'assistant IA est conservée en mémoire, par instance ; celle du formulaire de contact s'appuie sur la base et vaut pour toutes les instances.
 - `images.remotePatterns` accepte toute adresse `https` pour permettre de coller des liens d'images externes dans l'administration ; privilégiez la Médiathèque (`/media/…`).

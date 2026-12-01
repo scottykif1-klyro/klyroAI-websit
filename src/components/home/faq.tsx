@@ -22,7 +22,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
         <div className="divide-y divide-line border-y border-line" data-reveal>
           {items.map((i) => (
             <details key={i.q} className="group py-2 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-lg font-semibold text-ink transition hover:text-gold-200">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-lg font-semibold text-ink transition hover:text-brand-600">
                 <h3 className="text-lg font-semibold">{i.q}</h3>
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line transition duration-300 group-open:rotate-45 group-open:border-brand-500 group-open:bg-brand-500 group-open:text-white">
                   <Plus className="h-4 w-4" aria-hidden />

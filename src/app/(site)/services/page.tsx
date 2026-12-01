@@ -6,15 +6,18 @@ import { Icon } from "@/components/ui/icon";
 import { CtaBand } from "@/components/cta-band";
 import { getServices } from "@/lib/queries";
 import { pageMetadata } from "@/lib/seo";
+import { localizeMetadata } from "@/lib/i18n-metadata";
 import Image from "next/image";
 import { serviceVisual } from "@/content/visuals";
 
-export const metadata: Metadata = pageMetadata({
+export async function generateMetadata(): Promise<Metadata> {
+  return localizeMetadata(pageMetadata({
   title: "Nos services — Agents IA, automatisation, développement et conseil",
   description:
     "Agents IA, automatisation des entreprises, sites web et plateformes, développement logiciel, marketing digital, formation IA et conseil en transformation numérique.",
   path: "/services",
-});
+  }));
+}
 
 export default async function ServicesPage() {
   const services = await getServices();
@@ -27,7 +30,7 @@ export default async function ServicesPage() {
       >
         <nav aria-label="Accès rapide aux services" className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-2">
           {services.map((s) => (
-            <a key={s.slug} href={`#${s.slug}`} className="rounded-full border border-line bg-panel px-4 py-2 text-sm font-medium text-ink-soft transition hover:border-brand-400/60 hover:text-gold-200">
+            <a key={s.slug} href={`#${s.slug}`} className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-ink-soft transition hover:border-brand-300 hover:text-brand-700">
               {s.title}
             </a>
           ))}
@@ -38,25 +41,20 @@ export default async function ServicesPage() {
         {services.map((s, i) => (
           <section key={s.slug} id={s.slug} className="grid gap-10 py-20 lg:grid-cols-[1fr_1.15fr] lg:gap-16" aria-labelledby={`t-${s.slug}`}>
             <div data-reveal>
-              <div className="flex items-center gap-4">
-                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500 text-white shadow-glow">
-                  <Icon name={s.icon} className="h-7 w-7" />
-                </span>
-                <span className="font-display text-sm font-bold text-subtle">{String(i + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}</span>
-              </div>
-              <h2 id={`t-${s.slug}`} className="mt-6 text-3xl font-bold">{s.title}</h2>
+              <span className="font-serif text-3xl text-brand-500 italic">{String(i + 1).padStart(2, "0")}<span className="text-xl text-subtle"> / {String(services.length).padStart(2, "0")}</span></span>
+              <h2 id={`t-${s.slug}`} className="mt-4 text-3xl sm:text-4xl">{s.title}</h2>
               <p className="mt-4 text-lg leading-relaxed text-muted">{s.description}</p>
               {s.benefits.length > 0 && (
                 <>
-                  <h3 className="mt-8 text-sm font-semibold tracking-wide text-brand-300 uppercase">Avantages</h3>
+                  <h3 className="mt-8 text-sm font-semibold tracking-wide text-brand-600 uppercase">Avantages</h3>
                   <ul className="mt-4 space-y-2.5">
                     {s.benefits.map((b) => (
-                      <li key={b} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-gold-300" aria-hidden />{b}</li>
+                      <li key={b} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-brand-500" aria-hidden />{b}</li>
                     ))}
                   </ul>
                 </>
               )}
-              <Link href={`/services/${s.slug}`} className="mt-8 inline-flex items-center gap-2 font-semibold text-brand-300 hover:text-gold-200">
+              <Link href={`/services/${s.slug}`} className="mt-8 inline-flex items-center gap-2 font-semibold text-brand-600 hover:text-brand-800">
                 Voir le détail du service <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
@@ -85,7 +83,7 @@ export default async function ServicesPage() {
                   <h3 className="text-sm font-semibold text-ink">Exemples d&apos;applications concrètes</h3>
                   <ul className="mt-3 space-y-2 text-[15px] text-muted">
                     {s.useCases.map((u) => (
-                      <li key={u} className="flex gap-2"><ArrowRight className="mt-1 h-3.5 w-3.5 shrink-0 text-gold-300" aria-hidden />{u}</li>
+                      <li key={u} className="flex gap-2"><ArrowRight className="mt-1 h-3.5 w-3.5 shrink-0 text-brand-500" aria-hidden />{u}</li>
                     ))}
                   </ul>
                 </div>

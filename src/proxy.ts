@@ -1,8 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/auth/session";
+import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, LOCALE_HEADER, localizePath, matchAcceptLanguage, splitLocale } from "@/i18n/locales";
+
+const BOT = /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthouse|headless/i;
 
 /** Protège l'espace d'administration : toute page /admin exige une session valide. */
-export async function proxy(request: NextRequest) {
+async function adminGuard(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (pathname === "/admin/login") return NextResponse.next();
   const session = await verifySession(request.cookies.get(SESSION_COOKIE)?.value);
@@ -17,4 +20,66 @@ export async function proxy(request: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ["/admin", "/admin/:path*"] };
+/**
+ * Site public multilingue :
+ * - /en/…, /es/…, /ar/… : la page française est servie avec la langue transmise aux pages ;
+ * - /fr/… redirige vers l'adresse sans préfixe (le français est la langue par défaut) ;
+ * - sans préfixe : le choix manuel (cookie) est prioritaire, sinon la langue du navigateur.
+ */
+function localeRouting(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+
+  if (pathname === "/fr" || pathname.startsWith("/fr/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.slice(3) || "/";
+    return NextResponse.redirect(url, 308);
+  }
+
+  const { locale, path } = splitLocale(pathname);
+  if (locale !== DEFAULT_LOCALE) {
+    const headers = new Headers(request.headers);
+    headers.set(LOCALE_HEADER, locale);
+    const url = request.nextUrl.clone();
+    url.pathname = path;
+    return NextResponse.rewrite(url, { request: { headers } });
+  }
+
+  // Requêtes internes de Next (préchargement, composants serveur) : jamais de redirection.
+  const isNavigation =
+    request.method === "GET" && !request.headers.get("rsc") && !request.headers.get("next-router-prefetch") && !request.headers.get("next-action");
+  const chosen = request.cookies.get(LOCALE_COOKIE)?.value;
+  let target: string | null = null;
+  if (isLocale(chosen)) target = chosen;
+  else if (isNavigation && !BOT.test(request.headers.get("user-agent") || "")) target = matchAcceptLanguage(request.headers.get("accept-language"));
+
+  const canRedirect = (request.method === "GET" || request.method === "HEAD") && !request.headers.get("next-action");
+  if (target && target !== DEFAULT_LOCALE && canRedirect && (isNavigation || isLocale(chosen))) {
+    const url = request.nextUrl.clone();
+    url.pathname = localizePath(path, target);
+    url.search = search;
+    const res = NextResponse.redirect(url, 307);
+    res.headers.set("Vary", "Cookie, Accept-Language");
+    return res;
+  }
+
+  const headers = new Headers(request.headers);
+  headers.set(LOCALE_HEADER, DEFAULT_LOCALE);
+  const res = NextResponse.next({ request: { headers } });
+  res.headers.set("Vary", "Cookie, Accept-Language");
+  return res;
+}
+
+export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return adminGuard(request);
+  return localeRouting(request);
+}
+
+export const config = {
+  matcher: [
+    "/admin",
+    "/admin/:path*",
+    // Pages publiques : tout sauf les ressources techniques et les fichiers.
+    "/((?!api|_next|media|admin|brand|images|videos|favicon|icon|apple-icon|opengraph-image|manifest|robots.txt|sitemap.xml|.*\\.[a-zA-Z0-9]+$).*)",
+  ],
+};
