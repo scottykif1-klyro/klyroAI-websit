@@ -10,6 +10,12 @@ import { DEFAULT_LOCALE, localeInfo } from "@/i18n/locales";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { localizeMetadata } from "@/lib/i18n-metadata";
 
+/**
+ * Garde-fou : si une extension ou la traduction du navigateur a modifié la page,
+ * React ne plante plus en retirant ou en insérant un élément (problème connu de React).
+ */
+const DOM_GUARD = `(function(){if(typeof Node!=='function'||!Node.prototype)return;var r=Node.prototype.removeChild;Node.prototype.removeChild=function(c){if(c.parentNode!==this){return c}return r.apply(this,arguments)};var i=Node.prototype.insertBefore;Node.prototype.insertBefore=function(n,ref){if(ref&&ref.parentNode!==this){return i.call(this,n,null)}return i.apply(this,arguments)}})();`;
+
 const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -70,8 +76,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     ? `window.__klyroiaDict=fetch(${JSON.stringify(`/api/i18n/${locale}?v=${version}`)}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},2500);`
     : "";
   return (
-    <html lang={info.hreflang} dir={info.dir} data-locale={locale} className={translated ? "i18n-pending" : undefined} suppressHydrationWarning>
+    <html lang={info.hreflang} dir={info.dir} data-locale={locale} translate="no" className={translated ? "i18n-pending" : undefined} suppressHydrationWarning>
       <head>
+        {/* Le site a sa propre traduction : la traduction automatique du navigateur est désactivée. */}
+        <meta name="google" content="notranslate" />
+        <script dangerouslySetInnerHTML={{ __html: DOM_GUARD }} />
         <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('js');${boot}` }} />
       </head>
       <body>
