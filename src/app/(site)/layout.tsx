@@ -11,6 +11,7 @@ import { CONSENT_COOKIE, parseConsent } from "@/lib/consent";
 import { CookieConsent } from "@/components/consent/cookie-consent";
 import { ConsentScripts } from "@/components/consent/consent-scripts";
 import { getLocale } from "@/lib/i18n";
+import { PageViewTracker } from "@/components/analytics/page-view-tracker";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [settings, services, cookieStore, locale] = await Promise.all([getSettings(), getServices().catch(() => []), cookies(), getLocale()]);
@@ -24,6 +25,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Footer settings={settings} services={nav} />
       <CookieConsent initial={consent} />
       <ConsentScripts initial={consent} />
+      <PageViewTracker />
       <AiAgent whatsappNumber={(settings["company.whatsapp"] || "").replace(/\D/g, "")} />
     </>
   );

@@ -5,12 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
-  Bot, Briefcase, ExternalLink, FileText, Image as ImageIcon, Inbox, LayoutDashboard, Layers, LogOut, Menu, Settings, Shapes, UserCog, Users, Wrench, X, Languages } from "lucide-react";
+  Bot, Briefcase, ExternalLink, FileText, Image as ImageIcon, Inbox, LayoutDashboard, Layers, LogOut, Menu, Settings, Shapes, UserCog, Users, Wrench, X, Languages, BarChart3 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { logout } from "@/app/admin/actions";
 
 const NAV = [
   { href: "/admin", label: "Tableau de bord", icon: LayoutDashboard, exact: true },
+  { href: "/admin/statistiques", label: "Statistiques de visites", icon: BarChart3 },
   { href: "/admin/demandes", label: "Demandes de contact", icon: Inbox, badge: true },
   { href: "/admin/assistant", label: "Assistant IA", icon: Bot, admin: true },
   { href: "/admin/traductions", label: "Traductions", icon: Languages, admin: true },
