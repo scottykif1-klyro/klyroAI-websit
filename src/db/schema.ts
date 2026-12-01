@@ -34,8 +34,29 @@ export const users = pgTable("users", {
   role: roleEnum("role").notNull().default("EDITOR"),
   active: boolean("active").notNull().default(true),
   lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
+  /** Date de la dernière réinitialisation : les sessions ouvertes avant sont invalidées. */
+  passwordChangedAt: timestamp("password_changed_at", { withTimezone: true }),
   ...timestamps,
 });
+
+/**
+ * Codes de réinitialisation du mot de passe (« Mot de passe oublié »).
+ * Le code n'est jamais stocké en clair : seule son empreinte HMAC est conservée.
+ */
+export const passwordResets = pgTable(
+  "password_resets",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: uuid("user_id").notNull(),
+    codeHash: text("code_hash").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    attempts: integer("attempts").notNull().default(0),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    ipHash: text("ip_hash").notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("password_resets_user_idx").on(t.userId, t.createdAt)],
+);
 
 /** Paramètres et textes éditables (clé / valeur). */
 export const settings = pgTable("settings", {

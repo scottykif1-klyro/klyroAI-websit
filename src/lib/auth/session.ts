@@ -3,7 +3,7 @@ import { SignJWT, jwtVerify } from "jose";
 export const SESSION_COOKIE = "klyroia_session";
 export const SESSION_TTL_SECONDS = 60 * 60 * 8; // 8 heures
 
-export type SessionPayload = { sub: string; email: string; name: string; role: "ADMIN" | "EDITOR" };
+export type SessionPayload = { sub: string; email: string; name: string; role: "ADMIN" | "EDITOR"; iat?: number };
 
 function secretKey() {
   const secret = process.env.AUTH_SECRET;
@@ -26,7 +26,7 @@ export async function verifySession(token: string | undefined): Promise<SessionP
   try {
     const { payload } = await jwtVerify(token, secretKey(), { issuer: "klyroia", algorithms: ["HS256"] });
     if (!payload.sub || (payload.role !== "ADMIN" && payload.role !== "EDITOR")) return null;
-    return { sub: payload.sub, email: String(payload.email), name: String(payload.name), role: payload.role };
+    return { sub: payload.sub, email: String(payload.email), name: String(payload.name), role: payload.role, iat: payload.iat };
   } catch {
     return null;
   }
