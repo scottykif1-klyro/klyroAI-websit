@@ -53,7 +53,7 @@ export default async function ContactPage({ searchParams }: Props) {
                 <div><p className="text-sm text-white/50">Zone d&apos;intervention</p><p className="font-medium text-white">En RDC, en Afrique et à l&apos;international</p></div>
               </li>
             </ul>
-            <LinkButton href={whatsappLink(settings, "Bonjour KlyroIA, je souhaite échanger sur un projet.")} external className="mt-8 w-full bg-[#25D366]! shadow-none hover:bg-[#1ebe5b]!">
+            <LinkButton href={whatsappLink(settings, "Bonjour KlyroIA, je souhaite échanger sur un projet.")} external className="mt-8 w-full bg-none! bg-[#25D366]! text-white shadow-none hover:bg-[#1ebe5b]!">
               <WhatsAppIcon className="h-5 w-5" /> Discuter sur WhatsApp
             </LinkButton>
           </div>

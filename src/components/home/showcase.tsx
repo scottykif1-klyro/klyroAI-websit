@@ -34,9 +34,9 @@ export function Showcase({
   children: ReactNode;
 }) {
   const panel = {
-    blue: "from-brand-100/80 via-brand-50 to-[#eef1ff]",
-    lavender: "from-[#ece9ff] via-[#f3f1ff] to-brand-50",
-    sky: "from-[#dff3ff] via-[#eef8ff] to-brand-50",
+    blue: "from-brand-100/80 via-brand-50 to-gold-50",
+    lavender: "from-gold-100 via-gold-50 to-brand-50",
+    sky: "from-brand-50 via-white to-gold-100",
   }[tone];
   return (
     <section className="container-x py-20 lg:py-28">
@@ -51,8 +51,8 @@ export function Showcase({
       </div>
       <ul className="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-2.5" data-reveal>
         {chips.map((c) => (
-          <li key={c.label} className="flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-sm font-medium text-ink-soft shadow-[0_1px_2px_rgb(10_18_48/0.04)] transition hover:-translate-y-0.5 hover:border-brand-200 hover:text-brand-700">
-            <Icon name={c.icon} className="h-4 w-4 text-brand-500" />
+          <li key={c.label} className="flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-sm font-medium text-ink-soft shadow-[0_1px_2px_rgb(2_6_14/0.05)] transition duration-300 hover:-translate-y-0.5 hover:border-gold-400 hover:text-gold-800 hover:shadow-gold">
+            <Icon name={c.icon} className="h-4 w-4 text-gold-600" />
             {c.label}
           </li>
         ))}
@@ -148,7 +148,7 @@ export function AgentShowcaseVisual() {
         <div className="flex items-center gap-1.5">
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#25D366] text-white"><WhatsAppIcon className="h-4 w-4" /></span>
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-500 text-white"><Globe className="h-4 w-4" aria-hidden /></span>
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500 text-white"><Mail className="h-4 w-4" aria-hidden /></span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gold-600 text-white"><Mail className="h-4 w-4" aria-hidden /></span>
         </div>
         <p className="mt-2 text-[12px] font-semibold text-ink">Disponible 24 h/24, sur tous vos canaux</p>
       </FloatCard>
@@ -180,8 +180,8 @@ export function WorkflowShowcaseVisual() {
         <svg className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block" viewBox="0 0 1000 300" preserveAspectRatio="none" fill="none" aria-hidden>
           {["M294 150 L398 150", "M602 150 C655 150 650 45 705 45", "M602 150 L705 150", "M602 150 C655 150 650 255 705 255"].map((d) => (
             <g key={d}>
-              <path d={d} stroke="#bcd0ff" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-              <path d={d} stroke="#2f63ff" strokeWidth="2.5" className="wf-flow" vectorEffect="non-scaling-stroke" />
+              <path d={d} stroke="#a6c5f3" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+              <path d={d} stroke="#b88a3e" strokeWidth="2.5" className="wf-flow" vectorEffect="non-scaling-stroke" />
             </g>
           ))}
         </svg>

@@ -37,7 +37,7 @@ export function ScrollText({ text, highlight = [] }: { text: string; highlight?:
         const on = i < lit;
         const hl = highlight.some((h) => w.toLowerCase().includes(h));
         return (
-          <span key={i} className={`transition-colors duration-500 ${on ? (hl ? "text-gradient" : "text-ink") : "text-ink/15"}`}>
+          <span key={i} className={`transition-colors duration-500 ${on ? (hl ? "text-gradient" : "text-ink") : "text-ink/55"}`}>
             {w}{" "}
           </span>
         );

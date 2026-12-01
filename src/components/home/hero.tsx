@@ -103,7 +103,7 @@ export function HomeHero({ tagline, title, subtitle }: { tagline: string; title:
           </p>
 
           <div className="hero-anim mt-9 flex flex-col gap-3 sm:flex-row" style={{ ["--d" as string]: "1450ms" }}>
-            <Link href="/solutions" className={buttonClass("primary", "lg")}>
+            <Link href="/solutions" className={buttonClass("gold", "lg")}>
               Découvrir nos solutions <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden />
             </Link>
             <Link href="/contact" className={buttonClass("outline-night", "lg", "backdrop-blur-md")}>

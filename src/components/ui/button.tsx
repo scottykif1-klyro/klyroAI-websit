@@ -2,17 +2,22 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "secondary" | "ghost" | "white" | "outline-night";
+type Variant = "primary" | "gold" | "secondary" | "ghost" | "white" | "outline-night";
 type Size = "md" | "lg" | "sm";
 
 const base =
   "group inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition duration-200 ease-out focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-60";
 const variants: Record<Variant, string> = {
-  primary: "bg-brand-500 text-white shadow-glow hover:bg-brand-600 hover:-translate-y-0.5 active:translate-y-0",
-  secondary: "border border-line-strong bg-white text-ink hover:border-brand-300 hover:text-brand-700 hover:-translate-y-0.5",
+  // Bleu électrique (#0356C5 → bleu profond), texte blanc
+  primary:
+    "btn-sheen bg-gradient-to-r from-brand-500 to-brand-700 text-white shadow-glow ring-1 ring-inset ring-white/10 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-12px_rgb(3_86_197/0.75),0_0_0_1px_rgb(255_235_151/0.45)] active:translate-y-0",
+  // Champagne → or, texte brun très foncé (contraste élevé) : actions premium
+  gold:
+    "btn-sheen bg-gradient-to-r from-gold-200 via-gold-300 to-gold-400 text-gold-900 shadow-gold ring-1 ring-inset ring-gold-500/30 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-10px_rgb(217_176_92/0.8)] active:translate-y-0",
+  secondary: "border border-line-strong bg-white text-ink hover:-translate-y-0.5 hover:border-gold-400 hover:text-gold-800",
   ghost: "text-brand-600 hover:text-brand-800 px-0!",
-  white: "bg-white text-ink hover:bg-brand-50 hover:-translate-y-0.5",
-  "outline-night": "border border-white/20 text-white hover:border-white/50 hover:bg-white/5",
+  white: "bg-white text-ink hover:bg-gold-50 hover:-translate-y-0.5",
+  "outline-night": "border border-gold-200/35 text-white hover:border-gold-200/80 hover:bg-gold-200/10",
 };
 const sizes: Record<Size, string> = {
   sm: "h-9 px-4 text-sm",

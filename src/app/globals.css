@@ -1,64 +1,80 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   KlyroIA — système visuel
-   Couleurs dérivées du logo officiel : dégradé bleu ciel → bleu électrique,
-   texte bleu nuit. Fond blanc dominant, sections teintées, bandes sombres.
+   KlyroIA — système visuel « Midnight Gold »
+   Deux références combinées :
+   - Bleu nuit #02060E → bleu électrique #0356C5 : puissance technologique.
+   - Champagne #FFEB97 → brun profond #583714 : raffinement premium.
+   Règle de lisibilité : textes clairs (blanc, champagne) sur fonds sombres,
+   textes sombres (bleu nuit, brun) sur fonds clairs. Jamais d'or pâle sur clair.
    ========================================================================== */
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Plus Jakarta Sans Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
-  /* Couleur principale : Klyro Blue */
-  --color-brand-50: #eef4ff;
-  --color-brand-100: #dce7ff;
-  --color-brand-200: #bcd0ff;
-  --color-brand-300: #8eb0ff;
-  --color-brand-400: #5a86ff;
-  --color-brand-500: #2f63ff;
-  --color-brand-600: #1f4feb;
-  --color-brand-700: #183cc4;
-  --color-brand-800: #18339b;
-  --color-brand-900: #172e78;
+  /* Bleu électrique (#0356C5) : actions principales, liens, interface */
+  --color-brand-50: #eaf2fd;
+  --color-brand-100: #d3e3fa;
+  --color-brand-200: #a6c5f3;
+  --color-brand-300: #6e9fe8;
+  --color-brand-400: #3678da;
+  --color-brand-500: #0356c5;
+  --color-brand-600: #0249aa;
+  --color-brand-700: #023c8c;
+  --color-brand-800: #032f6c;
+  --color-brand-900: #03234f;
 
-  /* Couleur secondaire : bleu ciel du symbole */
-  --color-sky-400: #3db8f8;
-  --color-sky-500: #19a7f5;
-  --color-sky-600: #0b8bd6;
+  /* Or : de champagne (#FFEB97) à brun profond (#583714) */
+  --color-gold-50: #fffae6;
+  --color-gold-100: #fff3c4;
+  --color-gold-200: #ffeb97;
+  --color-gold-300: #f2d27b;
+  --color-gold-400: #d9b05c;
+  --color-gold-500: #b88a3e;
+  --color-gold-600: #8e6528;
+  --color-gold-700: #6e4a1b;
+  --color-gold-800: #583714;
+  --color-gold-900: #3a230b;
 
-  /* Accent : indigo profond du symbole */
-  --color-indigo-deep: #1238e0;
+  /* Accent lumineux sur fonds sombres : champagne → or */
+  --color-sky-400: #ffeb97;
+  --color-sky-500: #d9b05c;
+  --color-sky-600: #b88a3e;
 
-  /* Textes : bleu nuit du logotype */
-  --color-ink: #0a1230;
-  --color-ink-soft: #2a3352;
-  --color-muted: #5b6684;
-  --color-subtle: #8a93ad;
+  /* Bleu profond, fin des dégradés bleus */
+  --color-indigo-deep: #022a6b;
 
-  /* Arrière-plans */
-  --color-surface: #f6f8fc;
-  --color-surface-2: #eef2fa;
-  --color-night: #060b1f;
-  --color-night-2: #0c1433;
-  --color-night-3: #141e45;
+  /* Textes (dérivés du bleu nuit #02060E) */
+  --color-ink: #070f24;
+  --color-ink-soft: #263049;
+  --color-muted: #4f586e;
+  --color-subtle: #6b7183;
+
+  /* Arrière-plans : ivoire champagne pour les sections claires, bleu nuit pour les sombres */
+  --color-surface: #fbf8ef;
+  --color-surface-2: #f4eedd;
+  --color-night: #02060e;
+  --color-night-2: #061228;
+  --color-night-3: #0b1d40;
 
   /* Bordures */
-  --color-line: #e4e9f2;
-  --color-line-strong: #cfd7e6;
-  --color-line-night: #1f2a55;
+  --color-line: #ebe4d2;
+  --color-line-strong: #d6cbb0;
+  --color-line-night: #1b2a49;
 
   /* États */
   --color-success: #12b76a;
   --color-warning: #f79009;
-  --color-danger: #e5484d;
+  --color-danger: #d92d20;
 
   --radius-xl: 1rem;
   --radius-2xl: 1.25rem;
   --radius-3xl: 1.75rem;
 
-  --shadow-card: 0 1px 2px rgb(10 18 48 / 0.04), 0 8px 24px -12px rgb(10 18 48 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(10 18 48 / 0.04), 0 24px 48px -20px rgb(31 79 235 / 0.28);
-  --shadow-glow: 0 10px 30px -10px rgb(47 99 255 / 0.55);
+  --shadow-card: 0 1px 2px rgb(2 6 14 / 0.04), 0 8px 24px -12px rgb(2 6 14 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(2 6 14 / 0.04), 0 26px 50px -22px rgb(3 86 197 / 0.32), 0 10px 30px -18px rgb(184 138 62 / 0.35);
+  --shadow-glow: 0 10px 30px -10px rgb(3 86 197 / 0.6);
+  --shadow-gold: 0 10px 30px -10px rgb(217 176 92 / 0.65);
 
   --animate-float: float 7s ease-in-out infinite;
   --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
@@ -106,6 +122,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .js [data-reveal] { filter: none !important; }
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
@@ -118,36 +135,60 @@
   .container-x {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
+  /* Étiquettes de section : or sur clair (texte brun), champagne sur sombre */
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-xs font-semibold tracking-wide text-brand-700 uppercase;
+    @apply inline-flex items-center gap-2 rounded-full border border-gold-300/70 bg-gradient-to-r from-gold-50 to-gold-100 px-3 py-1 text-xs font-semibold tracking-wide text-gold-800 uppercase;
   }
   .eyebrow-night {
-    @apply inline-flex items-center gap-2 rounded-full border border-line-night bg-night-2 px-3 py-1 text-xs font-semibold tracking-wide text-sky-400 uppercase;
+    @apply inline-flex items-center gap-2 rounded-full border border-gold-200/25 bg-gold-200/10 px-3 py-1 text-xs font-semibold tracking-wide text-gold-200 uppercase backdrop-blur;
   }
+  /* Mots mis en valeur sur fonds clairs : brun profond → bleu électrique (toujours lisible) */
   .text-gradient {
-    background: linear-gradient(100deg, var(--color-sky-500) 0%, var(--color-brand-500) 45%, var(--color-indigo-deep) 100%);
+    background: linear-gradient(100deg, var(--color-gold-800) 0%, var(--color-gold-600) 28%, var(--color-brand-500) 68%, var(--color-brand-700) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
+  /* Mots mis en valeur sur fonds sombres : champagne → bleu clair */
+  .text-gradient-night {
+    background: linear-gradient(100deg, var(--color-gold-200) 0%, var(--color-gold-300) 40%, var(--color-brand-300) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Ligne lumineuse or + bleu en haut des sections sombres */
+  .edge-glow { position: relative; }
+  .edge-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(255 235 151 / 0.55) 30%, rgb(3 86 197 / 0.9) 70%, transparent);
+    pointer-events: none;
+  }
+  /* Halos de lumière animés (profondeur des arrière-plans sombres) */
+  .orb { position: absolute; border-radius: 9999px; filter: blur(90px); pointer-events: none; animation: orb-drift 18s ease-in-out infinite alternate; }
+  .orb-blue { background: rgb(3 86 197 / 0.35); }
+  .orb-gold { background: rgb(217 176 92 / 0.22); animation-duration: 22s; animation-direction: alternate-reverse; }
   .bg-grid {
     background-image:
-      linear-gradient(to right, rgb(10 18 48 / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(10 18 48 / 0.05) 1px, transparent 1px);
+      linear-gradient(to right, rgb(88 55 20 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(88 55 20 / 0.06) 1px, transparent 1px);
     background-size: 44px 44px;
   }
   .bg-grid-night {
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+      linear-gradient(to right, rgb(166 197 243 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(166 197 243 / 0.06) 1px, transparent 1px);
     background-size: 44px 44px;
   }
   .card {
     @apply rounded-2xl border border-line bg-white shadow-card;
   }
   .card-hover {
-    @apply transition duration-300 ease-out hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift;
+    @apply transition duration-300 ease-out hover:-translate-y-1 hover:border-gold-300 hover:shadow-lift;
   }
+  .card-hover:hover svg { animation: icon-bob 0.6s ease-out; }
 
   /* Contenu éditorial (articles, réalisations) */
   .prose-klyro {
@@ -161,7 +202,7 @@
   .prose-klyro strong { @apply font-semibold text-ink; }
   .prose-klyro ul { @apply list-disc space-y-2 pl-6 marker:text-brand-500; }
   .prose-klyro ol { @apply list-decimal space-y-2 pl-6 marker:text-brand-500; }
-  .prose-klyro blockquote { @apply border-l-4 border-brand-500 bg-brand-50 py-3 pr-4 pl-5 text-ink italic; }
+  .prose-klyro blockquote { @apply border-l-4 border-gold-400 bg-gold-50 py-3 pr-4 pl-5 text-ink italic; }
   .prose-klyro code { @apply rounded bg-surface-2 px-1.5 py-0.5 text-[0.9em] text-ink; }
   .prose-klyro pre { @apply overflow-x-auto rounded-xl bg-night p-5 text-sm text-white; }
   .prose-klyro pre code { @apply bg-transparent p-0 text-white; }
@@ -169,20 +210,61 @@
   /* Formulaires */
   .field-label { @apply mb-1.5 block text-sm font-medium text-ink; }
   .field {
-    @apply block w-full rounded-xl border border-line-strong bg-white px-4 py-3 text-[15px] text-ink placeholder:text-subtle transition outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-100 aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger/10;
+    @apply block w-full rounded-xl border border-line-strong bg-white px-4 py-3 text-[15px] text-ink placeholder:text-subtle transition duration-200 outline-none hover:border-gold-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger/10;
   }
+
+  /* Reflet lumineux sur les boutons principaux */
+  .btn-sheen { position: relative; overflow: hidden; isolation: isolate; }
+  .btn-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn-sheen:hover::after { transform: translateX(120%); }
+
+  /* Soulignement animé des liens de navigation */
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.875rem;
+    right: 0.875rem;
+    bottom: 0.25rem;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--color-gold-400), var(--color-brand-400));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .nav-link:hover::after, .nav-link[aria-current="page"]::after { transform: scaleX(1); }
 }
 
 /* Révélation au défilement (activée par JS ; contenu visible sans JS) */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(22px);
+  filter: blur(4px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.8s ease-out;
   transition-delay: var(--reveal-delay, 0ms);
 }
 .js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
+  filter: none;
+}
+@keyframes orb-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(6%, 8%, 0) scale(1.15); }
+}
+@keyframes icon-bob {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-3px) rotate(-4deg); }
+  100% { transform: none; }
 }
 
 /* ==========================================================================
@@ -223,7 +305,7 @@
 .hero.is-playing .hero-word { animation: word-up 0.85s cubic-bezier(0.2, 0.75, 0.15, 1) var(--d, 0ms) both; }
 
 .text-gradient-hero {
-  background: linear-gradient(100deg, #7cd3ff 0%, #3db8f8 25%, #5a86ff 55%, #7cd3ff 100%);
+  background: linear-gradient(100deg, #ffeb97 0%, #f2d27b 25%, #a6c5f3 60%, #ffeb97 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -239,7 +321,7 @@
   position: absolute;
   inset: -10% auto -10% 0;
   width: 35%;
-  background: linear-gradient(90deg, transparent, rgb(61 184 248 / 0.18), transparent);
+  background: linear-gradient(90deg, transparent, rgb(255 235 151 / 0.16), transparent);
 }
 .hero.is-playing .hero-sweep::before { animation: sweep 3.2s ease-out 0.6s both; }
 .hero:not(.is-playing) .hero-sweep::before { opacity: 0; }
@@ -264,8 +346,8 @@
 /* Écosystème : flux lumineux et noyau pulsant */
 @keyframes eco-flow { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
 @keyframes eco-pulse {
-  0%, 100% { box-shadow: 0 0 60px 6px rgb(47 99 255 / 0.45); }
-  50% { box-shadow: 0 0 110px 18px rgb(61 184 248 / 0.6); }
+  0%, 100% { box-shadow: 0 0 60px 6px rgb(3 86 197 / 0.5); }
+  50% { box-shadow: 0 0 110px 18px rgb(217 176 92 / 0.5); }
 }
 .eco-flow { stroke-dasharray: 40 220; animation: eco-flow 2.6s linear infinite; }
 .eco-core { animation: eco-pulse 3.2s ease-in-out infinite; }

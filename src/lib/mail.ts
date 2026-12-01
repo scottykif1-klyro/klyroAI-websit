@@ -32,8 +32,8 @@ export async function sendContactNotification(req: ContactRequest) {
     ["Service recherché", req.service || "—"],
   ];
   const text = `${rows.map(([k, v]) => `${k} : ${v}`).join("\n")}\n\nDescription du projet :\n${req.message}\n\nRéférence : ${req.id}`;
-  const html = `<div style="font-family:Arial,sans-serif;color:#0A1230">
-<h2 style="color:#1F5EFF">Nouvelle demande de contact — klyroia.com</h2>
+  const html = `<div style="font-family:Arial,sans-serif;color:#02060E">
+<h2 style="color:#0356C5">Nouvelle demande de contact — klyroia.com</h2>
 <table cellpadding="6" style="border-collapse:collapse">${rows
     .map(([k, v]) => `<tr><td style="color:#5A6584">${k}</td><td><strong>${esc(v)}</strong></td></tr>`)
     .join("")}</table>
