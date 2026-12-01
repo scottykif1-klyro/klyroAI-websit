@@ -25,7 +25,7 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
           <Link
             key={f || "all"}
             href={f ? `/admin/demandes?statut=${f}` : "/admin/demandes"}
-            className={cn("rounded-full border px-3.5 py-1.5 text-sm font-medium", (filter ?? "") === f ? "border-brand-500 bg-brand-500 text-white" : "border-line bg-white")}
+            className={cn("rounded-full border px-3.5 py-1.5 text-sm font-medium", (filter ?? "") === f ? "border-brand-500 bg-brand-500 text-white" : "border-line bg-panel")}
           >
             {f ? STATUS_LABELS[f].label : "Toutes"}
           </Link>
@@ -40,7 +40,7 @@ export default async function RequestsPage({ searchParams }: { searchParams: Pro
             {rows.length === 0 && <tr><td colSpan={5} className="p-6 text-muted">Aucune demande.</td></tr>}
             {rows.map((r) => (
               <tr key={r.id} className={cn("hover:bg-surface", r.status === "NEW" && "font-semibold")}>
-                <td className="p-4"><Link href={`/admin/demandes/${r.id}`} className="text-ink hover:text-brand-600">{r.name}</Link><div className="text-xs font-normal text-muted">{r.company || r.email}</div></td>
+                <td className="p-4"><Link href={`/admin/demandes/${r.id}`} className="text-ink hover:text-gold-200">{r.name}</Link><div className="text-xs font-normal text-muted">{r.company || r.email}</div></td>
                 <td className="p-4 font-normal">{r.service}</td>
                 <td className="p-4 font-normal text-muted">{formatDateTime(r.createdAt)}</td>
                 <td className="p-4 font-normal">{r.emailSent ? <Badge tone="success">Transmise</Badge> : <Badge tone="warning">Non transmise</Badge>}</td>

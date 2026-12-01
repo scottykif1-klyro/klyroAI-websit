@@ -70,7 +70,7 @@ export default async function HomePage() {
           </div>
           <div className="mt-12 grid gap-4 sm:grid-cols-3" data-reveal>
             {pillars.map((p) => (
-              <div key={p.title} className="group rounded-2xl border border-line p-6 transition duration-300 hover:border-brand-200 hover:bg-brand-50/40">
+              <div key={p.title} className="group rounded-2xl border border-line p-6 transition duration-300 hover:border-brand-400/40 hover:bg-brand-50/40">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500 text-white shadow-glow transition group-hover:scale-110">
                   <p.icon className="h-5 w-5" aria-hidden />
                 </span>
@@ -197,7 +197,7 @@ export default async function HomePage() {
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-night via-night/80 to-night/20" aria-hidden />
                 <div className="relative flex items-start justify-between">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-deep text-gold-200 shadow-glow ring-1 ring-gold-200/40 transition duration-500 group-hover:scale-110 group-hover:rotate-[-6deg] group-hover:ring-gold-200">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-deep text-gold-200 shadow-glow ring-1 ring-gold-200/40 transition duration-500 group-hover:scale-110 group-hover:rotate-[-6deg] group-hover:ring-gold-200/30">
                     <Icon name={s.icon} className="h-6 w-6" />
                   </span>
                   <span className="font-display text-sm font-bold text-white/25">{String(i + 1).padStart(2, "0")}</span>
@@ -243,7 +243,7 @@ export default async function HomePage() {
             <div className="grid gap-5 sm:grid-cols-2">{products.slice(0, 2).map((p) => <ProductCard key={p.id} product={p} />)}</div>
           ) : (
             <div className="relative" data-reveal>
-              <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-brand-100 to-sky-400/20 blur-2xl" aria-hidden />
+              <div className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-brand-500/20 to-sky-400/20 blur-2xl" aria-hidden />
               <div className="relative grid gap-4 sm:grid-cols-2">
                 {[
                   { icon: Rocket, t: "En développement", d: "Nos premières solutions propriétaires sont en préparation." },
@@ -252,7 +252,7 @@ export default async function HomePage() {
                   { icon: Users, t: "Démonstrations", d: "Accès anticipé et démonstrations sur demande." },
                 ].map((c, i) => (
                   <div key={c.t} className={`card card-hover p-6 ${i % 2 === 1 ? "sm:translate-y-8" : ""}`}>
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><c.icon className="h-5 w-5" aria-hidden /></span>
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-300"><c.icon className="h-5 w-5" aria-hidden /></span>
                     <h3 className="mt-4 font-bold">{c.t}</h3>
                     <p className="mt-1.5 text-[15px] text-muted">{c.d}</p>
                   </div>
@@ -290,10 +290,10 @@ export default async function HomePage() {
             <span className="absolute top-7 right-[12%] left-[12%] hidden h-px bg-gradient-to-r from-sky-500 via-brand-500 to-indigo-deep lg:block" aria-hidden />
             {steps.map((s, i) => (
               <li key={s.title} className="relative" data-reveal style={{ ["--reveal-delay" as string]: `${i * 100}ms` }}>
-                <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-brand-600 shadow-card ring-1 ring-line">
+                <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl bg-panel text-brand-300 shadow-card ring-1 ring-line">
                   <s.icon className="h-6 w-6" aria-hidden />
                 </span>
-                <p className="mt-6 text-sm font-semibold text-brand-600">Étape {i + 1}</p>
+                <p className="mt-6 text-sm font-semibold text-brand-300">Étape {i + 1}</p>
                 <h3 className="mt-1 text-xl font-bold">{s.title}</h3>
                 <p className="mt-2.5 leading-relaxed text-muted">{s.text}</p>
               </li>
@@ -318,7 +318,7 @@ export default async function HomePage() {
           </div>
         ) : (
           <div className="card mt-12 flex flex-col items-start gap-6 p-8 sm:flex-row sm:items-center sm:p-10" data-reveal>
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-500/15 text-brand-300">
               <Users className="h-7 w-7" aria-hidden />
             </span>
             <div className="flex-1">
@@ -363,7 +363,7 @@ export default async function HomePage() {
                 { icon: MapPin, k: "Siège", v: "Kinshasa, RDC" },
               ].map((f) => (
                 <div key={f.k} className="card flex items-center gap-3 px-4 py-3">
-                  <f.icon className="h-5 w-5 text-brand-500" aria-hidden />
+                  <f.icon className="h-5 w-5 text-gold-300" aria-hidden />
                   <div>
                     <dt className="text-xs text-muted">{f.k}</dt>
                     <dd className="font-display text-sm font-bold text-ink">{f.v}</dd>

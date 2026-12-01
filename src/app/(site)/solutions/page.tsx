@@ -45,7 +45,7 @@ export default async function SolutionsPage() {
               { icon: Rocket, t: "Conçus avec le terrain", d: "Chaque solution s'appuie sur les besoins concrets observés auprès des entreprises que nous accompagnons." },
             ].map((c) => (
               <div key={c.t} className="card p-7" data-reveal>
-                <c.icon className="h-7 w-7 text-brand-500" aria-hidden />
+                <c.icon className="h-7 w-7 text-gold-300" aria-hidden />
                 <h3 className="mt-5 text-lg font-bold">{c.t}</h3>
                 <p className="mt-2 text-muted">{c.d}</p>
               </div>

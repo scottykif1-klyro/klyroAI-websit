@@ -14,9 +14,9 @@ const variants: Record<Variant, string> = {
   // Champagne → or, texte brun très foncé (contraste élevé) : actions premium
   gold:
     "btn-sheen bg-gradient-to-r from-gold-200 via-gold-300 to-gold-400 text-gold-900 shadow-gold ring-1 ring-inset ring-gold-500/30 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-10px_rgb(217_176_92/0.8)] active:translate-y-0",
-  secondary: "border border-line-strong bg-white text-ink hover:-translate-y-0.5 hover:border-gold-400 hover:text-gold-800",
-  ghost: "text-brand-600 hover:text-brand-800 px-0!",
-  white: "bg-white text-ink hover:bg-gold-50 hover:-translate-y-0.5",
+  secondary: "border border-line-strong bg-panel/80 text-ink backdrop-blur hover:-translate-y-0.5 hover:border-gold-200/70 hover:text-gold-200",
+  ghost: "text-gold-200 hover:text-gold-100 px-0!",
+  white: "btn-sheen bg-gold-200 text-gold-900 hover:bg-gold-100 hover:-translate-y-0.5",
   "outline-night": "border border-gold-200/35 text-white hover:border-gold-200/80 hover:bg-gold-200/10",
 };
 const sizes: Record<Size, string> = {

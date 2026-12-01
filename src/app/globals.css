@@ -44,35 +44,36 @@
   /* Bleu profond, fin des dégradés bleus */
   --color-indigo-deep: #022a6b;
 
-  /* Textes (dérivés du bleu nuit #02060E) */
-  --color-ink: #070f24;
-  --color-ink-soft: #263049;
-  --color-muted: #4f586e;
-  --color-subtle: #6b7183;
+  /* Textes sur fonds sombres : ivoire champagne, gris bleutés lisibles */
+  --color-ink: #f6efd9;
+  --color-ink-soft: #d8dbe4;
+  --color-muted: #aab1c2;
+  --color-subtle: #8e96aa;
 
-  /* Arrière-plans : ivoire champagne pour les sections claires, bleu nuit pour les sombres */
-  --color-surface: #fbf8ef;
-  --color-surface-2: #f4eedd;
+  /* Arrière-plans : bleu nuit (#02060E) en base, sections et cartes en bleu profond */
+  --color-surface: #050d1f;
+  --color-surface-2: #0a1730;
+  --color-panel: #08142b;
   --color-night: #02060e;
   --color-night-2: #061228;
   --color-night-3: #0b1d40;
 
-  /* Bordures */
-  --color-line: #ebe4d2;
-  --color-line-strong: #d6cbb0;
+  /* Bordures : bleu profond, réchauffées d'or au survol */
+  --color-line: #18264a;
+  --color-line-strong: #2a3a62;
   --color-line-night: #1b2a49;
 
-  /* États */
-  --color-success: #12b76a;
-  --color-warning: #f79009;
-  --color-danger: #d92d20;
+  /* États (versions lisibles sur fond sombre) */
+  --color-success: #32d583;
+  --color-warning: #fdb022;
+  --color-danger: #f97066;
 
   --radius-xl: 1rem;
   --radius-2xl: 1.25rem;
   --radius-3xl: 1.75rem;
 
-  --shadow-card: 0 1px 2px rgb(2 6 14 / 0.04), 0 8px 24px -12px rgb(2 6 14 / 0.14);
-  --shadow-lift: 0 2px 4px rgb(2 6 14 / 0.04), 0 26px 50px -22px rgb(3 86 197 / 0.32), 0 10px 30px -18px rgb(184 138 62 / 0.35);
+  --shadow-card: 0 1px 0 rgb(255 235 151 / 0.04) inset, 0 12px 30px -18px rgb(0 0 0 / 0.7);
+  --shadow-lift: 0 26px 50px -22px rgb(3 86 197 / 0.45), 0 10px 30px -18px rgb(217 176 92 / 0.3);
   --shadow-glow: 0 10px 30px -10px rgb(3 86 197 / 0.6);
   --shadow-gold: 0 10px 30px -10px rgb(217 176 92 / 0.65);
 
@@ -98,12 +99,16 @@
 
 @layer base {
   html {
+    color-scheme: dark;
+    background: var(--color-night);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5.5rem;
   }
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply bg-night font-sans text-ink-soft antialiased;
+    background-image: radial-gradient(1200px 600px at 85% -10%, rgb(3 86 197 / 0.14), transparent 60%), radial-gradient(900px 500px at -10% 40%, rgb(88 55 20 / 0.22), transparent 60%);
+    background-attachment: fixed;
     overflow-x: clip;
     font-feature-settings: "cv11", "ss01";
     text-rendering: optimizeLegibility;
@@ -114,9 +119,9 @@
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
-  ::selection { @apply bg-brand-500 text-white; }
+  ::selection { background: var(--color-gold-200); color: var(--color-gold-900); }
   :focus-visible {
-    outline: 2px solid var(--color-brand-500);
+    outline: 2px solid var(--color-gold-200);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -137,14 +142,14 @@
   }
   /* Étiquettes de section : or sur clair (texte brun), champagne sur sombre */
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-gold-300/70 bg-gradient-to-r from-gold-50 to-gold-100 px-3 py-1 text-xs font-semibold tracking-wide text-gold-800 uppercase;
+    @apply inline-flex items-center gap-2 rounded-full border border-gold-200/30 bg-gold-200/10 px-3 py-1 text-xs font-semibold tracking-[0.12em] text-gold-200 uppercase;
   }
   .eyebrow-night {
     @apply inline-flex items-center gap-2 rounded-full border border-gold-200/25 bg-gold-200/10 px-3 py-1 text-xs font-semibold tracking-wide text-gold-200 uppercase backdrop-blur;
   }
   /* Mots mis en valeur sur fonds clairs : brun profond → bleu électrique (toujours lisible) */
   .text-gradient {
-    background: linear-gradient(100deg, var(--color-gold-800) 0%, var(--color-gold-600) 28%, var(--color-brand-500) 68%, var(--color-brand-700) 100%);
+    background: linear-gradient(100deg, var(--color-gold-200) 0%, var(--color-gold-300) 45%, var(--color-brand-300) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -172,8 +177,8 @@
   .orb-gold { background: rgb(217 176 92 / 0.22); animation-duration: 22s; animation-direction: alternate-reverse; }
   .bg-grid {
     background-image:
-      linear-gradient(to right, rgb(88 55 20 / 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(88 55 20 / 0.06) 1px, transparent 1px);
+      linear-gradient(to right, rgb(255 235 151 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 235 151 / 0.045) 1px, transparent 1px);
     background-size: 44px 44px;
   }
   .bg-grid-night {
@@ -183,7 +188,8 @@
     background-size: 44px 44px;
   }
   .card {
-    @apply rounded-2xl border border-line bg-white shadow-card;
+    @apply rounded-2xl border border-line bg-panel shadow-card;
+    background-image: linear-gradient(180deg, rgb(255 235 151 / 0.025), transparent 40%);
   }
   .card-hover {
     @apply transition duration-300 ease-out hover:-translate-y-1 hover:border-gold-300 hover:shadow-lift;
@@ -198,20 +204,23 @@
   .prose-klyro h2 { @apply mt-12 text-2xl font-bold sm:text-3xl; }
   .prose-klyro h3 { @apply mt-9 text-xl font-bold; }
   .prose-klyro h4 { @apply mt-7 text-lg font-semibold; }
-  .prose-klyro a { @apply font-medium text-brand-600 underline decoration-brand-200 underline-offset-4 hover:decoration-brand-500; }
+  .prose-klyro a { @apply font-medium text-gold-200 underline decoration-gold-200/40 underline-offset-4 hover:decoration-gold-200; }
   .prose-klyro strong { @apply font-semibold text-ink; }
-  .prose-klyro ul { @apply list-disc space-y-2 pl-6 marker:text-brand-500; }
-  .prose-klyro ol { @apply list-decimal space-y-2 pl-6 marker:text-brand-500; }
-  .prose-klyro blockquote { @apply border-l-4 border-gold-400 bg-gold-50 py-3 pr-4 pl-5 text-ink italic; }
+  .prose-klyro ul { @apply list-disc space-y-2 pl-6 marker:text-gold-300; }
+  .prose-klyro ol { @apply list-decimal space-y-2 pl-6 marker:text-gold-300; }
+  .prose-klyro blockquote { @apply border-l-4 border-gold-300 bg-gold-200/10 py-3 pr-4 pl-5 text-ink italic; }
   .prose-klyro code { @apply rounded bg-surface-2 px-1.5 py-0.5 text-[0.9em] text-ink; }
   .prose-klyro pre { @apply overflow-x-auto rounded-xl bg-night p-5 text-sm text-white; }
   .prose-klyro pre code { @apply bg-transparent p-0 text-white; }
 
   /* Formulaires */
-  .field-label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .field-label { @apply mb-1.5 block text-sm font-medium text-ink transition-colors duration-300; }
   .field {
-    @apply block w-full rounded-xl border border-line-strong bg-white px-4 py-3 text-[15px] text-ink placeholder:text-subtle transition duration-200 outline-none hover:border-gold-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger/10;
+    @apply block w-full rounded-xl border border-line-strong bg-night/70 px-4 py-3 text-[15px] text-ink placeholder:text-subtle transition duration-300 outline-none hover:border-gold-300/60 focus:border-gold-200 focus:bg-night focus:ring-4 focus:ring-gold-200/15 aria-[invalid=true]:border-danger aria-[invalid=true]:ring-danger/15;
   }
+  /* Le libellé prend la couleur champagne quand son champ est actif */
+  div:has(> .field:focus) > .field-label, div:has(> .field:focus) .field-label { color: var(--color-gold-200); }
+  select.field option { background: var(--color-panel); color: var(--color-ink); }
 
   /* Reflet lumineux sur les boutons principaux */
   .btn-sheen { position: relative; overflow: hidden; isolation: isolate; }
@@ -399,3 +408,43 @@
 /* Vidéo de l'accueil : léger mouvement sans dépasser du cadre */
 @keyframes video-drift { from { transform: scale(1.06); } to { transform: scale(1); } }
 .hero-slide.is-active .hero-video { animation: video-drift 7s ease-out both; transform-origin: center; }
+
+/* ==========================================================================
+   Écrans d'application illustrés (maquettes) : rendu « écran clair » réaliste,
+   isolé du thème sombre du site.
+   ========================================================================== */
+.theme-light {
+  --color-panel: #ffffff;
+  --color-surface: #f6f3ea;
+  --color-surface-2: #ede7d6;
+  --color-ink: #070f24;
+  --color-ink-soft: #263049;
+  --color-muted: #4f586e;
+  --color-subtle: #6b7183;
+  --color-line: #e6dfcc;
+  --color-line-strong: #d6cbb0;
+  --color-success: #12b76a;
+  color: var(--color-ink);
+}
+
+/* Transition d'entrée entre les pages */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.page-enter { animation: page-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Retour tactile au clic sur tous les boutons et liens-boutons */
+button:not(:disabled):active, a.btn-sheen:active, a[class*="rounded-full"]:active { transform: scale(0.97); }
+
+/* Images : léger zoom au survol des cartes */
+.card-hover img { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.card-hover:hover img { transform: scale(1.04); }
+
+/* Barre de défilement assortie */
+html { scrollbar-color: #2a3a62 #02060e; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter { animation: none; }
+  body { background-attachment: scroll; }
+}

@@ -54,7 +54,7 @@ export default async function AssistantPage() {
         </p>
       )}
       {lastError && (
-        <p className="mb-6 flex gap-2 rounded-xl border border-warning/30 bg-warning/5 p-4 text-sm text-[#b54708]">
+        <p className="mb-6 flex gap-2 rounded-xl border border-warning/30 bg-warning/5 p-4 text-sm text-warning">
           <AlertTriangle className="h-5 w-5 shrink-0" aria-hidden />
           Dernière erreur ({formatDateTime(lastError.createdAt)}) : {ERROR_LABELS[lastError.errorType] ?? lastError.errorType}
           {lastError.errorType === "credit_insufficient" && " — rechargez vos crédits dans console.anthropic.com → Billing."}
@@ -69,7 +69,7 @@ export default async function AssistantPage() {
           { icon: Timer, label: "Durée moyenne (30 j)", value: `${(t30.avgMs / 1000).toFixed(1).replace(".", ",")} s` },
         ].map((k) => (
           <div key={k.label} className="card p-5">
-            <k.icon className="h-5 w-5 text-brand-500" aria-hidden />
+            <k.icon className="h-5 w-5 text-gold-300" aria-hidden />
             <p className="mt-3 font-display text-2xl font-bold">{k.value}</p>
             <p className="text-sm text-muted">{k.label}</p>
           </div>

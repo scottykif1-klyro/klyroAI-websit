@@ -45,7 +45,7 @@ export function MediaUploadForm({ action }: { action: (prev: FormState, fd: Form
         </p>
       )}
       <label htmlFor="files" className="field-label">Ajouter des images (PNG, JPEG, WebP, GIF, AVIF — 4 Mo maximum par envoi)</label>
-      <input id="files" name="files" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif,image/avif" className="field file:mr-4 file:rounded-full file:border-0 file:bg-brand-50 file:px-4 file:py-1.5 file:font-semibold file:text-brand-700" />
+      <input id="files" name="files" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif,image/avif" className="field file:mr-4 file:rounded-full file:border-0 file:bg-brand-500/15 file:px-4 file:py-1.5 file:font-semibold file:text-brand-700" />
       <button type="submit" disabled={pending} className={buttonClass("primary", "md", "mt-6")}>
         {pending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />} Téléverser
       </button>

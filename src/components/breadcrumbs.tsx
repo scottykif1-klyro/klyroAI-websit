@@ -15,7 +15,7 @@ export function Breadcrumbs({ items }: { items: { name: string; path: string }[]
               {i === all.length - 1 ? (
                 <span aria-current="page" className="font-medium text-ink">{it.name}</span>
               ) : (
-                <Link href={it.path} className="hover:text-brand-600">{it.name}</Link>
+                <Link href={it.path} className="hover:text-gold-200">{it.name}</Link>
               )}
             </li>
           ))}

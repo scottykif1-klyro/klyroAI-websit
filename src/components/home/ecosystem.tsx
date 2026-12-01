@@ -51,7 +51,7 @@ export function Ecosystem() {
 
         {/* Noyau lumineux */}
         <div className="relative mx-auto mt-16 flex justify-center" data-reveal>
-          <div className="eco-core relative flex h-28 w-28 items-center justify-center rounded-[2rem] bg-gradient-to-br from-white to-gold-50 shadow-[0_0_80px_10px_rgb(3_86_197/0.55)] ring-2 ring-gold-200/60">
+          <div className="eco-core relative flex h-28 w-28 items-center justify-center rounded-[2rem] bg-gradient-to-br from-white to-gold-200/10 shadow-[0_0_80px_10px_rgb(3_86_197/0.55)] ring-2 ring-gold-200/60">
             <Image src="/brand/klyroia-mark.png" alt="KlyroIA" width={72} height={72} />
           </div>
         </div>

@@ -26,7 +26,7 @@ function Bubble({ from, children, delay = 0 }: { from: "client" | "agent"; child
 
 export function ChatMockup({ className }: { className?: string }) {
   return (
-    <div className={cn("card overflow-hidden", className)} role="img" aria-label="Illustration : conversation entre un client et un agent IA sur WhatsApp">
+    <div className={cn("theme-light card overflow-hidden", className)} data-scope="mockup" role="img" aria-label="Illustration : conversation entre un client et un agent IA sur WhatsApp">
       <div className="flex items-center gap-3 border-b border-line bg-white px-4 py-3">
         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-indigo-deep text-white">
           <Bot className="h-5 w-5" aria-hidden />
@@ -71,7 +71,7 @@ const flow = [
 
 export function WorkflowMockup({ className }: { className?: string }) {
   return (
-    <div className={cn("card p-5", className)} role="img" aria-label="Illustration : workflow d'automatisation d'une demande client">
+    <div className={cn("theme-light card p-5", className)} data-scope="mockup" role="img" aria-label="Illustration : workflow d'automatisation d'une demande client">
       <div className="mb-4 flex items-center justify-between">
         <p className="flex items-center gap-2 text-sm font-semibold">
           <Zap className="h-4 w-4 text-brand-500" aria-hidden /> Workflow automatisé
@@ -100,7 +100,7 @@ export function WorkflowMockup({ className }: { className?: string }) {
 export function DashboardMockup({ className }: { className?: string }) {
   const bars = [38, 52, 46, 64, 58, 72, 68, 84, 78, 90];
   return (
-    <div className={cn("card overflow-hidden", className)} role="img" aria-label="Illustration : tableau de bord d'une plateforme de gestion">
+    <div className={cn("theme-light card overflow-hidden", className)} data-scope="mockup" role="img" aria-label="Illustration : tableau de bord d'une plateforme de gestion">
       <div className="flex items-center gap-1.5 border-b border-line bg-surface px-4 py-2.5">
         <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
