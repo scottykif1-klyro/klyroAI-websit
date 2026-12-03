@@ -150,7 +150,7 @@ export function TranslationManager({ rows: initialRows, total: initialTotal, las
                     </td>
                     <td className={cn("py-2.5 pr-3", st?.state === "error" ? "text-danger" : "text-muted")}>
                       {st?.state === "running" && <Loader2 className="mr-1 inline h-3.5 w-3.5 animate-spin" aria-hidden />}
-                      {st?.message ?? (pct >= 80 ? "Publiée (référencée)" : "Incomplète (non référencée)")}
+                      {st?.message ?? (pct >= 90 ? "Disponible sur le site" : "Incomplète (masquée sur le site)")}
                     </td>
                     <td className="py-2.5 text-right whitespace-nowrap">
                       <button type="button" disabled={running} onClick={() => runAll([r.code])} className="rounded-lg p-1.5 text-muted hover:bg-surface hover:text-ink disabled:opacity-40" title="Compléter cette langue" aria-label={`Compléter : ${r.french}`}>
@@ -178,8 +178,7 @@ export function TranslationManager({ rows: initialRows, total: initialTotal, las
           </table>
         </div>
         <p className="mt-3 text-xs text-muted">
-          Une langue est proposée aux moteurs de recherche (hreflang, plan du site) dès que 80 % de ses textes sont traduits. Le sélecteur de langue du site
-          propose toutes les langues ; une langue incomplète affiche le français pour les textes non traduits.
+          Une langue apparaît dans le sélecteur du site, la détection automatique et les moteurs de recherche dès que 90 % de ses textes sont traduits. Les traductions manquantes sont aussi générées automatiquement à chaque déploiement de production ; une langue incomplète reste masquée.
         </p>
       </div>
     </div>

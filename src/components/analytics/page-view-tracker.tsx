@@ -8,8 +8,12 @@ import { splitLocale } from "@/i18n/locales";
 export function PageViewTracker() {
   const pathname = usePathname();
   const first = useRef(true);
+  const last = useRef<string | null>(null);
   useEffect(() => {
     const { locale, path } = splitLocale(pathname);
+    // Un simple changement de langue sur la même page n'est pas une nouvelle page vue.
+    if (last.current === path) return;
+    last.current = path;
     const body = JSON.stringify({ path, locale, referrer: first.current ? document.referrer : "" });
     first.current = false;
     try {

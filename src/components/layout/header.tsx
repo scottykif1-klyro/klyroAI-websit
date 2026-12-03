@@ -14,7 +14,7 @@ import { splitLocale } from "@/i18n/locales";
 
 type NavService = { slug: string; title: string; icon: string; summary: string };
 
-export function Header({ services, locale = "fr" }: { services: NavService[]; locale?: string }) {
+export function Header({ services, locale = "fr", locales }: { services: NavService[]; locale?: string; locales?: string[] }) {
   // Chemin sans préfixe de langue (/en/services → /services).
   const pathname = splitLocale(usePathname()).path;
   const [scrolled, setScrolled] = useState(false);
@@ -135,7 +135,7 @@ export function Header({ services, locale = "fr" }: { services: NavService[]; lo
         </nav>
 
         <div className="flex items-center gap-2">
-          <LanguageSwitcher locale={locale} light={overHero} />
+          <LanguageSwitcher locale={locale} locales={locales} light={overHero} />
           <span className="hidden sm:block">
             <Link href="/contact" className={buttonClass("gold", "md")}>
               Parlons de votre projet

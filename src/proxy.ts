@@ -31,8 +31,25 @@ async function adminGuard(request: NextRequest) {
  * - /fr/… redirige vers l'adresse sans préfixe (le français est la langue par défaut) ;
  * - sans préfixe : le choix manuel (cookie) est prioritaire, sinon la langue du navigateur.
  */
-function localeRouting(request: NextRequest) {
+/** Langues réellement traduites, lues auprès du site (mises en cache 2 minutes par instance). */
+let available: { at: number; locales: Set<string> } | null = null;
+async function availableLocales(request: NextRequest): Promise<Set<string> | null> {
+  if (available && Date.now() - available.at < 120_000) return available.locales;
+  try {
+    const res = await fetch(new URL("/api/i18n/available", request.url), { signal: AbortSignal.timeout(2500), headers: { "x-klyroia-internal": "1" } });
+    if (!res.ok) throw new Error(String(res.status));
+    const data = (await res.json()) as { locales: string[] };
+    available = { at: Date.now(), locales: new Set(data.locales) };
+    return available.locales;
+  } catch {
+    return available?.locales ?? null; // inconnu : on ne bloque rien
+  }
+}
+
+async function localeRouting(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+  const avail = await availableLocales(request);
+  const usable = (l: string | null | undefined): l is string => isLocale(l) && (!avail || avail.has(l));
 
   if (pathname === "/fr" || pathname.startsWith("/fr/")) {
     const url = request.nextUrl.clone();
@@ -41,6 +58,14 @@ function localeRouting(request: NextRequest) {
   }
 
   const { locale, path } = splitLocale(pathname);
+  // Langue pas encore traduite : la page française est affichée (jamais de page à moitié traduite).
+  if (locale !== DEFAULT_LOCALE && !usable(locale)) {
+    const url = request.nextUrl.clone();
+    url.pathname = path;
+    const res = NextResponse.redirect(url, 307);
+    if (request.cookies.get(LOCALE_COOKIE)?.value === locale) res.cookies.delete(LOCALE_COOKIE);
+    return res;
+  }
   if (locale !== DEFAULT_LOCALE) {
     const headers = new Headers(request.headers);
     headers.set(LOCALE_HEADER, locale);
@@ -54,11 +79,14 @@ function localeRouting(request: NextRequest) {
     request.method === "GET" && !request.headers.get("rsc") && !request.headers.get("next-router-prefetch") && !request.headers.get("next-action");
   const chosen = request.cookies.get(LOCALE_COOKIE)?.value;
   let target: string | null = null;
-  if (isLocale(chosen)) target = chosen;
-  else if (isNavigation && !BOT.test(request.headers.get("user-agent") || "")) target = matchAcceptLanguage(request.headers.get("accept-language"));
+  if (usable(chosen)) target = chosen;
+  else if (isNavigation && !BOT.test(request.headers.get("user-agent") || "")) {
+    const detected = matchAcceptLanguage(request.headers.get("accept-language"));
+    target = usable(detected) ? detected : null;
+  }
 
   const canRedirect = (request.method === "GET" || request.method === "HEAD") && !request.headers.get("next-action");
-  if (target && target !== DEFAULT_LOCALE && canRedirect && (isNavigation || isLocale(chosen))) {
+  if (target && target !== DEFAULT_LOCALE && canRedirect && (isNavigation || usable(chosen))) {
     const url = request.nextUrl.clone();
     url.pathname = localizePath(path, target);
     url.search = search;
