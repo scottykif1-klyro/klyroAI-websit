@@ -19,7 +19,7 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import * as schema from "../src/db/schema";
 import { DEFAULT_LOCALE, isTranslatable, LOCALE_CODES, normalizeText } from "../src/i18n/locales";
-import { translateTexts } from "../src/i18n/translate-core";
+import { REVIEW_MODEL, translateTexts } from "../src/i18n/translate-core";
 
 const BATCH = 50;
 const CONCURRENCY = Number(process.env.I18N_CONCURRENCY || 6);
@@ -85,6 +85,48 @@ async function main() {
     }
   };
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+  // 4) Contrôle qualité : textes restés en français (ou presque) dans une langue cible.
+  //    Ils sont retraduits une fois par un modèle plus capable (langues moins courantes : wolof, lingala…).
+  const all = await db.select().from(schema.translations);
+  const identicalCount = new Map<string, number>();
+  for (const t of all) if (normalizeText(t.text) === normalizeText(t.source)) identicalCount.set(t.hash, (identicalCount.get(t.hash) ?? 0) + 1);
+  const FRENCH = /\b(vous|votre|nous|notre|avec|pour|aujourd'hui|entreprises|également)\b/i;
+  const suspects = new Map<string, { hash: string; source: string }[]>();
+  for (const t of all) {
+    if (t.locale === DEFAULT_LOCALE || t.origin === "ai-review") continue;
+    const same = normalizeText(t.text) === normalizeText(t.source);
+    // Identique dans au moins 15 langues : nom propre ou marque, à garder tel quel.
+    const universal = (identicalCount.get(t.hash) ?? 0) >= 15;
+    const frenchLeft = !same && FRENCH.test(t.text) && FRENCH.test(t.source);
+    if ((same && !universal && /\p{L}{3,}/u.test(t.source)) || frenchLeft) {
+      if (!suspects.has(t.locale)) suspects.set(t.locale, []);
+      suspects.get(t.locale)!.push({ hash: t.hash, source: t.source });
+    }
+  }
+  const reviewJobs: Job[] = [];
+  for (const [locale, items] of suspects) for (let i = 0; i < items.length; i += 40) reviewJobs.push({ locale, items: items.slice(i, i + 40) });
+  if (reviewJobs.length) console.log(`▸ Contrôle qualité : ${reviewJobs.reduce((n, j) => n + j.items.length, 0)} textes à reprendre (${[...suspects].map(([l, v]) => `${l}:${v.length}`).join(" ")}).`);
+  let reviewed = 0;
+  const reviewWorker = async () => {
+    for (let job = reviewJobs.shift(); job; job = reviewJobs.shift()) {
+      if (Date.now() - started > BUDGET_MS) return;
+      try {
+        const res = await translateTexts(anthropic, job.locale, job.items.map((i) => i.source), { model: REVIEW_MODEL, review: true });
+        // Marqué « ai-review » même si le résultat est identique : pas de nouvelle reprise ensuite.
+        const values = job.items.map((it, i) => ({ locale: job.locale, hash: it.hash, source: it.source, text: res.get(i) ?? it.source, origin: "ai-review", updatedAt: new Date() }));
+        await db
+          .insert(schema.translations)
+          .values(values)
+          .onConflictDoUpdate({ target: [schema.translations.locale, schema.translations.hash], set: { text: sql`excluded.text`, origin: sql`excluded.origin`, updatedAt: sql`now()` } });
+        reviewed += values.length;
+      } catch (err) {
+        console.warn(`! Reprise non effectuée (${job.locale}) : ${err instanceof Error ? err.message : err}`);
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, 4) }, reviewWorker));
+  if (reviewed) console.log(`✓ Contrôle qualité : ${reviewed} textes retraduits.`);
+
   const left = jobs.reduce((n, j) => n + j.items.length, 0);
   console.log(`✓ Traductions : ${translated} ajoutées, ${failed} en échec, ${left} reportées au prochain déploiement (${Math.round((Date.now() - started) / 1000)} s).`);
   if (perLocale.size) console.log(`  ${[...perLocale].map(([l, n]) => `${l}:${n}`).join(" ")}`);

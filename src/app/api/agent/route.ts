@@ -29,7 +29,7 @@ function languageRule(locale: string) {
   const l = localeInfo(locale);
   return [
     `Langue active sur le site du visiteur : ${l.french} (${l.native}, code ${l.hreflang}).`,
-    `Réponds par défaut en ${l.french}, avec un style naturel et professionnel.`,
+    `Tu DOIS répondre en ${l.french} (${l.native}), avec un style naturel et professionnel. C'est obligatoire, y compris pour les langues africaines et les langues moins courantes (lingala, swahili, wolof, haoussa, yoruba, amharique…) : fais de ton mieux dans cette langue et ne réponds jamais en français à la place${l.code === "fr" ? "" : ", même si la base de connaissances ci-dessus est rédigée en français"}.`,
     "Si le dernier message du visiteur est clairement rédigé dans une autre langue, réponds dans la langue de ce message.",
     "Si la langue du site change en cours de conversation, poursuis la conversation dans la nouvelle langue en gardant tout le contexte.",
     "Garde tels quels les noms propres et marques (KlyroIA, WhatsApp…), les adresses e-mail, numéros de téléphone et liens.",
