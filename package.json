@@ -12,6 +12,7 @@
     "db:seed": "tsx scripts/seed.ts",
     "admin:create": "tsx scripts/create-admin.ts",
     "db:setup": "npm run db:migrate && npm run db:seed",
+    "i18n:generate": "tsx scripts/i18n-generate.ts",
     "build:app": "next build"
   },
   "dependencies": {

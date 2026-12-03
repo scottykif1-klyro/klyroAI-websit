@@ -8,6 +8,7 @@ import { setI18nState } from "@/i18n/client";
 declare global {
   interface Window {
     __klyroiaDict?: Promise<{ dict: Record<string, string> } | null>;
+    __klyroiaDictLocale?: string;
   }
 }
 
@@ -31,83 +32,124 @@ function localizeHref(href: string, locale: string) {
 }
 
 /**
+ * Textes d'origine (français) des éléments traduits à l'écran. Conservés d'une langue à
+ * l'autre : changer de langue repart toujours du texte français, sans recharger la page.
+ */
+const textOrigin = new Map<Text, { src: string; applied: string }>();
+const attrOrigin = new Map<Element, Map<string, { src: string; applied: string }>>();
+const dictCache = new Map<string, Record<string, string>>();
+
+/** Remet tout le texte de la page dans sa version d'origine (français). */
+function restoreOriginals() {
+  for (const [node, rec] of textOrigin) {
+    if (node.isConnected && node.nodeValue === rec.applied) node.nodeValue = rec.src;
+  }
+  textOrigin.clear();
+  for (const [el, attrs] of attrOrigin) {
+    if (!el.isConnected) continue;
+    for (const [name, rec] of attrs) if (el.getAttribute(name) === rec.applied) el.setAttribute(name, rec.src);
+  }
+  attrOrigin.clear();
+}
+
+async function loadDictionary(locale: string, version: string): Promise<Record<string, string>> {
+  const cached = dictCache.get(locale);
+  if (cached) return cached;
+  let data: { dict?: Record<string, string> } | null = null;
+  try {
+    data =
+      window.__klyroiaDict && window.__klyroiaDictLocale === locale
+        ? await window.__klyroiaDict
+        : await fetch(`/api/i18n/${locale}?v=${version}`).then((r) => (r.ok ? r.json() : null));
+  } catch {
+    data = null;
+  }
+  const dict = data?.dict ?? {};
+  if (Object.keys(dict).length) dictCache.set(locale, dict);
+  return dict;
+}
+
+/**
  * Applique la langue choisie à toute l'interface : textes, attributs accessibles et liens internes.
  * Les pages sont rendues en français par le serveur ; la traduction est appliquée juste après
- * l'hydratation (le contenu reste masqué pendant ce court instant) puis maintenue à chaque
- * mise à jour de l'interface (menus, formulaires, assistant, bandeau cookies…).
+ * l'hydratation, puis maintenue à chaque mise à jour de l'interface (menus, formulaires,
+ * assistant, bandeau cookies…). Un changement de langue retraduit la page sur place.
  */
 export function I18nRuntime({ locale, version }: { locale: string; version: string }) {
   const router = useRouter();
 
   useEffect(() => {
-    if (locale === DEFAULT_LOCALE) {
-      setI18nState({ locale, dict: {}, ready: true });
-      return;
-    }
-    setI18nState({ locale, ready: false });
-    let dict: Record<string, string> = {};
+    const root = document.documentElement;
     let observer: MutationObserver | null = null;
     let cancelled = false;
-    const applied = new WeakMap<Node, string>();
-    const appliedAttrs = new WeakMap<Element, Map<string, string>>();
+    let dict: Record<string, string> = {};
+    const reveal = () => root.classList.remove("i18n-pending");
 
     const translateTextNode = (node: Text) => {
       const raw = node.nodeValue;
-      if (!raw || applied.get(node) === raw) return;
+      if (!raw) return;
+      const rec = textOrigin.get(node);
+      if (rec && rec.applied === raw) return;
       const parent = node.parentElement;
       if (!parent || parent.closest(SKIP)) return;
       const tr = dict[normalizeText(raw)];
-      if (tr === undefined) return;
+      if (tr === undefined) {
+        if (rec) textOrigin.delete(node);
+        return;
+      }
       const next = (raw.match(/^\s*/)?.[0] ?? "") + tr + (raw.match(/\s*$/)?.[0] ?? "");
-      applied.set(node, next);
+      textOrigin.set(node, { src: raw, applied: next });
       if (next !== raw) node.nodeValue = next;
+    };
+
+    const remember = (el: Element, name: string, src: string, applied: string) => {
+      let m = attrOrigin.get(el);
+      if (!m) attrOrigin.set(el, (m = new Map()));
+      m.set(name, { src, applied });
     };
 
     const translateAttr = (el: Element, name: string) => {
       const raw = el.getAttribute(name);
       if (!raw) return;
-      let done = appliedAttrs.get(el);
-      if (done?.get(name) === raw) return;
+      if (attrOrigin.get(el)?.get(name)?.applied === raw) return;
       if (name === "href") {
         if (!isInternalPage(raw) || el.tagName !== "A") return;
         const next = localizeHref(raw, locale);
-        if (!done) appliedAttrs.set(el, (done = new Map()));
-        done.set(name, next);
+        remember(el, name, raw, next);
         if (next !== raw) el.setAttribute("href", next);
         return;
       }
       if (el.closest(ATTR_SKIP)) return;
       const tr = dict[normalizeText(raw)];
       if (tr === undefined) return;
-      if (!done) appliedAttrs.set(el, (done = new Map()));
-      done.set(name, tr);
+      remember(el, name, raw, tr);
       if (tr !== raw) el.setAttribute(name, tr);
     };
 
-    const walk = (root: Node) => {
-      if (root.nodeType === Node.TEXT_NODE) return translateTextNode(root as Text);
-      if (!(root instanceof Element) && root !== document) return;
-      const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const walk = (node: Node) => {
+      if (node.nodeType === Node.TEXT_NODE) return translateTextNode(node as Text);
+      if (!(node instanceof Element)) return;
+      const tw = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
       let n: Node | null;
       while ((n = tw.nextNode())) translateTextNode(n as Text);
-      const scope = root instanceof Element ? root : document.documentElement;
-      const els = [scope, ...Array.from(scope.querySelectorAll("[placeholder],[aria-label],[alt],[title],a[href]"))];
-      for (const el of els) {
+      for (const el of [node, ...Array.from(node.querySelectorAll("[placeholder],[aria-label],[alt],[title],a[href]"))]) {
         for (const a of ATTRS) if (el.hasAttribute(a)) translateAttr(el, a);
         if (el.tagName === "A") translateAttr(el, "href");
       }
     };
 
-    const reveal = () => document.documentElement.classList.remove("i18n-pending");
-
     const start = async () => {
-      try {
-        const data = await (window.__klyroiaDict ?? fetch(`/api/i18n/${locale}?v=${version}`).then((r) => (r.ok ? r.json() : null)));
-        dict = data?.dict ?? {};
-      } catch {
-        dict = {};
+      if (locale === DEFAULT_LOCALE) {
+        restoreOriginals();
+        setI18nState({ locale, dict: {}, ready: true });
+        reveal();
+        return;
       }
+      setI18nState({ locale, ready: false });
+      dict = await loadDictionary(locale, version);
       if (cancelled) return;
+      // Repart du français puis applique la nouvelle langue dans la même image (aucun clignotement).
+      restoreOriginals();
       setI18nState({ locale, dict, ready: true });
       walk(document.body);
       const meta = document.querySelector('meta[name="description"]');
@@ -120,18 +162,13 @@ export function I18nRuntime({ locale, version }: { locale: string; version: stri
           else r.addedNodes.forEach((n) => walk(n));
         }
       });
-      observer.observe(document.body, {
-        subtree: true,
-        childList: true,
-        characterData: true,
-        attributes: true,
-        attributeFilter: [...ATTRS, "href"],
-      });
+      observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...ATTRS, "href"] });
     };
     start();
 
     // Les liens internes restent dans la langue choisie (y compris ceux gérés par le routeur).
     const onClick = (e: MouseEvent) => {
+      if (locale === DEFAULT_LOCALE) return;
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.("a");
       if (!a || (a.getAttribute("target") && a.getAttribute("target") !== "_self") || a.hasAttribute("download")) return;

@@ -14,4 +14,10 @@ if (!url) {
   console.log(`ℹ Déploiement « ${vercelEnv} » : préparation de la base ignorée (production uniquement).`);
 } else {
   execSync("npm run db:setup", { stdio: "inherit" });
+  // Traductions de toutes les langues (textes manquants uniquement) : jamais bloquant.
+  try {
+    execSync("npm run i18n:generate", { stdio: "inherit" });
+  } catch (err) {
+    console.warn("! Génération des traductions non terminée :", err instanceof Error ? err.message : err);
+  }
 }

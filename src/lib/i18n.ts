@@ -78,8 +78,9 @@ export async function getTranslator(locale: string) {
 let enabledCache: { at: number; locales: string[] } | null = null;
 
 /**
- * Langues réellement publiées pour le référencement (hreflang, plan du site) :
- * le français, plus chaque langue dont au moins 80 % des textes du site sont traduits.
+ * Langues réellement disponibles : le français, plus chaque langue dont au moins 90 % des
+ * textes du site sont traduits. Seules ces langues sont proposées dans le sélecteur, par la
+ * détection automatique et aux moteurs de recherche (hreflang, plan du site).
  */
 export async function getIndexedLocales(): Promise<string[]> {
   if (enabledCache && Date.now() - enabledCache.at < TTL) return enabledCache.locales;
@@ -100,7 +101,7 @@ export async function getIndexedLocales(): Promise<string[]> {
       }
       const builtinHits = sources.filter((s) => builtin[normalizeText(s.source)] !== undefined).length;
       const covered = Math.min(sources.length, builtinHits + (byLocale.get(code) ?? 0));
-      if (covered / sources.length >= 0.8) locales.push(code);
+      if (covered / sources.length >= 0.9) locales.push(code);
     }
   } catch {
     for (const code of Object.keys(BUILTIN)) if (Object.keys(BUILTIN[code]).length) locales.push(code);
@@ -108,6 +109,9 @@ export async function getIndexedLocales(): Promise<string[]> {
   enabledCache = { at: Date.now(), locales };
   return locales;
 }
+
+/** Alias explicite : langues proposées aux visiteurs. */
+export const getAvailableLocales = getIndexedLocales;
 
 export function builtinDictionary(locale: string): Dictionary {
   return BUILTIN[locale] ?? {};

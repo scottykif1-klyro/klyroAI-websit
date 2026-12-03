@@ -73,10 +73,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const version = translated ? (await getDictionary(locale)).version : "fr";
   // Pour une langue autre que le français : le dictionnaire est demandé dès le début du chargement.
   const boot = translated
-    ? `window.__klyroiaDict=fetch(${JSON.stringify(`/api/i18n/${locale}?v=${version}`)}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},2500);`
+    ? `document.documentElement.classList.add('i18n-pending');window.__klyroiaDictLocale=${JSON.stringify(locale)};window.__klyroiaDict=fetch(${JSON.stringify(`/api/i18n/${locale}?v=${version}`)}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});setTimeout(function(){document.documentElement.classList.remove('i18n-pending')},2500);`
     : "";
   return (
-    <html lang={info.hreflang} dir={info.dir} data-locale={locale} translate="no" className={translated ? "i18n-pending" : undefined} suppressHydrationWarning>
+    <html lang={info.hreflang} dir={info.dir} data-locale={locale} translate="no" suppressHydrationWarning>
       <head>
         {/* Le site a sa propre traduction : la traduction automatique du navigateur est désactivée. */}
         <meta name="google" content="notranslate" />

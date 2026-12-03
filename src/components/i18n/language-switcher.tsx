@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Check, Globe } from "lucide-react";
 import { LOCALE_COOKIE, LOCALE_LIST, localeInfo, localizePath, splitLocale } from "@/i18n/locales";
 import { cn } from "@/lib/utils";
 
 /** Sélecteur manuel de langue : le choix est mémorisé (1 an) et prioritaire sur la détection. */
-export function LanguageSwitcher({ locale, light = false }: { locale: string; light?: boolean }) {
+export function LanguageSwitcher({ locale, locales, light = false }: { locale: string; locales?: string[]; light?: boolean }) {
   const pathname = usePathname();
+  const router = useRouter();
+  // Seules les langues réellement traduites sont proposées.
+  const list = LOCALE_LIST.filter((l) => !locales || locales.includes(l.code));
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const current = localeInfo(locale);
@@ -27,10 +30,23 @@ export function LanguageSwitcher({ locale, light = false }: { locale: string; li
     };
   }, [open]);
 
+  /**
+   * Changement de langue sans rechargement : l'adresse passe à la nouvelle langue, la page est
+   * retraduite sur place (saisies des formulaires et conversation avec l'assistant conservées).
+   * Le choix est mémorisé un an.
+   */
   const choose = (code: string) => {
+    setOpen(false);
+    if (code === locale) return;
     document.cookie = `${LOCALE_COOKIE}=${code}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
     const path = splitLocale(pathname).path;
-    window.location.assign(localizePath(path, code) + window.location.search + window.location.hash);
+    const url = localizePath(path, code) + window.location.search + window.location.hash;
+    try {
+      window.history.replaceState(window.history.state, "", url);
+      router.refresh();
+    } catch {
+      window.location.assign(url);
+    }
   };
 
   return (
@@ -59,7 +75,7 @@ export function LanguageSwitcher({ locale, light = false }: { locale: string; li
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0",
         )}
       >
-        {LOCALE_LIST.map((l) => (
+        {list.map((l) => (
           <button
             key={l.code}
             type="button"
