@@ -9,6 +9,8 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { localeInfo } from "./locales";
 
 export const TRANSLATION_MODEL = "claude-haiku-5-5";
+/** Modèle plus capable, utilisé pour reprendre les textes mal traduits (langues moins courantes). */
+export const REVIEW_MODEL = "claude-opus-5-5";
 
 const Output = z.object({
   translations: z.array(z.object({ i: z.number().int(), t: z.string() })),
@@ -33,13 +35,20 @@ export function translationPrompt(locale: string) {
 }
 
 /** Traduit un lot de textes. Retourne les traductions par index d'origine. */
-export async function translateTexts(client: Anthropic, locale: string, sources: string[]): Promise<Map<number, string>> {
+export async function translateTexts(
+  client: Anthropic,
+  locale: string,
+  sources: string[],
+  opts: { model?: string; review?: boolean } = {},
+): Promise<Map<number, string>> {
   const payload = sources.map((text, i) => ({ i, text }));
   const response = await client.messages.parse({
-    model: TRANSLATION_MODEL,
+    model: opts.model ?? TRANSLATION_MODEL,
     max_tokens: 16000,
     output_config: { effort: "low", format: zodOutputFormat(Output) },
-    system: translationPrompt(locale),
+    system: opts.review
+      ? `${translationPrompt(locale)}\nATTENTION : une première traduction de ces textes était restée en français ou incorrecte. Traduis-les impérativement en ${localeInfo(locale).french} ; ne recopie jamais le texte français (sauf noms propres et marques).`
+      : translationPrompt(locale),
     messages: [{ role: "user", content: `Textes à traduire (JSON) :\n${JSON.stringify(payload)}` }],
   });
   if (response.stop_reason === "refusal") throw new Error("Traduction refusée par le modèle pour ce lot.");

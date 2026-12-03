@@ -43,7 +43,14 @@ export function HomeHero({ tagline, title, subtitle }: { tagline: string; title:
 
   const { locale, t } = useI18n();
   // Slogan traduit en entier, puis découpé en mots pour l'animation.
-  const words = splitWords(t(tagline).replace(/[.。．]\s*$/, ""), locale).map((w) => w.trimEnd()).filter(Boolean);
+  // Slogan traduit en entier : la ponctuation finale propre à la langue (. 。 । ۔ ።) est mise en valeur,
+  // et les langues écrites sans espaces (chinois, japonais, thaï…) ne reçoivent pas d'espaces ajoutées.
+  const fullTagline = t(tagline).trim();
+  const endMatch = fullTagline.match(/[.。．।۔።!！?？]+$/u);
+  const endMark = endMatch ? endMatch[0].slice(-1) : ".";
+  const taglineBody = endMatch ? fullTagline.slice(0, -endMatch[0].length) : fullTagline;
+  const spaced = /\s/.test(taglineBody.trim());
+  const words = splitWords(taglineBody, locale).map((w) => w.trimEnd()).filter(Boolean);
   const accentFrom = Math.max(words.length - 2, 0); // « vos ambitions » en dégradé
 
   return (
@@ -89,11 +96,11 @@ export function HomeHero({ tagline, title, subtitle }: { tagline: string; title:
                       {w}
                     </span>
                   </span>
-                  {i < words.length - 1 ? " " : null}
+                  {spaced && i < words.length - 1 ? " " : null}
                 </span>
               ))}
               <span className="hero-word-mask">
-                <span className="hero-word text-sky-400" style={{ ["--d" as string]: `${400 + words.length * 110}ms` }}>.</span>
+                <span className="hero-word text-sky-400" style={{ ["--d" as string]: `${400 + words.length * 110}ms` }}>{endMark}</span>
               </span>
             </span>
           </h1>

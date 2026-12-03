@@ -88,7 +88,7 @@ export async function translateNext(locale: string) {
 export async function clearTranslations(locale: string) {
   await requireUser("ADMIN");
   if (!isLocale(locale)) return { ok: false as const };
-  await db.delete(schema.translations).where(and(eq(schema.translations.locale, locale), inArray(schema.translations.origin, ["ai"])));
+  await db.delete(schema.translations).where(and(eq(schema.translations.locale, locale), inArray(schema.translations.origin, ["ai", "ai-review"])));
   invalidateDictionaries();
   return { ok: true as const };
 }
