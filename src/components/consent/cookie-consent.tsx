@@ -100,7 +100,7 @@ export function CookieConsent({ initial }: { initial: Consent | null }) {
         <p id="consent-desc" className="mt-4 text-[15px] leading-relaxed text-muted">
           KlyroIA utilise des cookies pour assurer le bon fonctionnement du site et, avec votre accord, mesurer son audience et l&apos;efficacité de ses
           campagnes. Vous pouvez accepter, refuser ou personnaliser vos choix, et les modifier à tout moment via « Gérer les cookies » en bas de page.{" "}
-          <Link href="/confidentialite" className="font-medium text-brand-600 underline underline-offset-2">En savoir plus</Link>
+          <Link href="/confidentialite" className="font-medium text-brand-600 underline underline-offset-2">En savoir plus sur les cookies</Link>
         </p>
 
         {custom && (

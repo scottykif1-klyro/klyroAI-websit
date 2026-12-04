@@ -356,10 +356,8 @@ export default async function HomePage() {
                 { k: "Siège", v: "Kinshasa, RDC" },
               ].map((f) => (
                 <div key={f.k} className="rounded-2xl bg-white px-5 py-3 shadow-card">
-                  <div>
-                    <dt className="text-xs text-muted">{f.k}</dt>
-                    <dd className="font-display text-sm font-bold text-ink">{f.v}</dd>
-                  </div>
+                  <dt className="text-xs text-muted">{f.k}</dt>
+                  <dd className="font-display text-sm font-bold text-ink">{f.v}</dd>
                 </div>
               ))}
             </dl>

@@ -56,6 +56,7 @@ export const UI_STRINGS: string[] = [
   "Tout accepter",
   "Votre vie privée compte",
   "En savoir plus",
+  "En savoir plus sur les cookies",
   "Gérer les cookies",
 
   // Formulaire de contact : messages de validation et de résultat
