@@ -109,6 +109,7 @@ export function Footer({ settings, services }: { settings: SiteSettings; service
           <p>© {year} KlyroIA. Tous droits réservés.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/confidentialite" className="hover:text-white">Confidentialité</Link>
+            <Link href="/conditions-generales" className="hover:text-white">Conditions générales</Link>
             <CookieSettingsButton className="hover:text-white" />
             <Link href="/contact" className="hover:text-white">Nous contacter</Link>
           </div>
