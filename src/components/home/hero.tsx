@@ -61,7 +61,9 @@ export function HomeHero({ tagline, title, subtitle }: { tagline: string; title:
           src="/images/klyroia-hero.webp"
           alt="Scotty Kif, fondateur et PDG de KlyroIA, présentant une solution d'intelligence artificielle à une équipe"
           fill
-          priority
+          // Image principale de la page (LCP) : demandée en priorité haute dès le début du chargement.
+          loading="eager"
+          fetchPriority="high"
           sizes="100vw"
           className="hero-photo object-cover object-[70%_center] sm:object-[62%_center]"
         />
@@ -113,11 +115,12 @@ export function HomeHero({ tagline, title, subtitle }: { tagline: string; title:
           </p>
 
           <div className="hero-anim mt-9 flex flex-col gap-3 sm:flex-row" style={{ ["--d" as string]: "1450ms" }}>
-            <Link href="/solutions" className={buttonClass("white", "lg")}>
-              Découvrir nos solutions <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden />
+            {/* Appel à l'action principal du site, identique dans l'en-tête et sur toutes les pages. */}
+            <Link href="/contact" className={buttonClass("white", "lg")}>
+              Parlons de votre projet <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden />
             </Link>
-            <Link href="/contact" className={buttonClass("outline-night", "lg", "backdrop-blur-md")}>
-              Parlons de votre projet
+            <Link href="/solutions" className={buttonClass("outline-night", "lg", "backdrop-blur-md")}>
+              Découvrir nos solutions
             </Link>
           </div>
 

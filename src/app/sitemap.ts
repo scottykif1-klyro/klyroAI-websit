@@ -10,8 +10,8 @@ type Entry = { path: string; lastModified?: Date; priority: number; changeFreque
 
 /** Plan du site multilingue : chaque page, dans chaque langue publiée, avec ses équivalents hreflang. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const entries: Entry[] = ["/", "/a-propos", "/services", "/solutions", "/secteurs", "/realisations", "/blog", "/contact", "/confidentialite"].map(
-    (path) => ({ path, changeFrequency: "weekly", priority: path === "/" ? 1 : path === "/confidentialite" ? 0.2 : 0.8 }),
+  const entries: Entry[] = ["/", "/a-propos", "/services", "/solutions", "/secteurs", "/realisations", "/blog", "/contact", "/confidentialite", "/conditions-generales"].map(
+    (path) => ({ path, changeFrequency: "weekly", priority: path === "/" ? 1 : path === "/confidentialite" || path === "/conditions-generales" ? 0.2 : 0.8 }),
   );
   try {
     const [services, products, projects, posts] = await Promise.all([getServices(), getProducts(), getProjects(), getPosts()]);
