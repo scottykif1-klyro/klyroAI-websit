@@ -1,0 +1,109 @@
+/* Décoration de Noël (temporaire) — désactivable via src/config/seasonal.ts */
+
+/* ── Bonnet sur le logo ───────────────────────────── */
+.xmas-hat {
+  position: absolute;
+  /* Sommet du pictogramme du logo : 17 % de sa largeur */
+  /* Le revers blanc se pose juste sur la pointe, sans masquer le pictogramme */
+  left: calc(17% - 0.8rem);
+  top: -0.9rem;
+  width: 1.6rem;
+  height: auto;
+  pointer-events: none;
+  transform-origin: 30% 95%;
+  animation: xmas-hat-sway 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.18));
+}
+@media (min-width: 640px) {
+  .xmas-hat { width: 1.75rem; left: calc(17% - 0.875rem); top: -1rem; }
+}
+@keyframes xmas-hat-sway {
+  0%, 100% { transform: rotate(-12deg) translateY(0); }
+  50% { transform: rotate(-4deg) translateY(-1.5px); }
+}
+
+/* ── Petit Père Noël qui danse ────────────────────── */
+.xmas-corner {
+  position: fixed;
+  left: max(0.75rem, env(safe-area-inset-left));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+.xmas-santa { width: 3.6rem; height: auto; overflow: visible; }
+@media (min-width: 640px) { .xmas-santa { width: 4.5rem; } }
+.xmas-santa .dance { transform-origin: 50px 132px; animation: xmas-dance 1.6s ease-in-out infinite; }
+.xmas-santa .arm-l { transform-origin: 30px 72px; animation: xmas-arm-l 0.8s ease-in-out infinite alternate; }
+.xmas-santa .arm-r { transform-origin: 70px 72px; animation: xmas-arm-r 0.8s ease-in-out infinite alternate; }
+.xmas-santa .leg-l { transform-origin: 40px 112px; animation: xmas-leg 0.8s ease-in-out infinite alternate; }
+.xmas-santa .leg-r { transform-origin: 60px 112px; animation: xmas-leg 0.8s ease-in-out infinite alternate-reverse; }
+.xmas-santa .pompom { transform-origin: 66px 14px; animation: xmas-pompom 0.8s ease-in-out infinite alternate; }
+@keyframes xmas-dance {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  25% { transform: translateY(-4px) rotate(0deg); }
+  50% { transform: translateY(0) rotate(5deg); }
+  75% { transform: translateY(-4px) rotate(0deg); }
+}
+@keyframes xmas-arm-l { from { transform: rotate(18deg); } to { transform: rotate(-38deg); } }
+@keyframes xmas-arm-r { from { transform: rotate(-18deg); } to { transform: rotate(38deg); } }
+@keyframes xmas-leg { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-3px) rotate(6deg); } }
+@keyframes xmas-pompom { from { transform: rotate(-10deg); } to { transform: rotate(14deg); } }
+
+/* ── Message festif ───────────────────────────────── */
+.xmas-bubble {
+  margin-bottom: 2.4rem;
+  border-radius: 999px 999px 999px 4px;
+  background: #fff;
+  color: #b3261e;
+  font: 700 0.8rem/1 var(--font-display, inherit);
+  letter-spacing: 0.01em;
+  padding: 0.5rem 0.8rem;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px -8px rgb(29 29 29 / 0.45);
+  border: 1px solid rgb(179 38 30 / 0.15);
+}
+@media (min-width: 640px) { .xmas-bubble { font-size: 0.9rem; margin-bottom: 3rem; } }
+.xmas-bubble span { display: inline-block; animation: xmas-message 0.6s ease-out both; }
+@keyframes xmas-message {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Neige légère ─────────────────────────────────── */
+.xmas-snow { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+.xmas-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 3px rgb(101 100 168 / 0.45);
+  will-change: transform;
+  animation-name: xmas-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes xmas-fall {
+  0% { transform: translate3d(0, -12px, 0); opacity: 0; }
+  10% { opacity: 0.9; }
+  50% { transform: translate3d(var(--drift, 20px), 50vh, 0); }
+  90% { opacity: 0.85; }
+  100% { transform: translate3d(0, 104vh, 0); opacity: 0; }
+}
+
+/* Préférence « réduire les animations » : décoration fixe, sans neige */
+@media (prefers-reduced-motion: reduce) {
+  .xmas-hat, .xmas-santa *, .xmas-bubble span { animation: none !important; }
+  .xmas-hat { transform: rotate(-10deg); }
+  .xmas-snow { display: none; }
+}
+
+/* Téléphone : un petit Père Noël collé au bord gauche, la bulle au-dessus de lui,
+   pour ne pas couvrir les textes ni les boutons. */
+@media (max-width: 639px) {
+  .xmas-corner { left: 2px; flex-direction: column-reverse; align-items: flex-start; gap: 0.15rem; }
+  .xmas-santa { width: 2.6rem; }
+  .xmas-bubble { margin: 0 0 0 0.2rem; font-size: 0.68rem; padding: 0.35rem 0.55rem; border-radius: 999px 999px 999px 4px; }
+}
