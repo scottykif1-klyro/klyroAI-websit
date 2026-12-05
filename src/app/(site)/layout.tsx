@@ -6,7 +6,7 @@ import { AiAgent } from "@/components/agent/ai-agent";
 import { getSettings } from "@/lib/settings";
 import { getServices } from "@/lib/queries";
 import { JsonLd, organizationJsonLd, professionalServiceJsonLd, websiteJsonLd } from "@/lib/seo";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { CONSENT_COOKIE, parseConsent } from "@/lib/consent";
 import { CookieConsent } from "@/components/consent/cookie-consent";
 import { ConsentScripts } from "@/components/consent/consent-scripts";
@@ -24,7 +24,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <main id="contenu">{children}</main>
       <Footer settings={settings} services={nav} />
       <CookieConsent initial={consent} />
-      <ConsentScripts initial={consent} />
+      <ConsentScripts initial={consent} nonce={(await headers()).get("x-nonce") ?? undefined} />
       <PageViewTracker />
       <AiAgent whatsappNumber={(settings["company.whatsapp"] || "").replace(/\D/g, "")} />
     </>

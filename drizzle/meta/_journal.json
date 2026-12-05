@@ -50,6 +50,13 @@
       "when": 1796154398336,
       "tag": "0006_analytics",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796506191955,
+      "tag": "0007_login_security",
+      "breakpoints": true
     }
   ]
 }

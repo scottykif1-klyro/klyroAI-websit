@@ -3,7 +3,7 @@ import nodemailer from "nodemailer";
 import type { ContactRequest } from "@/db/schema";
 import { getSettings } from "./settings";
 import { getTranslator } from "./i18n";
-import { internalNotification, passwordResetEmail, visitorConfirmation, type Company } from "./email-templates";
+import { internalNotification, loginAlertEmail, passwordResetEmail, visitorConfirmation, type Company } from "./email-templates";
 
 export function isMailConfigured() {
   return Boolean(process.env.SMTP_HOST);
@@ -76,6 +76,20 @@ export async function sendVisitorConfirmation(req: ContactRequest, opts: { showS
 export async function sendPasswordResetCode(to: { name: string; email: string }, code: string, minutes: number) {
   if (!isMailConfigured()) throw new Error("SMTP non configuré (SMTP_HOST manquant).");
   const mail = passwordResetEmail(to.name, code, minutes);
+  await transport().sendMail({
+    from: sender(),
+    to: { name: to.name.replace(/[<>"\r\n]/g, ""), address: to.email },
+    subject: mail.subject,
+    text: mail.text,
+    html: mail.html,
+    headers: { "Auto-Submitted": "auto-generated" },
+  });
+}
+
+/** Alerte envoyée au titulaire du compte à chaque connexion réussie à l'administration. */
+export async function sendLoginAlert(to: { name: string; email: string }, when: Date, device: string) {
+  if (!isMailConfigured()) return;
+  const mail = loginAlertEmail(to.name, when, device);
   await transport().sendMail({
     from: sender(),
     to: { name: to.name.replace(/[<>"\r\n]/g, ""), address: to.email },

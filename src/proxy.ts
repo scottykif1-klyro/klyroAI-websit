@@ -2,13 +2,66 @@ import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/auth/session";
 import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, LOCALE_HEADER, localizePath, splitLocale } from "@/i18n/locales";
 
+/* ───────────── Sécurité ───────────── */
+
+/**
+ * Robots aspirateurs de sites et robots d'entraînement d'IA : accès refusé.
+ * Les moteurs de recherche (Google, Bing…) et les aperçus de réseaux sociaux restent autorisés.
+ */
+const BLOCKED_BOTS =
+  /(GPTBot|CCBot|ClaudeBot|Claude-Web|anthropic-ai|Bytespider|Amazonbot|meta-externalagent|Diffbot|omgili|ImagesiftBot|cohere-ai|PetalBot|Timpibot|webzio|AhrefsBot|SemrushBot|MJ12bot|DotBot|BLEXBot|DataForSeoBot|HTTrack|SiteSucker|WebCopier|WebZIP|Offline Explorer|Teleport|Scrapy|wget|WebReaper|Website Downloader|grab-site)/i;
+
+/**
+ * Politique de sécurité du contenu (CSP) : seul le code du site, marqué d'un jeton unique
+ * renouvelé à chaque page (nonce), peut s'exécuter. Un script injecté par un pirate est bloqué.
+ */
+const security = new WeakMap<NextRequest, { nonce: string; csp: string }>();
+function securityFor(request: NextRequest) {
+  let s = security.get(request);
+  if (!s) {
+    const nonce = btoa(crypto.randomUUID());
+    const dev = process.env.NODE_ENV === "development";
+    const csp = [
+      "default-src 'self'",
+      `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https:${dev ? " 'unsafe-eval'" : ""}`,
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob: https:",
+      "font-src 'self' data:",
+      "media-src 'self' blob:",
+      "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com https://connect.facebook.net",
+      "frame-src 'none'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors 'none'",
+      "manifest-src 'self'",
+      "worker-src 'self' blob:",
+      dev ? "" : "upgrade-insecure-requests",
+    ]
+      .filter(Boolean)
+      .join("; ");
+    s = { nonce, csp };
+    security.set(request, s);
+  }
+  return s;
+}
+
+/** En-têtes transmis à la page : jeton de sécurité (nonce) et politique CSP. */
+function secureRequestHeaders(request: NextRequest) {
+  const { nonce, csp } = securityFor(request);
+  const headers = new Headers(request.headers);
+  headers.set("x-nonce", nonce);
+  headers.set("Content-Security-Policy", csp);
+  return headers;
+}
+
 
 /** Protège l'espace d'administration : toute page /admin exige une session valide. */
 async function adminGuard(request: NextRequest) {
   const { pathname } = request.nextUrl;
   // Pages publiques de l'administration : connexion et mot de passe oublié.
   if (pathname === "/admin/login" || pathname === "/admin/mot-de-passe-oublie") {
-    const res = NextResponse.next();
+    const res = NextResponse.next({ request: { headers: secureRequestHeaders(request) } });
     res.headers.set("X-Robots-Tag", "noindex, nofollow");
     return res;
   }
@@ -18,7 +71,7 @@ async function adminGuard(request: NextRequest) {
     if (pathname !== "/admin") url.searchParams.set("next", pathname);
     return NextResponse.redirect(url);
   }
-  const res = NextResponse.next();
+  const res = NextResponse.next({ request: { headers: secureRequestHeaders(request) } });
   res.headers.set("X-Robots-Tag", "noindex, nofollow");
   res.headers.set("Cache-Control", "no-store");
   return res;
@@ -79,7 +132,7 @@ async function localeRouting(request: NextRequest) {
     return res;
   }
   if (locale !== DEFAULT_LOCALE) {
-    const headers = new Headers(request.headers);
+    const headers = secureRequestHeaders(request);
     headers.set(LOCALE_HEADER, locale);
     const url = request.nextUrl.clone();
     url.pathname = path;
@@ -105,7 +158,7 @@ async function localeRouting(request: NextRequest) {
     return res;
   }
 
-  const headers = new Headers(request.headers);
+  const headers = secureRequestHeaders(request);
   headers.set(LOCALE_HEADER, DEFAULT_LOCALE);
   const res = NextResponse.next({ request: { headers } });
   res.headers.set("Vary", "Cookie");
@@ -114,8 +167,13 @@ async function localeRouting(request: NextRequest) {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (pathname === "/admin" || pathname.startsWith("/admin/")) return adminGuard(request);
-  return localeRouting(request);
+  if (BLOCKED_BOTS.test(request.headers.get("user-agent") || "")) {
+    return new NextResponse("Accès refusé.", { status: 403, headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex" } });
+  }
+  const res = pathname === "/admin" || pathname.startsWith("/admin/") ? await adminGuard(request) : await localeRouting(request);
+  // La politique de sécurité accompagne chaque page affichée (pas les redirections).
+  if (!res.headers.get("location")) res.headers.set("Content-Security-Policy", securityFor(request).csp);
+  return res;
 }
 
 export const config = {

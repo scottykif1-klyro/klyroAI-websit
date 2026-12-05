@@ -1,7 +1,8 @@
 "use server";
 
 import bcrypt from "bcryptjs";
-import { and, eq, ne } from "drizzle-orm";
+import { and, count, eq, gt, lt, ne, or } from "drizzle-orm";
+import { sendLoginAlert } from "@/lib/mail";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -24,21 +25,51 @@ export type FormState = { ok?: boolean; error?: string; fieldErrors?: Record<str
 export async function login(_prev: FormState, formData: FormData): Promise<FormState> {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
-  const { ipHash } = await getClientInfo();
-  if (!rateLimit(`login:${ipHash}`, 8, 15 * 60 * 1000).ok || !rateLimit(`login:${email}`, 8, 15 * 60 * 1000).ok) {
-    return { email, error: "Trop de tentatives. Réessayez dans 15 minutes." };
-  }
+  const { ipHash, userAgent } = await getClientInfo();
+  const locked = { email, error: "Trop de tentatives de connexion. Par sécurité, l'accès est bloqué pendant 15 minutes." };
+  if (!rateLimit(`login:${ipHash}`, 8, 15 * 60 * 1000).ok || !rateLimit(`login:${email}`, 8, 15 * 60 * 1000).ok) return locked;
   if (!email || !password) return { email, error: "Saisissez votre e-mail et votre mot de passe." };
+
+  // Blocage enregistré en base (valable sur tous les serveurs) : 5 échecs en 15 minutes,
+  // pour ce compte ou depuis cette adresse, bloquent la connexion pendant 15 minutes.
+  try {
+    const since = new Date(Date.now() - 15 * 60 * 1000);
+    const [{ n }] = await db
+      .select({ n: count() })
+      .from(schema.loginAttempts)
+      .where(and(eq(schema.loginAttempts.success, false), gt(schema.loginAttempts.createdAt, since), or(eq(schema.loginAttempts.email, email), eq(schema.loginAttempts.ipHash, ipHash))));
+    if (Number(n) >= 5) return locked;
+  } catch (err) {
+    console.error("[login] contrôle des tentatives impossible", err);
+  }
 
   const [user] = await db.select().from(schema.users).where(eq(schema.users.email, email)).limit(1);
   // Comparaison systématique pour ne pas révéler l'existence du compte par le temps de réponse.
   const valid = await bcrypt.compare(password, user?.passwordHash ?? (await getDummyHash()));
+  const success = Boolean(user && valid && user.active);
+  await db
+    .insert(schema.loginAttempts)
+    .values({ email: email.slice(0, 160), ipHash, success })
+    .catch((err) => console.error("[login] tentative non enregistrée", err));
+  if (Math.random() < 0.02) await db.delete(schema.loginAttempts).where(lt(schema.loginAttempts.createdAt, new Date(Date.now() - 30 * 864e5))).catch(() => {});
   if (!user || !valid || !user.active) return { email, error: "Identifiants incorrects." };
 
-  await db.update(schema.users).set({ lastLoginAt: new Date() }).where(eq(schema.users.id, user.id));
+  const now = new Date();
+  await db.update(schema.users).set({ lastLoginAt: now }).where(eq(schema.users.id, user.id));
+  // Alerte au titulaire du compte (non bloquante pour la connexion).
+  await sendLoginAlert({ name: user.name, email: user.email }, now, describeDevice(userAgent)).catch((err) =>
+    console.error("[login] alerte de connexion non envoyée", err),
+  );
   await createSession({ sub: user.id, email: user.email, name: user.name, role: user.role });
   const next = String(formData.get("next") ?? "");
   redirect(next.startsWith("/admin") && !next.startsWith("//") ? next : "/admin");
+}
+
+/** Description lisible de l'appareil (navigateur et système), sans donnée identifiante. */
+function describeDevice(ua: string) {
+  const browser = /Edg\//.test(ua) ? "Edge" : /OPR\/|Opera/.test(ua) ? "Opera" : /SamsungBrowser/.test(ua) ? "Samsung Internet" : /Chrome\//.test(ua) ? "Chrome" : /Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "Navigateur inconnu";
+  const os = /iPhone|iPad/.test(ua) ? "iPhone / iPad" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac OS X/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux" : "système inconnu";
+  return `${browser} sur ${os}`;
 }
 
 export async function logout() {

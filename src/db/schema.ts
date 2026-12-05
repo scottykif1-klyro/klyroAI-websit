@@ -261,6 +261,22 @@ export const pageViews = pgTable(
   (t) => [index("page_views_created_idx").on(t.createdAt), index("page_views_visitor_idx").on(t.visitor, t.createdAt)],
 );
 
+/**
+ * Tentatives de connexion à l'administration (protection contre les essais de mots de passe).
+ * Ni mot de passe ni adresse IP en clair : uniquement une empreinte de l'adresse IP.
+ */
+export const loginAttempts = pgTable(
+  "login_attempts",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    email: text("email").notNull(),
+    ipHash: text("ip_hash").notNull().default(""),
+    success: boolean("success").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("login_attempts_email_idx").on(t.email, t.createdAt), index("login_attempts_ip_idx").on(t.ipHash, t.createdAt)],
+);
+
 export type User = typeof users.$inferSelect;
 export type Service = typeof services.$inferSelect;
 export type Product = typeof products.$inferSelect;

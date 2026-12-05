@@ -1,11 +1,13 @@
 import { sql } from "drizzle-orm";
 import { db } from "@/db";
+import { getCurrentUser } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
 /**
  * Diagnostic de déploiement : indique si chaque service est configuré et si la base répond.
- * Ne renvoie jamais de valeur secrète, uniquement des indicateurs oui / non.
+ * Ne renvoie jamais de valeur secrète. Le public ne voit que l'état général (ok) ;
+ * le détail des services configurés est réservé aux administrateurs connectés.
  */
 export async function GET() {
   const secret = process.env.AUTH_SECRET ?? "";
@@ -25,5 +27,7 @@ export async function GET() {
     console.error("[health] base de données injoignable", err instanceof Error ? err.message : err);
   }
   const ok = checks.database && checks.authSecret;
-  return Response.json({ ok, checks }, { status: ok ? 200 : 503, headers: { "Cache-Control": "no-store" } });
+  const user = await getCurrentUser().catch(() => null);
+  const body = user?.role === "ADMIN" ? { ok, checks } : { ok };
+  return Response.json(body, { status: ok ? 200 : 503, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }

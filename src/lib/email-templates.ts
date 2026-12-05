@@ -249,3 +249,24 @@ export function passwordResetEmail(name: string, code: string, minutes: number) 
   const text = `Bonjour ${name},\n\nVotre code de réinitialisation du mot de passe KlyroIA : ${code}\nIl est valable ${minutes} minutes et ne peut être utilisé qu'une seule fois.\n\nSi vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail : votre mot de passe actuel reste inchangé.`;
   return { subject, html, text };
 }
+
+/* ───────────── Alerte de connexion à l'administration ───────────── */
+
+export function loginAlertEmail(name: string, when: Date, device: string) {
+  const date = new Intl.DateTimeFormat("fr-FR", { dateStyle: "full", timeStyle: "short", timeZone: "Africa/Kinshasa" }).format(when);
+  const subject = "Nouvelle connexion à l'administration KlyroIA";
+  const body = `
+<p style="margin:0 0 6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:${C.lavender};font-weight:700">Sécurité</p>
+<h1 class="h1" style="margin:0 0 18px;font-size:26px;line-height:1.3;font-weight:700;color:${C.ink}">Nouvelle connexion à votre compte</h1>
+<p style="margin:0 0 14px;font-size:16px;line-height:1.7">Bonjour ${esc(name)},</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.7">Une connexion à l'espace d'administration de klyroia.com vient d'avoir lieu avec votre compte.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid ${C.line};font-size:15px">
+<tr><td width="150" style="padding:10px 12px 10px 0;border-bottom:1px solid ${C.line};color:${C.muted}">Date et heure</td><td style="padding:10px 0;border-bottom:1px solid ${C.line};font-weight:600">${esc(date)} (heure de Kinshasa)</td></tr>
+<tr><td width="150" style="padding:10px 12px 10px 0;border-bottom:1px solid ${C.line};color:${C.muted}">Appareil</td><td style="padding:10px 0;border-bottom:1px solid ${C.line};font-weight:600">${esc(device)}</td></tr>
+</table>
+<p style="margin:20px 0 0;font-size:15px;line-height:1.7;color:${C.muted}">C'est vous ? Aucune action n'est nécessaire.<br><strong style="color:${C.ink}">Ce n'est pas vous ?</strong> Changez immédiatement votre mot de passe avec « Mot de passe oublié » sur la page de connexion : toutes les sessions ouvertes seront fermées.</p>`;
+  const footer = `<strong style="color:${C.ink}">KlyroIA</strong> — message de sécurité automatique envoyé par klyroia.com.`;
+  const html = layout({ lang: "fr", dir: "ltr", preheader: `Connexion le ${date}`, banner: "/email/bandeau-agents-ia.jpg", bannerAlt: "KlyroIA", body, footer });
+  const text = `Bonjour ${name},\n\nUne connexion à l'administration de klyroia.com vient d'avoir lieu avec votre compte.\nDate : ${date} (heure de Kinshasa)\nAppareil : ${device}\n\nCe n'est pas vous ? Changez immédiatement votre mot de passe avec « Mot de passe oublié » sur la page de connexion.`;
+  return { subject, html, text };
+}
