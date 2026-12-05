@@ -9,6 +9,8 @@ import { SectionHeading } from "@/components/ui/section";
 import { ProductCard, ProjectCard, PostCard } from "@/components/cards";
 import { CtaBand } from "@/components/cta-band";
 import { ScrollText } from "@/components/home/scroll-text";
+import { CHRISTMAS_DECOR } from "@/config/seasonal";
+import { ChristmasScene } from "@/components/seasonal/christmas";
 import { Ecosystem } from "@/components/home/ecosystem";
 import { AgentShowcaseVisual, PlatformShowcaseVisual, Showcase, WorkflowShowcaseVisual } from "@/components/home/showcase";
 import { SectorsCarousel } from "@/components/home/sectors-carousel";
@@ -58,6 +60,8 @@ export default async function HomePage() {
 
   return (
     <>
+      {/* Décoration de Noël temporaire : voir src/config/seasonal.ts */}
+      {CHRISTMAS_DECOR && <ChristmasScene />}
       <HomeHero tagline={settings["company.tagline"]} title={settings["home.heroTitle"]} subtitle={settings["home.heroSubtitle"]} />
       <LogoMarquee />
 

@@ -11,6 +11,8 @@ import { NAV_LINKS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { splitLocale } from "@/i18n/locales";
+import { CHRISTMAS_DECOR } from "@/config/seasonal";
+import { SantaHat } from "@/components/seasonal/christmas";
 
 type NavService = { slug: string; title: string; icon: string; summary: string };
 
@@ -70,7 +72,11 @@ export function Header({ services, locale = "fr", locales }: { services: NavServ
         Aller au contenu
       </a>
       <div className="container-x flex h-[4.5rem] items-center justify-between gap-6">
-        <Logo priority variant={overHero ? "light" : "dark"} />
+        <span className="relative inline-flex shrink-0">
+          <Logo priority variant={overHero ? "light" : "dark"} />
+          {/* Décoration de Noël temporaire (accueil uniquement) : voir src/config/seasonal.ts */}
+          {CHRISTMAS_DECOR && pathname === "/" && <SantaHat />}
+        </span>
 
         <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((link) =>
