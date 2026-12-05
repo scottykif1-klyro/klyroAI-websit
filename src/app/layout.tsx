@@ -9,6 +9,7 @@ import { I18nRuntime } from "@/components/i18n/i18n-runtime";
 import { DEFAULT_LOCALE, localeInfo } from "@/i18n/locales";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { localizeMetadata } from "@/lib/i18n-metadata";
+import { headers } from "next/headers";
 
 /**
  * Garde-fou : si une extension ou la traduction du navigateur a modifié la page,
@@ -68,6 +69,8 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
+  // Jeton de sécurité de la page (CSP) : seuls les scripts qui le portent peuvent s'exécuter.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const info = localeInfo(locale);
   const translated = locale !== DEFAULT_LOCALE;
   const version = translated ? (await getDictionary(locale)).version : "fr";
@@ -80,8 +83,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
         {/* Le site a sa propre traduction : la traduction automatique du navigateur est désactivée. */}
         <meta name="google" content="notranslate" />
-        <script dangerouslySetInnerHTML={{ __html: DOM_GUARD }} />
-        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('js');${boot}` }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: DOM_GUARD }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('js');${boot}` }} />
       </head>
       <body>
         {children}

@@ -49,7 +49,7 @@ Cochez au minimum l'environnement **Production** pour chaque variable.
 
 1. Vercel → **Add New → Project** → importer `scottykif1-klyro/klyroAI-websit` (branche `main`).
 2. Renseigner les variables (§ 2), puis **Deploy**.
-3. Vérifier `https://<projet>.vercel.app/api/health` : il doit renvoyer `"ok": true`, avec `database`, `authSecret`, `aiAssistant` et `email` à `true`. Aucune valeur secrète n'est affichée.
+3. Vérifier `https://<projet>.vercel.app/api/health` : il doit renvoyer `"ok": true`. Le détail (`database`, `authSecret`, `aiAssistant`, `email`) n'apparaît que lorsque vous êtes connecté à l'administration. Aucune valeur secrète n'est affichée.
 4. Se connecter à `/admin` avec `support@klyroia.com` et `ADMIN_PASSWORD`, puis changer le mot de passe (« Mon compte »).
 5. Tester : un message depuis `/contact` (arrivée dans support@klyroia.com), puis `/admin` → **Assistant IA** → **Lancer le test** (requête réelle : le modèle confirmé par Anthropic doit être `claude-haiku-5-5`), puis une question à l'assistant sur le site.
 
@@ -82,7 +82,15 @@ Cochez au minimum l'environnement **Production** pour chaque variable.
 1. **Par e-mail** : page de connexion → « Mot de passe oublié ? » → code à 6 chiffres envoyé à l'adresse du compte.
 2. **Secours, sans e-mail** : Vercel → Settings → Environment Variables → ajouter `ADMIN_RESET_PASSWORD` (Production, 12 caractères min.) avec le nouveau mot de passe → Deployments → **Redeploy** du dernier déploiement de production → se connecter avec `ADMIN_EMAIL` (par défaut support@klyroia.com) → **supprimer la variable** (sinon le mot de passe est réimposé à chaque déploiement).
 
-## 9. Limites connues
+## 9. Sécurité
+
+- **Politique de sécurité du contenu (CSP)** : chaque page reçoit un jeton unique (nonce) ; seuls les scripts du site qui le portent peuvent s'exécuter. Un script injecté est bloqué. Les sites tiers ne peuvent pas afficher klyroia.com dans un cadre (`frame-ancestors 'none'`).
+- **Robots aspirateurs et robots d'entraînement d'IA** (GPTBot, CCBot, ClaudeBot, Bytespider, HTTrack, Scrapy…) : interdits dans `robots.txt` et refusés par le serveur (erreur 403). Google, Bing et les aperçus de réseaux sociaux restent autorisés.
+- **Connexion à l'administration** : après 5 échecs en 15 minutes (pour un compte ou depuis une adresse), la connexion est bloquée 15 minutes ; chaque connexion réussie envoie un e-mail d'alerte au titulaire du compte.
+- **À activer dans Vercel** (gratuit) : projet → **Firewall** → activer **Bot Protection** (ou « Attack Challenge Mode » en cas d'attaque en cours).
+- Limite : le design et les textes d'un site public sont forcément envoyés au navigateur de chaque visiteur ; leur copie ne peut pas être empêchée techniquement. Les conditions générales en interdisent la reproduction.
+
+## 10. Limites connues
 
 - La limite de débit de la connexion à l'administration et de l'assistant IA est conservée en mémoire, par instance ; celle du formulaire de contact s'appuie sur la base et vaut pour toutes les instances.
 - `images.remotePatterns` accepte toute adresse `https` pour permettre de coller des liens d'images externes dans l'administration ; privilégiez la Médiathèque (`/media/…`).
