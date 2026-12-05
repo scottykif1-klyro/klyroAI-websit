@@ -78,6 +78,33 @@ async function loadDictionary(locale: string, version: string): Promise<Record<s
 export function I18nRuntime({ locale, version }: { locale: string; version: string }) {
   const router = useRouter();
 
+  // Après un changement de langue : les saisies en cours des formulaires sont restaurées.
+  useEffect(() => {
+    let raw: string | null = null;
+    try {
+      raw = sessionStorage.getItem("klyroia_form_draft");
+      sessionStorage.removeItem("klyroia_form_draft");
+    } catch {
+      return;
+    }
+    if (!raw) return;
+    const t = setTimeout(() => {
+      try {
+        const { path, values } = JSON.parse(raw!) as { path: string; values: Record<string, string> };
+        if (path !== splitLocale(window.location.pathname).path) return;
+        for (const [name, value] of Object.entries(values)) {
+          document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(`main form [name="${CSS.escape(name)}"]`).forEach((el) => {
+            if (el instanceof HTMLInputElement && (el.type === "checkbox" || el.type === "radio")) el.checked = value === "__checked__";
+            else if (!el.value) el.value = value;
+          });
+        }
+      } catch {
+        /* brouillon illisible : ignoré */
+      }
+    }, 300);
+    return () => clearTimeout(t);
+  }, []);
+
   useEffect(() => {
     const root = document.documentElement;
     let observer: MutationObserver | null = null;

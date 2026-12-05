@@ -1,8 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/auth/session";
-import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, LOCALE_HEADER, localizePath, matchAcceptLanguage, splitLocale } from "@/i18n/locales";
+import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, LOCALE_HEADER, localizePath, splitLocale } from "@/i18n/locales";
 
-const BOT = /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthouse|headless/i;
 
 /** Protège l'espace d'administration : toute page /admin exige une session valide. */
 async function adminGuard(request: NextRequest) {
@@ -29,7 +28,7 @@ async function adminGuard(request: NextRequest) {
  * Site public multilingue :
  * - /en/…, /es/…, /ar/… : la page française est servie avec la langue transmise aux pages ;
  * - /fr/… redirige vers l'adresse sans préfixe (le français est la langue par défaut) ;
- * - sans préfixe : le choix manuel (cookie) est prioritaire, sinon la langue du navigateur.
+ * - sans préfixe : français, sauf si le visiteur a choisi une autre langue (cookie).
  */
 /** Langues réellement traduites, lues auprès du site (mises en cache 2 minutes par instance). */
 let available: { at: number; locales: Set<string> } | null = null;
@@ -66,6 +65,19 @@ async function localeRouting(request: NextRequest) {
     if (request.cookies.get(LOCALE_COOKIE)?.value === locale) res.cookies.delete(LOCALE_COOKIE);
     return res;
   }
+  // La langue choisie par le visiteur (cookie) l'emporte toujours : une ancienne adresse
+  // (favori, historique, lien partagé) dans une autre langue ne peut pas le bloquer.
+  const picked = request.cookies.get(LOCALE_COOKIE)?.value;
+  const topLevel =
+    request.method === "GET" && !request.headers.get("rsc") && !request.headers.get("next-router-prefetch") && !request.headers.get("next-action");
+  if (locale !== DEFAULT_LOCALE && topLevel && usable(picked) && picked !== locale) {
+    const url = request.nextUrl.clone();
+    url.pathname = localizePath(path, picked);
+    const res = NextResponse.redirect(url, 307);
+    res.headers.set("Vary", "Cookie");
+    res.headers.set("Cache-Control", "no-store");
+    return res;
+  }
   if (locale !== DEFAULT_LOCALE) {
     const headers = new Headers(request.headers);
     headers.set(LOCALE_HEADER, locale);
@@ -77,13 +89,10 @@ async function localeRouting(request: NextRequest) {
   // Requêtes internes de Next (préchargement, composants serveur) : jamais de redirection.
   const isNavigation =
     request.method === "GET" && !request.headers.get("rsc") && !request.headers.get("next-router-prefetch") && !request.headers.get("next-action");
+  // Le français est la langue par défaut : seule une langue CHOISIE par le visiteur (cookie)
+  // le redirige vers une autre langue. La langue du navigateur ou du téléphone est ignorée.
   const chosen = request.cookies.get(LOCALE_COOKIE)?.value;
-  let target: string | null = null;
-  if (usable(chosen)) target = chosen;
-  else if (isNavigation && !BOT.test(request.headers.get("user-agent") || "")) {
-    const detected = matchAcceptLanguage(request.headers.get("accept-language"));
-    target = usable(detected) ? detected : null;
-  }
+  const target: string | null = usable(chosen) ? chosen : null;
 
   const canRedirect = (request.method === "GET" || request.method === "HEAD") && !request.headers.get("next-action");
   if (target && target !== DEFAULT_LOCALE && canRedirect && (isNavigation || usable(chosen))) {
@@ -91,14 +100,15 @@ async function localeRouting(request: NextRequest) {
     url.pathname = localizePath(path, target);
     url.search = search;
     const res = NextResponse.redirect(url, 307);
-    res.headers.set("Vary", "Cookie, Accept-Language");
+    res.headers.set("Vary", "Cookie");
+    res.headers.set("Cache-Control", "no-store");
     return res;
   }
 
   const headers = new Headers(request.headers);
   headers.set(LOCALE_HEADER, DEFAULT_LOCALE);
   const res = NextResponse.next({ request: { headers } });
-  res.headers.set("Vary", "Cookie, Accept-Language");
+  res.headers.set("Vary", "Cookie");
   return res;
 }
 
