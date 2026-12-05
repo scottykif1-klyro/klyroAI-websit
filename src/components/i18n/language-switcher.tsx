@@ -1,15 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import { Check, Globe } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Check, Languages } from "lucide-react";
 import { LOCALE_COOKIE, LOCALE_LIST, localeInfo, localizePath, splitLocale } from "@/i18n/locales";
 import { cn } from "@/lib/utils";
 
-/** Sélecteur manuel de langue : le choix est mémorisé (1 an) et prioritaire sur la détection. */
+/** Sélecteur de langue : le choix du visiteur est mémorisé (1 an) et toujours respecté. */
 export function LanguageSwitcher({ locale, locales, light = false }: { locale: string; locales?: string[]; light?: boolean }) {
   const pathname = usePathname();
-  const router = useRouter();
   // Seules les langues réellement traduites sont proposées.
   const list = LOCALE_LIST.filter((l) => !locales || locales.includes(l.code));
   const [open, setOpen] = useState(false);
@@ -31,22 +30,20 @@ export function LanguageSwitcher({ locale, locales, light = false }: { locale: s
   }, [open]);
 
   /**
-   * Changement de langue sans rechargement : l'adresse passe à la nouvelle langue, la page est
-   * retraduite sur place (saisies des formulaires et conversation avec l'assistant conservées).
-   * Le choix est mémorisé un an.
+   * Changement de langue fiable sur tous les navigateurs (ordinateur, Android, iPhone) :
+   * 1. le choix est enregistré (cookie d'un an, prioritaire sur toute autre préférence) ;
+   * 2. les saisies en cours des formulaires sont mises de côté pour être restaurées ;
+   * 3. la page est rechargée à l'adresse de la nouvelle langue (pas de retour possible à l'ancienne).
+   * La conversation avec l'assistant est conservée (stockage de session).
    */
   const choose = (code: string) => {
     setOpen(false);
-    if (code === locale) return;
-    document.cookie = `${LOCALE_COOKIE}=${code}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+    const secure = window.location.protocol === "https:" ? "; secure" : "";
+    document.cookie = `${LOCALE_COOKIE}=${code}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax${secure}`;
+    saveFormDrafts();
     const path = splitLocale(pathname).path;
     const url = localizePath(path, code) + window.location.search + window.location.hash;
-    try {
-      window.history.replaceState(window.history.state, "", url);
-      router.refresh();
-    } catch {
-      window.location.assign(url);
-    }
+    window.location.replace(url);
   };
 
   return (
@@ -63,7 +60,7 @@ export function LanguageSwitcher({ locale, locales, light = false }: { locale: s
           light ? "border-white/25 bg-white/10 text-white backdrop-blur-md hover:bg-white/20" : "border-line bg-white text-ink hover:border-line-strong",
         )}
       >
-        <Globe className="h-4 w-4" aria-hidden />
+        <Languages className="h-4 w-4" aria-hidden />
         <span translate="no" className="uppercase">{current.code === "zh-cn" ? "简" : current.code === "zh-tw" ? "繁" : current.code}</span>
       </button>
       <div
@@ -96,4 +93,22 @@ export function LanguageSwitcher({ locale, locales, light = false }: { locale: s
       </div>
     </div>
   );
+}
+
+/** Clé de stockage des saisies en cours, restaurées par i18n-runtime après le changement de langue. */
+export const FORM_DRAFT_KEY = "klyroia_form_draft";
+
+function saveFormDrafts() {
+  try {
+    const values: Record<string, string> = {};
+    document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("main form [name]").forEach((el) => {
+      if (!el.name || el.type === "hidden" || el.type === "password" || el.name === "website") return;
+      if (el instanceof HTMLInputElement && (el.type === "checkbox" || el.type === "radio")) {
+        if (el.checked) values[el.name] = "__checked__";
+      } else if (el.value) values[el.name] = el.value;
+    });
+    if (Object.keys(values).length) sessionStorage.setItem(FORM_DRAFT_KEY, JSON.stringify({ path: splitLocale(location.pathname).path, values }));
+  } catch {
+    /* stockage indisponible : le changement de langue se fait quand même */
+  }
 }
